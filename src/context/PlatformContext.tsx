@@ -1,0 +1,285 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
+import type { Language, PlatformRoute } from '../types/platform';
+import { EXP01_DEFAULT_POV_NODE_ID, RANDOM_10_IDS } from '../data/exp01Network';
+import { parseInvestigateUrlParams } from '../utils/investigateExport';
+
+const STORAGE_KEY = 'tds_lang';
+
+export type DiscoverBeat = 1 | 2 | 3;
+export type Exp01Strategy = 'hubs' | 'random' | 'manual';
+
+export interface NavigateOptions {
+  targetId?: string;
+  instructorMode?: boolean;
+}
+
+interface PlatformContextValue {
+  language: Language;
+  setLanguage: (lang: Language) => void;
+  toggleLanguage: () => void;
+  currentRoute: PlatformRoute;
+  navigate: (route: PlatformRoute, options?: NavigateOptions) => void;
+  isInstructorMode: boolean;
+  setIsInstructorMode: (value: boolean) => void;
+  userInitialGuess: number;
+  setUserInitialGuess: (value: number) => void;
+  discoverBeat: DiscoverBeat;
+  setDiscoverBeat: (beat: DiscoverBeat) => void;
+  exp01ActiveNodeIds: Set<number>;
+  setExp01ActiveNodeIds: (ids: Set<number>) => void;
+  exp01Strategy: Exp01Strategy;
+  setExp01Strategy: (strategy: Exp01Strategy) => void;
+  selectedPovNodeId: number | null;
+  setSelectedPovNodeId: (id: number | null) => void;
+}
+
+const PlatformContext = createContext<PlatformContextValue | null>(null);
+
+function isValidLanguage(value: string | null): value is Language {
+  return value === 'ar' || value === 'en';
+}
+
+function readInitialLanguage(): Language {
+  if (typeof window === 'undefined') {
+    return 'ar';
+  }
+
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const queryLang = params.get('lang');
+    if (isValidLanguage(queryLang)) {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, queryLang);
+      } catch {
+        // Ignore storage errors in restricted environments
+      }
+      return queryLang;
+    }
+  } catch {
+    // Ignore malformed query strings
+  }
+
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (isValidLanguage(stored)) {
+      return stored;
+    }
+  } catch {
+    // Ignore storage access failures
+  }
+
+  return 'ar';
+}
+
+function readInitialRoute(): PlatformRoute {
+  if (typeof window === 'undefined') return 'home';
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const view = params.get('view');
+    if (view === 'about') return 'about';
+    if (view === 'terms') return 'terms';
+    if (view === 'privacy') return 'privacy';
+    if (view === 'discover') return 'exp01-discover';
+    if (view === 'explore') return 'exp01-explore';
+  } catch {
+    // Ignore malformed search strings
+  }
+  const parsed = parseInvestigateUrlParams(window.location.search);
+  return parsed.hasInvestigateView ? 'exp01-investigate' : 'home';
+}
+
+const VIEW_QUERY_BY_ROUTE: Partial<Record<PlatformRoute, string>> = {
+  about: 'about',
+  terms: 'terms',
+  privacy: 'privacy',
+  'exp01-discover': 'discover',
+  'exp01-explore': 'explore',
+  'exp01-investigate': 'investigate',
+};
+
+const ROUTE_DOCUMENT_TITLES: Record<PlatformRoute, Record<Language, string>> = {
+  home: {
+    ar: 'THE DIGITAL SOCIETY — المجتمع الرقمي',
+    en: 'THE DIGITAL SOCIETY — Interactive Media Experiences',
+  },
+  'exp01-discover': {
+    ar: '01 · اكتشف: وهم الأغلبية — THE DIGITAL SOCIETY',
+    en: '01 · Discover: Majority Illusion — THE DIGITAL SOCIETY',
+  },
+  'exp01-explore': {
+    ar: '02 · جرّب: محاكاة الشبكة — THE DIGITAL SOCIETY',
+    en: '02 · Explore: Network Simulation — THE DIGITAL SOCIETY',
+  },
+  'exp01-investigate': {
+    ar: '03 · حلّل: المختبر المتقدم — THE DIGITAL SOCIETY',
+    en: '03 · Investigate: Scientific Lab — THE DIGITAL SOCIETY',
+  },
+  about: {
+    ar: 'عن المنصة والمطوّر — THE DIGITAL SOCIETY',
+    en: 'About & Creator — THE DIGITAL SOCIETY',
+  },
+  terms: {
+    ar: 'شروط الاستخدام — THE DIGITAL SOCIETY',
+    en: 'Terms of Use — THE DIGITAL SOCIETY',
+  },
+  privacy: {
+    ar: 'سياسة الخصوصية — THE DIGITAL SOCIETY',
+    en: 'Privacy Policy — THE DIGITAL SOCIETY',
+  },
+};
+
+export function PlatformProvider({ children }: { children: ReactNode }) {
+  const [language, setLanguageState] = useState<Language>(readInitialLanguage);
+  const [currentRoute, setCurrentRoute] = useState<PlatformRoute>(readInitialRoute);
+  const [isInstructorMode, setIsInstructorMode] = useState<boolean>(false);
+  const [userInitialGuess, setUserInitialGuessState] = useState<number>(75);
+  const [discoverBeat, setDiscoverBeat] = useState<DiscoverBeat>(1);
+  const [exp01ActiveNodeIds, setExp01ActiveNodeIds] = useState<Set<number>>(
+    () => new Set<number>(RANDOM_10_IDS),
+  );
+  const [exp01Strategy, setExp01Strategy] = useState<Exp01Strategy>('random');
+  const [selectedPovNodeId, setSelectedPovNodeId] = useState<number | null>(
+    EXP01_DEFAULT_POV_NODE_ID,
+  );
+
+  const syncDocumentLanguage = useCallback((lang: Language) => {
+    if (typeof document === 'undefined') return;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  }, []);
+
+  useEffect(() => {
+    syncDocumentLanguage(language);
+  }, [language, syncDocumentLanguage]);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.title = ROUTE_DOCUMENT_TITLES[currentRoute][language];
+  }, [currentRoute, language]);
+
+  const setLanguage = useCallback(
+    (lang: Language) => {
+      setLanguageState(lang);
+      syncDocumentLanguage(lang);
+      try {
+        window.localStorage.setItem(STORAGE_KEY, lang);
+      } catch {
+        // Ignore storage access failures
+      }
+    },
+    [syncDocumentLanguage],
+  );
+
+  const toggleLanguage = useCallback(() => {
+    setLanguage(language === 'ar' ? 'en' : 'ar');
+  }, [language, setLanguage]);
+
+  const setUserInitialGuess = useCallback((value: number) => {
+    const clamped = Math.min(100, Math.max(0, Math.round(value)));
+    setUserInitialGuessState(Number.isFinite(clamped) ? clamped : 75);
+  }, []);
+
+  const navigate = useCallback(
+    (route: PlatformRoute, options?: NavigateOptions) => {
+      setCurrentRoute(route);
+      if (typeof options?.instructorMode === 'boolean') {
+        setIsInstructorMode(options.instructorMode);
+      }
+
+      if (typeof window !== 'undefined') {
+        try {
+          const url = new URL(window.location.href);
+          if (route === 'home') {
+            url.searchParams.delete('view');
+          } else {
+            const viewValue = VIEW_QUERY_BY_ROUTE[route];
+            if (viewValue) {
+              url.searchParams.set('view', viewValue);
+            }
+          }
+          if (route !== 'exp01-investigate') {
+            url.searchParams.delete('net');
+            url.searchParams.delete('assort');
+            url.searchParams.delete('strat');
+            url.searchParams.delete('p');
+            url.searchParams.delete('seed');
+            url.searchParams.delete('xray');
+          }
+          window.history.replaceState(window.history.state, '', url.toString());
+        } catch {
+          // Ignore URL history update errors in sandboxed iframes
+        }
+
+        if (options?.targetId) {
+          const targetId = options.targetId;
+          window.setTimeout(() => {
+            document
+              .getElementById(targetId)
+              ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 90);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    },
+    [],
+  );
+
+  const value = useMemo<PlatformContextValue>(
+    () => ({
+      language,
+      setLanguage,
+      toggleLanguage,
+      currentRoute,
+      navigate,
+      isInstructorMode,
+      setIsInstructorMode,
+      userInitialGuess,
+      setUserInitialGuess,
+      discoverBeat,
+      setDiscoverBeat,
+      exp01ActiveNodeIds,
+      setExp01ActiveNodeIds,
+      exp01Strategy,
+      setExp01Strategy,
+      selectedPovNodeId,
+      setSelectedPovNodeId,
+    }),
+    [
+      language,
+      setLanguage,
+      toggleLanguage,
+      currentRoute,
+      navigate,
+      isInstructorMode,
+      userInitialGuess,
+      setUserInitialGuess,
+      discoverBeat,
+      exp01ActiveNodeIds,
+      exp01Strategy,
+      selectedPovNodeId,
+    ],
+  );
+
+  return (
+    <PlatformContext.Provider value={value}>
+      {children}
+    </PlatformContext.Provider>
+  );
+}
+
+export function usePlatform(): PlatformContextValue {
+  const ctx = useContext(PlatformContext);
+  if (!ctx) {
+    throw new Error('usePlatform must be used inside a PlatformProvider');
+  }
+  return ctx;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "THE DIGITAL SOCIETY",
+  "description": "Interactive Media Experiences — Editorial publication and interactive educational simulation lab exploring digital media and social network phenomena.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
