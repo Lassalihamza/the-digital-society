@@ -513,18 +513,20 @@ export function InvestigatePage() {
       id="main-content"
       tabIndex={-1}
       data-contrast={isInstructorMode ? 'classroom' : undefined}
-      className={`${
+      className={`w-full max-w-full overflow-x-clip ${
         isInstructorMode ? 'py-4 sm:py-5' : 'py-6 sm:py-8 md:py-10'
       } focus:outline-none`}
     >
       <div
-        className={`tds-container ${
-          isInstructorMode ? 'tds-container--projector space-y-4' : 'space-y-6 md:space-y-8'
+        className={`tds-container w-full mx-auto px-4 sm:px-6 lg:px-8 overflow-x-clip ${
+          isInstructorMode
+            ? 'tds-container--projector max-w-[1680px] space-y-4'
+            : 'max-w-[1520px] space-y-6 md:space-y-8'
         }`}
       >
         {/* Section 01: Stage Header & Pin Snapshot A + Instructor Mode Trigger Bar */}
-        <section className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-[var(--color-border)]">
-          <div className="space-y-0.5">
+        <section className="min-w-0 flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-[var(--color-border)]">
+          <div className="min-w-0 space-y-0.5">
             <div
               dir="ltr"
               className="tds-font-mono text-[12px] font-semibold tracking-[0.04em] text-[var(--color-primary)] text-start"
@@ -536,8 +538,8 @@ export function InvestigatePage() {
             </h2>
           </div>
 
-          <div className="flex flex-col items-start md:items-end gap-1 md:shrink-0">
-            <div className="flex flex-wrap items-center gap-2">
+          <div className="min-w-0 w-full md:w-auto flex flex-col items-start md:items-end gap-1 md:shrink-0">
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
               {snapshotA === null ? (
                 <button
                   type="button"
@@ -609,31 +611,33 @@ export function InvestigatePage() {
 
         {/* Section 03 (Conditional): Ultra-Compact Classroom Projection Mode Bar */}
         {isInstructorMode && (
-          <InstructorLectureBar
-            language={language}
-            copy={copy.instructor}
-            lectureStep={lectureStep}
-            topology={topology}
-            assortativity={assortativity}
-            strategy={strategy}
-            prevalencePct={metrics.activeCount}
-            seed={seed}
-            actualPrevalencePct={metrics.actualPrevalencePct}
-            isRealityHidden={isRealityHidden}
-            pollEstimateInput={pollEstimateInput}
-            hasRevealedPoll={hasRevealedPoll}
-            onSelectLectureStep={handleSelectLectureStep}
-            onApplyPreset={handleApplyPreset}
-            onRevealWithXRay={handleRevealWithXRay}
-            onPollEstimateChange={setPollEstimateInput}
-            onPollEstimateCommit={handlePollCommit}
-          />
+          <div className="min-w-0 w-full max-w-full max-sm:[&_div.flex]:flex-wrap max-sm:[&_p]:whitespace-normal max-sm:[&_p]:min-w-0">
+            <InstructorLectureBar
+              language={language}
+              copy={copy.instructor}
+              lectureStep={lectureStep}
+              topology={topology}
+              assortativity={assortativity}
+              strategy={strategy}
+              prevalencePct={metrics.activeCount}
+              seed={seed}
+              actualPrevalencePct={metrics.actualPrevalencePct}
+              isRealityHidden={isRealityHidden}
+              pollEstimateInput={pollEstimateInput}
+              hasRevealedPoll={hasRevealedPoll}
+              onSelectLectureStep={handleSelectLectureStep}
+              onApplyPreset={handleApplyPreset}
+              onRevealWithXRay={handleRevealWithXRay}
+              onPollEstimateChange={setPollEstimateInput}
+              onPollEstimateCommit={handlePollCommit}
+            />
+          </div>
         )}
 
         {/* Section 02: Main 3-Column Analytical Workspace (310px | 1fr | 310px on XL, 280px | 1fr | 270px on LG) */}
-        <section className="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)_270px] xl:grid-cols-[310px_minmax(0,1fr)_310px] gap-4 xl:gap-6 items-stretch">
+        <section className="min-w-0 grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)_270px] xl:grid-cols-[310px_minmax(0,1fr)_310px] gap-4 xl:gap-6 items-stretch">
           {/* Column 1 (Start / Right in RTL): Variables & Controls */}
-          <div className="min-w-0 order-2 lg:order-1">
+          <div className="min-w-0 w-full max-w-full order-2 lg:order-1 max-sm:[&>section]:p-4 max-sm:[&_button]:px-2 max-sm:[&_button>span:first-child]:text-xs">
             <InvestigateControlsCard
               copy={copy.controls}
               topology={topology}
@@ -654,7 +658,7 @@ export function InvestigatePage() {
           </div>
 
           {/* Column 2 (Center): Interactive 100-Node Network Canvas */}
-          <div className="min-w-0 order-1 lg:order-2">
+          <div className="min-w-0 w-full max-w-full order-1 lg:order-2 max-sm:[&_.tds-dot-plate]:min-h-[320px] [&_.tds-dot-plate_svg]:w-full [&_.tds-dot-plate_svg]:max-w-full [&_.tds-dot-plate_svg]:h-auto [&_.tds-dot-plate_svg]:block">
             <InvestigateNetworkCanvas
               language={language}
               copy={copy.canvas}
@@ -675,7 +679,7 @@ export function InvestigatePage() {
           </div>
 
           {/* Column 3 (End / Left in RTL): 4 Scientific Metric Cards */}
-          <div className="min-w-0 order-3">
+          <div className="min-w-0 w-full max-w-full order-3 [&_section]:min-w-0 [&_.overflow-x-auto]:w-full [&_.overflow-x-auto]:max-w-full">
             <ScientificMetricsColumn
               language={language}
               copy={copy.metrics}
@@ -688,48 +692,56 @@ export function InvestigatePage() {
 
         {/* Tool D (Conditional): Snapshot A vs Current Run (B) Comparison Table */}
         {snapshotA && (
-          <SnapshotDiffCard
-            copy={copy.snapshot}
-            snapshotA={snapshotA}
-            currentRun={{
-              topology,
-              assortativity,
-              strategy,
-              seed,
-              metrics,
-            }}
-            onClearSnapshot={() => setSnapshotA(null)}
-          />
+          <div className="min-w-0 w-full max-w-full [&>section]:min-w-0 [&_.overflow-x-auto]:w-full [&_.overflow-x-auto]:max-w-full">
+            <SnapshotDiffCard
+              copy={copy.snapshot}
+              snapshotA={snapshotA}
+              currentRun={{
+                topology,
+                assortativity,
+                strategy,
+                seed,
+                metrics,
+              }}
+              onClearSnapshot={() => setSnapshotA(null)}
+            />
+          </div>
         )}
 
         {/* Tool A: Live Structural Causal Diagnosis Panel */}
-        <StructuralDiagnosisCard
-          copy={copy.diagnosis}
-          metrics={metrics}
-          strategy={strategy}
-          topology={topology}
-          isRealityHidden={isRealityHidden}
-        />
+        <div className="min-w-0 w-full max-w-full [&>section]:min-w-0 [&_div.grid]:min-w-0 [&_div.grid>div]:min-w-0 [&_.overflow-x-auto]:w-full [&_.overflow-x-auto]:max-w-full">
+          <StructuralDiagnosisCard
+            copy={copy.diagnosis}
+            metrics={metrics}
+            strategy={strategy}
+            topology={topology}
+            isRealityHidden={isRealityHidden}
+          />
+        </div>
 
         {/* Tool C: Side-by-Side Live Distortion Curve + Local Exposure Distribution */}
-        <AnalyticsChartsRow
-          copy={copy.charts}
-          curvePoints={distortionCurve}
-          histogramBins={histogramBins}
-          currentPrevalencePct={metrics.actualPrevalencePct}
-          currentMirPct={metrics.majorityIllusionRatePct}
-          isRealityHidden={isRealityHidden}
-          onHoverBinNodes={setHoveredBinNodeIds}
-        />
+        <div className="min-w-0 w-full max-w-full [&>section]:min-w-0 [&>section>article]:min-w-0 [&_svg[role='img']]:w-full [&_svg[role='img']]:max-w-full [&_svg[role='img']]:h-auto [&_svg[role='img']]:block">
+          <AnalyticsChartsRow
+            copy={copy.charts}
+            curvePoints={distortionCurve}
+            histogramBins={histogramBins}
+            currentPrevalencePct={metrics.actualPrevalencePct}
+            currentMirPct={metrics.majorityIllusionRatePct}
+            isRealityHidden={isRealityHidden}
+            onHoverBinNodes={setHoveredBinNodeIds}
+          />
+        </div>
 
         {/* Section 04: Academic Grounding, Reproducible Export (Tool E) & Media Bridge */}
-        <InvestigateAcademicFooter
-          copy={copy.academic}
-          seedFormatted={seedFormatted}
-          onBuildShareUrl={handleBuildShareUrl}
-          onExportCsv={handleExportCsv}
-          onNavigateHome={() => navigate('home')}
-        />
+        <div className="min-w-0 w-full max-w-full [&>div>div>section]:min-w-0 [&_.overflow-x-auto]:w-full [&_.overflow-x-auto]:max-w-full">
+          <InvestigateAcademicFooter
+            copy={copy.academic}
+            seedFormatted={seedFormatted}
+            onBuildShareUrl={handleBuildShareUrl}
+            onExportCsv={handleExportCsv}
+            onNavigateHome={() => navigate('home')}
+          />
+        </div>
       </div>
 
       {/* Non-Blocking Interactive Lab Guide Drawer */}
