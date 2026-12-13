@@ -620,7 +620,8 @@ function finalizeNetworkGraph(
 /**
  * Generates a deterministic 100-node undirected simple graph for Stage 03 (INVESTIGATE):
  * - Scale-Free with seed 481 reuses the exact verified EXP01_NETWORK from DISCOVER & EXPLORE.
- * - Scale-Free with any other seed generates a Barabási–Albert preferential attachment graph (m = 3).
+ * - Scale-Free with any other seed generates a Barabási–Albert preferential attachment variant (N = 100, m = 2)
+ *   using superlinear degree weights (k_i + 1)^1.45.
  * - Erdős–Rényi generates a random G(100, 0.058) graph matching average degree density (~5.7),
  *   with every node guaranteed degree >= 1.
  */

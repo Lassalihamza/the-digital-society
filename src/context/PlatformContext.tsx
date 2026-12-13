@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -26,6 +27,7 @@ interface PlatformContextValue {
   setLanguage: (lang: Language) => void;
   toggleLanguage: () => void;
   currentRoute: PlatformRoute;
+  routeRevision: number;
   navigate: (route: PlatformRoute, options?: NavigateOptions) => void;
   isInstructorMode: boolean;
   setIsInstructorMode: (value: boolean) => void;
@@ -79,10 +81,9 @@ function readInitialLanguage(): Language {
   return 'ar';
 }
 
-function readInitialRoute(): PlatformRoute {
-  if (typeof window === 'undefined') return 'home';
+function readRouteFromSearch(search: string): PlatformRoute {
   try {
-    const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(search);
     const view = params.get('view');
     if (view === 'about') return 'about';
     if (view === 'terms') return 'terms';
@@ -92,8 +93,20 @@ function readInitialRoute(): PlatformRoute {
   } catch {
     // Ignore malformed search strings
   }
-  const parsed = parseInvestigateUrlParams(window.location.search);
+  const parsed = parseInvestigateUrlParams(search);
   return parsed.hasInvestigateView ? 'exp01-investigate' : 'home';
+}
+
+function readInitialRoute(): PlatformRoute {
+  return typeof window === 'undefined'
+    ? 'home'
+    : readRouteFromSearch(window.location.search);
+}
+
+function getScrollBehavior(): ScrollBehavior {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ? 'auto'
+    : 'smooth';
 }
 
 const VIEW_QUERY_BY_ROUTE: Partial<Record<PlatformRoute, string>> = {
@@ -139,6 +152,7 @@ const ROUTE_DOCUMENT_TITLES: Record<PlatformRoute, Record<Language, string>> = {
 export function PlatformProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>(readInitialLanguage);
   const [currentRoute, setCurrentRoute] = useState<PlatformRoute>(readInitialRoute);
+  const [routeRevision, setRouteRevision] = useState(0);
   const [isInstructorMode, setIsInstructorMode] = useState<boolean>(false);
   const [userInitialGuess, setUserInitialGuessState] = useState<number>(75);
   const [discoverBeat, setDiscoverBeat] = useState<DiscoverBeat>(1);
@@ -149,6 +163,8 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
   const [selectedPovNodeId, setSelectedPovNodeId] = useState<number | null>(
     EXP01_DEFAULT_POV_NODE_ID,
   );
+  const pendingTargetIdRef = useRef<string | null>(null);
+  const previousNavigationRef = useRef({ currentRoute, routeRevision });
 
   const syncDocumentLanguage = useCallback((lang: Language) => {
     if (typeof document === 'undefined') return;
@@ -164,6 +180,43 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
     if (typeof document === 'undefined') return;
     document.title = ROUTE_DOCUMENT_TITLES[currentRoute][language];
   }, [currentRoute, language]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const previous = previousNavigationRef.current;
+    previousNavigationRef.current = { currentRoute, routeRevision };
+    if (
+      previous.currentRoute === currentRoute &&
+      previous.routeRevision === routeRevision
+    ) {
+      return;
+    }
+
+    const targetId = pendingTargetIdRef.current;
+    pendingTargetIdRef.current = null;
+    const frame = window.requestAnimationFrame(() => {
+      if (targetId) {
+        document
+          .getElementById(targetId)
+          ?.scrollIntoView({ behavior: getScrollBehavior(), block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: getScrollBehavior() });
+      }
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [currentRoute, routeRevision]);
+
+  useEffect(() => {
+    const handlePopState = (event: PopStateEvent) => {
+      setCurrentRoute(readRouteFromSearch(window.location.search));
+      setIsInstructorMode(Boolean(event.state && event.state.instructorMode));
+      pendingTargetIdRef.current = null;
+      setRouteRevision((revision) => revision + 1);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   const setLanguage = useCallback(
     (lang: Language) => {
@@ -189,12 +242,22 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
 
   const navigate = useCallback(
     (route: PlatformRoute, options?: NavigateOptions) => {
-      setCurrentRoute(route);
+      const routeChanged = route !== currentRoute;
+      const nextInstructorMode =
+        typeof options?.instructorMode === 'boolean'
+          ? options.instructorMode
+          : isInstructorMode;
+
       if (typeof options?.instructorMode === 'boolean') {
         setIsInstructorMode(options.instructorMode);
       }
 
-      if (typeof window !== 'undefined') {
+      if (routeChanged) {
+        pendingTargetIdRef.current = options?.targetId ?? null;
+        setCurrentRoute(route);
+      }
+
+      if (typeof window !== 'undefined' && routeChanged) {
         try {
           const url = new URL(window.location.href);
           if (route === 'home') {
@@ -206,31 +269,31 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
             }
           }
           if (route !== 'exp01-investigate') {
-            url.searchParams.delete('net');
-            url.searchParams.delete('assort');
-            url.searchParams.delete('strat');
-            url.searchParams.delete('p');
-            url.searchParams.delete('seed');
-            url.searchParams.delete('xray');
+            for (const key of ['net', 'assort', 'strat', 'p', 'seed', 'xray']) {
+              url.searchParams.delete(key);
+            }
           }
-          window.history.replaceState(window.history.state, '', url.toString());
+          window.history.pushState(
+            { route, instructorMode: nextInstructorMode },
+            '',
+            url.toString(),
+          );
         } catch {
           // Ignore URL history update errors in sandboxed iframes
         }
-
+      } else if (typeof window !== 'undefined') {
+        const behavior = getScrollBehavior();
         if (options?.targetId) {
-          const targetId = options.targetId;
-          window.setTimeout(() => {
-            document
-              .getElementById(targetId)
-              ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }, 90);
+          document
+            .getElementById(options.targetId)
+            ?.scrollIntoView({ behavior, block: 'start' });
         } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          window.scrollTo({ top: 0, behavior });
         }
       }
+
     },
-    [],
+    [currentRoute, isInstructorMode],
   );
 
   const value = useMemo<PlatformContextValue>(
@@ -239,6 +302,7 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
       setLanguage,
       toggleLanguage,
       currentRoute,
+      routeRevision,
       navigate,
       isInstructorMode,
       setIsInstructorMode,
@@ -258,6 +322,7 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
       setLanguage,
       toggleLanguage,
       currentRoute,
+      routeRevision,
       navigate,
       isInstructorMode,
       userInitialGuess,

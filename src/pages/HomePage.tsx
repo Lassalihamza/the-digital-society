@@ -5,7 +5,7 @@ import type { PageStatus } from '../types/platform';
 import { HeroNetworkIllustration } from '../components/home/HeroNetworkIllustration';
 import {
   ActiveExperimentCard,
-  LockedExperimentCard,
+  UpcomingResearchRoadmap,
 } from '../components/home/ExperimentCard';
 import { HomepageSkeleton } from '../components/home/HomepageSkeleton';
 import { ErrorBanner } from '../components/common/ErrorBanner';
@@ -116,18 +116,19 @@ export function HomePage({ status, onRetry }: HomePageProps) {
               onRetry={onRetry}
             />
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              <div className="lg:col-span-8 flex">
+            <>
+              <div className="grid grid-cols-1 items-stretch">
                 <ActiveExperimentCard
                   language={language}
                   copy={copy.gallery.exp01}
                   onStart={() => navigate('exp01-discover')}
                 />
               </div>
-              <div className="lg:col-span-4 flex">
-                <LockedExperimentCard copy={copy.gallery.exp02} />
-              </div>
-            </div>
+              <UpcomingResearchRoadmap
+                language={language}
+                copy={copy.gallery.exp02}
+              />
+            </>
           )}
         </div>
       </section>

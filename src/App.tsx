@@ -29,7 +29,7 @@ function readInitialPageStatus(): PageStatus {
 }
 
 function PlatformShell() {
-  const { currentRoute, language } = usePlatform();
+  const { currentRoute, routeRevision, language } = usePlatform();
   const [pageStatus, setPageStatus] = useState<PageStatus>(readInitialPageStatus);
 
   const handleRetry = useCallback(() => {
@@ -59,7 +59,7 @@ function PlatformShell() {
       <GlobalHeader />
 
       <div className="flex-1">
-        <div key={currentRoute} className="tds-page-enter">
+        <div key={`${currentRoute}-${routeRevision}`} className="tds-page-enter">
           {currentRoute === 'home' ? (
             <HomePage status={pageStatus} onRetry={handleRetry} />
           ) : currentRoute === 'exp01-discover' ? (

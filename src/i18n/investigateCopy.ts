@@ -475,7 +475,7 @@ export const INVESTIGATE_COPY: Record<Language, InvestigateCopy> = {
         },
       ],
       nextExperimentText:
-        'التجربة القادمة · EXPERIMENT 02: لولب الصمت (Spiral of Silence) — قريباً',
+        'ضمن الأجندة البحثية القادمة · الدراسة 02: لولب الصمت (Spiral of Silence)',
       backHomeBtn: 'العودة إلى الرئيسية (Home)',
     },
   },
@@ -744,7 +744,7 @@ export const INVESTIGATE_COPY: Record<Language, InvestigateCopy> = {
         { text: 'Real-world coordinated manipulation or bot intent.' },
       ],
       nextExperimentText:
-        'Next Experiment · EXPERIMENT 02: Spiral of Silence — Coming Soon',
+        'ON THE RESEARCH ROADMAP · STUDY 02: Spiral of Silence',
       backHomeBtn: 'Back to Home',
     },
   },

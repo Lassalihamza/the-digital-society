@@ -38,12 +38,10 @@ export interface HomepageCopy {
       ctaLabel: string;
     };
     exp02: {
-      eyebrow: string;
-      statusBadge: string;
+      roadmapLabel: string;
       title: string;
       englishTerm: string;
       teaser: string;
-      footerStatus: string;
     };
   };
   philosophy: {
@@ -94,41 +92,39 @@ export const HOMEPAGE_COPY: Record<Language, HomepageCopy> = {
       enLabel: 'EN',
     },
     hero: {
-      eyebrow: 'INTERACTIVE MEDIA EXPERIENCES',
+      eyebrow: 'الإصدار الافتتاحي · الدراسة 01',
       brandTitle: 'THE DIGITAL SOCIETY',
       headline: 'تجارب بصرية وتفاعلية لاستكشاف ظواهر الإعلام والمجتمع الرقمي',
       subheadline:
-        'اكتشف الظواهر التي تشكّل عالمنا الرقمي. شاهدها، جرّبها بنفسك، وحلّل الآليات التي تقف خلفها.',
+        'ابدأ بالدراسة الافتتاحية المكتملة حول وهم الأغلبية: تجربة تفاعلية مستقلة تجمع الاكتشاف والتجريب والمختبر التعليمي.',
       primaryCta: 'ابدأ التجربة 01',
       secondaryCta: 'كيف تعمل المنصة؟',
       captionLeft: 'A STUDY OF DIGITAL SOCIETY',
-      captionRight: '01 / 02',
+      captionRight: 'STUDY 01 · INAUGURAL',
       diagramAriaLabel: 'رسم توضيحي لشبكة علاقات اجتماعية تضم أفراداً مرتبطين بخطوط',
     },
     gallery: {
       sectionTitle: 'التجارب التفاعلية',
       sectionSubtitle: 'INTERACTIVE EXPERIMENTS',
       exp01: {
-        eyebrow: 'EXPERIMENT 01 · متاحة الآن',
+        eyebrow: 'الإصدار الافتتاحي · الدراسة 01',
         statusBadge: 'LIVE',
         title: 'كم هم حقاً؟',
         subtitle: 'وهم الأغلبية (Majority Illusion)',
         description:
-          'كيف يمكن لأقلية صغيرة أن تبدو أغلبية محلية بسبب بنية شبكة العلاقات؟',
+          'دراسة تفاعلية مكتملة بذاتها تستكشف كيف تبدو الأقلية أغلبية محلية بسبب بنية شبكة العلاقات.',
         tags: ['اكتشف · جرّب · حلّل', 'وضع المحاضرة (Instructor Mode)'],
         previewTrueRatioValue: '10%',
         previewTrueRatioLabel: 'انتشار حقيقي توضيحي',
-        previewLocalMajorityValue: '?',
-        previewLocalMajorityLabel: 'الأغلبية المحلية',
+        previewLocalMajorityValue: '68%',
+        previewLocalMajorityLabel: 'مع استراتيجية تفعيل المؤثرين',
         ctaLabel: 'ابدأ التجربة',
       },
       exp02: {
-        eyebrow: 'EXPERIMENT 02',
-        statusBadge: 'قريباً',
-        title: 'لولب الصمت',
+        roadmapLabel: 'الأجندة البحثية القادمة',
+        title: '02 · لولب الصمت',
         englishTerm: 'Spiral of Silence',
-        teaser: 'ماذا يحدث عندما يقرر من يظن نفسه أقلية أن يصمت؟',
-        footerStatus: 'غير متاحة حالياً',
+        teaser: 'دراسة قادمة حول أثر تصوّر الرأي السائد في قرار الأفراد بالتعبير أو الصمت.',
       },
     },
     philosophy: {
@@ -193,42 +189,40 @@ export const HOMEPAGE_COPY: Record<Language, HomepageCopy> = {
       enLabel: 'EN',
     },
     hero: {
-      eyebrow: 'INTERACTIVE MEDIA EXPERIENCES',
+      eyebrow: 'INAUGURAL RELEASE · STUDY 01',
       brandTitle: 'THE DIGITAL SOCIETY',
       headline: 'Visual & interactive experiments exploring digital media and society',
       subheadline:
-        'Discover the phenomena shaping our digital world. Witness them, test them yourself, and analyze the mechanisms behind them.',
+        'Begin with the complete inaugural study of the Majority Illusion: a self-contained interactive experience spanning discovery, exploration, and a teaching lab.',
       primaryCta: 'Start Experiment 01',
       secondaryCta: 'How the platform works',
       captionLeft: 'A STUDY OF DIGITAL SOCIETY',
-      captionRight: '01 / 02',
+      captionRight: 'STUDY 01 · INAUGURAL',
       diagramAriaLabel: 'Editorial illustration of an interconnected social network of people',
     },
     gallery: {
       sectionTitle: 'Interactive Experiments',
       sectionSubtitle: 'INTERACTIVE EXPERIMENTS',
       exp01: {
-        eyebrow: 'EXPERIMENT 01 · AVAILABLE NOW',
+        eyebrow: 'INAUGURAL RELEASE · STUDY 01',
         statusBadge: 'LIVE',
         title: 'How Many Are They Really?',
         subtitle: 'The Majority Illusion',
         description:
-          'How can a small 10% minority appear as a local majority depending on network structure?',
+          'A complete, self-contained interactive study of how network structure can make a small minority appear as a local majority.',
         tags: ['Discover · Explore · Investigate', 'Instructor Mode'],
         previewTrueRatioValue: '10%',
         previewTrueRatioLabel: 'Illustrative true prevalence',
-        previewLocalMajorityValue: '?',
-        previewLocalMajorityLabel: 'Local majority',
+        previewLocalMajorityValue: '68%',
+        previewLocalMajorityLabel: 'under Hubs activation',
         ctaLabel: 'Start Experiment',
       },
       exp02: {
-        eyebrow: 'EXPERIMENT 02',
-        statusBadge: 'Coming Soon',
-        title: 'Spiral of Silence',
+        roadmapLabel: 'UPCOMING RESEARCH ROADMAP',
+        title: '02 · Spiral of Silence',
         englishTerm: 'Spiral of Silence',
         teaser:
-          'What happens when people who perceive themselves as a minority choose silence?',
-        footerStatus: 'Currently unavailable',
+          'A planned study on how perceptions of prevailing opinion shape people’s decisions to speak or remain silent.',
       },
     },
     philosophy: {

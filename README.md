@@ -5,7 +5,7 @@
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-THE%20DIGITAL%20SOCIETY-94432E?style=flat-square)](https://github.com/Lassalihamza)
 [![Tech Stack](https://img.shields.io/badge/React%20%2B%20TypeScript-Tailwind%20CSS-5E6C52?style=flat-square)](#tech-stack)
 [![Bilingual](https://img.shields.io/badge/Bilingual-Arabic%20RTL%20%7C%20English%20LTR-292A26?style=flat-square)](#features)
-[![Version](https://img.shields.io/badge/Version-v1.0.1-686A62?style=flat-square)](#)
+[![Version](https://img.shields.io/badge/Version-v1.0.0-686A62?style=flat-square)](#)
 
 ---
 
@@ -27,6 +27,7 @@ Grounded in **Lerman, Yan, & Wu (2016)**, Experiment 01 demonstrates how a small
 
 Let $x_i \in \{0, 1\}$ denote whether node $i$ holds the active opinion, $k_i = |\mathcal{N}(i)|$ be its degree, and $a_i = \sum_{j \in \mathcal{N}(i)} x_j$ be its number of active neighbors:
 
+* **Network topologies:** the canonical `SEED-0481` graph is retained for the verified Study 01 results. Other generated Scale-Free graphs use **Barabási–Albert preferential attachment ($N = 100$, $m = 2$)** with the implementation's superlinear degree weight $(k_i + 1)^{1.45}$; the comparison topology is **Erdős–Rényi ($N = 100$, $p = 0.058$)**.
 * **Actual Prevalence ($p$):**
   $$p = \frac{1}{N} \sum_{i=1}^{N} x_i$$
 * **Majority Illusion Rate ($\text{MIR}$):**
@@ -55,8 +56,9 @@ Let $x_i \in \{0, 1\}$ denote whether node $i$ holds the active opinion, $k_i = 
 
 ## Tech Stack
 
-* **Frontend:** React 18, TypeScript, Vite
+* **Frontend:** React 19, TypeScript, Vite
 * **Styling:** Tailwind CSS + Custom CSS Design Tokens (`Global Design System v1.0.1`)
+* **Testing:** Vitest
 * **Typography:** `Noto Naskh Arabic`, `Source Serif 4`, `IBM Plex Sans Arabic`, `IBM Plex Mono`
 * **Icons:** `lucide-react` + custom monochrome editorial SVGs
 
@@ -78,6 +80,14 @@ npm run dev
 # 4. Build for production
 npm run build
 ```
+
+## Running Tests
+
+```bash
+npm test
+```
+
+The Vitest suites verify deterministic 100-node graph generation and topology invariants, the strict local-majority threshold, the `SEED-0481` scientific metrics, degree-preserving assortativity rewiring, and finite results for isolated-node and zero-variance edge cases.
 
 ---
 

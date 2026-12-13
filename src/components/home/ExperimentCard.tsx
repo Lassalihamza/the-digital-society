@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowLeftRight, ArrowRight, Lock } from 'lucide-react';
+import { ArrowLeft, ArrowLeftRight, ArrowRight } from 'lucide-react';
 import type { HomepageCopy } from '../../i18n/homepageCopy';
 import type { Language } from '../../types/platform';
 
@@ -160,50 +160,49 @@ export function ActiveExperimentCard({
   );
 }
 
-interface LockedExperimentCardProps {
+interface UpcomingResearchRoadmapProps {
+  language: Language;
   copy: HomepageCopy['gallery']['exp02'];
 }
 
-export function LockedExperimentCard({ copy }: LockedExperimentCardProps) {
+export function UpcomingResearchRoadmap({
+  language,
+  copy,
+}: UpcomingResearchRoadmapProps) {
   return (
-    <article
-      aria-disabled="true"
-      className="tds-card-locked w-full flex flex-col justify-between"
+    <aside
+      aria-labelledby="upcoming-research-heading"
+      className="mt-5 rounded-[var(--radius-card)] bg-[var(--color-surface-muted)] border border-[var(--color-border)] p-4 sm:p-5"
     >
-      <div>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span
-            dir="ltr"
-            className="tds-font-mono text-[12px] font-medium tracking-[0.04em] text-[var(--color-text-muted)]"
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-6">
+        <div className="min-w-0">
+          <p
+            dir="auto"
+            className="tds-font-mono text-[11px] sm:text-[12px] font-medium tracking-[0.04em] text-[var(--color-primary)]"
           >
-            {copy.eyebrow}
-          </span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-[var(--radius-badge)] bg-[var(--color-bg-paper)] border border-[var(--color-border)] text-[12px] font-medium text-[var(--color-text-muted)]">
-            {copy.statusBadge}
-          </span>
+            {copy.roadmapLabel}
+          </p>
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mt-1">
+            <h3
+              id="upcoming-research-heading"
+              className="tds-font-display text-[18px] sm:text-[20px] font-semibold text-[var(--color-text-primary)]"
+            >
+              {copy.title}
+            </h3>
+            {language === 'ar' && (
+              <span
+                dir="ltr"
+                className="tds-font-en-editorial text-[14px] text-[var(--color-text-secondary)]"
+              >
+                {copy.englishTerm}
+              </span>
+            )}
+          </div>
         </div>
-
-        <h3 className="tds-font-display tds-type-h3 text-[var(--color-text-secondary)] mt-3">
-          {copy.title}
-        </h3>
-        <p
-          dir="ltr"
-          className="tds-font-en-editorial text-[15px] text-[var(--color-text-muted)] mt-1 text-start"
-        >
-          {copy.englishTerm}
-        </p>
-
-        <hr className="border-0 border-t border-[var(--color-border)] my-4" />
-
-        <p className="tds-type-small text-[var(--color-text-muted)]">
+        <p className="tds-type-small text-[var(--color-text-secondary)] max-w-[62ch]">
           {copy.teaser}
         </p>
       </div>
-
-      <div className="mt-6 pt-4 border-t border-[var(--color-border)] flex items-center gap-2 text-[14px] font-medium text-[var(--color-text-muted)] select-none cursor-default">
-        <Lock size={16} strokeWidth={1.75} aria-hidden="true" />
-        <span>{copy.footerStatus}</span>
-      </div>
-    </article>
+    </aside>
   );
 }

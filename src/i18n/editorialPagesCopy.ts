@@ -107,7 +107,7 @@ export const EDITORIAL_CHROME_COPY: Record<Language, GlobalChromeCopy> = {
         investigate: '03 · المختبر المتقدم (Investigate)',
         instructor: 'وضع المحاضرة (Instructor Mode)',
       },
-      upcomingLabel: 'التجربة 02: لولب الصمت — قريباً',
+      upcomingLabel: 'الأجندة البحثية القادمة: الدراسة 02 · لولب الصمت',
       colInfoTitle: 'معلومات وسياسات',
       colInfoLinks: {
         about: 'عن المنصة والمطوّر',
@@ -232,7 +232,7 @@ export const EDITORIAL_CHROME_COPY: Record<Language, GlobalChromeCopy> = {
         investigate: '03 · Scientific Lab',
         instructor: 'Launch Instructor Mode',
       },
-      upcomingLabel: 'Experiment 02: Spiral of Silence — Coming Soon',
+      upcomingLabel: 'Research Roadmap: Study 02 · Spiral of Silence',
       colInfoTitle: 'Information & Legal',
       colInfoLinks: {
         about: 'About Platform & Creator',
