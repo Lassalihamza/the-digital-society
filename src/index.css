@@ -1,2 +1,17 @@
 @import "tailwindcss";
 @import "./styles/tokens.css";
+/* منع انزياح الصفحات أفقياً على الهواتف في وضع RTL */
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ضمان عدم تجاوز أي رسم SVG أو حاوية لعرض شاشة الهاتف */
+svg {
+  max-width: 100%;
+  height: auto;
+}

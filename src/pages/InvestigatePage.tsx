@@ -513,20 +513,20 @@ export function InvestigatePage() {
       id="main-content"
       tabIndex={-1}
       data-contrast={isInstructorMode ? 'classroom' : undefined}
-      className={`w-full max-w-full overflow-x-clip ${
+      className={`w-full max-w-full overflow-x-hidden ${
         isInstructorMode ? 'py-4 sm:py-5' : 'py-6 sm:py-8 md:py-10'
       } focus:outline-none`}
     >
       <div
-        className={`tds-container w-full mx-auto px-4 sm:px-6 lg:px-8 overflow-x-clip ${
+        className={`tds-container w-full mx-auto px-4 sm:px-6 lg:px-8 overflow-x-hidden ${
           isInstructorMode
             ? 'tds-container--projector max-w-[1680px] space-y-4'
             : 'max-w-[1520px] space-y-6 md:space-y-8'
         }`}
       >
         {/* Section 01: Stage Header & Pin Snapshot A + Instructor Mode Trigger Bar */}
-        <section className="min-w-0 flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-[var(--color-border)]">
-          <div className="min-w-0 space-y-0.5">
+        <section className="min-w-0 max-w-full flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-[var(--color-border)]">
+          <div className="min-w-0 max-w-full space-y-0.5">
             <div
               dir="ltr"
               className="tds-font-mono text-[12px] font-semibold tracking-[0.04em] text-[var(--color-primary)] text-start"
@@ -538,7 +538,7 @@ export function InvestigatePage() {
             </h2>
           </div>
 
-          <div className="min-w-0 w-full md:w-auto flex flex-col items-start md:items-end gap-1 md:shrink-0">
+          <div className="min-w-0 w-full max-w-full md:w-auto flex flex-col items-start md:items-end gap-1 md:shrink-0">
             <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
               {snapshotA === null ? (
                 <button
@@ -611,7 +611,7 @@ export function InvestigatePage() {
 
         {/* Section 03 (Conditional): Ultra-Compact Classroom Projection Mode Bar */}
         {isInstructorMode && (
-          <div className="min-w-0 w-full max-w-full max-sm:[&_div.flex]:flex-wrap max-sm:[&_p]:whitespace-normal max-sm:[&_p]:min-w-0">
+          <div className="min-w-0 w-full max-w-full [&>section]:min-w-0 [&>section]:max-w-full max-sm:[&_div.flex]:flex-wrap max-sm:[&_p]:whitespace-normal max-sm:[&_p]:min-w-0">
             <InstructorLectureBar
               language={language}
               copy={copy.instructor}
@@ -635,9 +635,9 @@ export function InvestigatePage() {
         )}
 
         {/* Section 02: Main 3-Column Analytical Workspace (310px | 1fr | 310px on XL, 280px | 1fr | 270px on LG) */}
-        <section className="min-w-0 grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)_270px] xl:grid-cols-[310px_minmax(0,1fr)_310px] gap-4 xl:gap-6 items-stretch">
+        <section className="min-w-0 max-w-full grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)_270px] xl:grid-cols-[310px_minmax(0,1fr)_310px] gap-4 xl:gap-6 items-stretch">
           {/* Column 1 (Start / Right in RTL): Variables & Controls */}
-          <div className="min-w-0 w-full max-w-full order-2 lg:order-1 max-sm:[&>section]:p-4 max-sm:[&_button]:px-2 max-sm:[&_button>span:first-child]:text-xs">
+          <div className="min-w-0 w-full max-w-full order-2 lg:order-1 [&>section]:min-w-0 [&>section]:max-w-full max-sm:[&>section]:p-4 max-sm:[&_button]:px-2 max-sm:[&_button>span:first-child]:text-xs">
             <InvestigateControlsCard
               copy={copy.controls}
               topology={topology}
@@ -658,7 +658,7 @@ export function InvestigatePage() {
           </div>
 
           {/* Column 2 (Center): Interactive 100-Node Network Canvas */}
-          <div className="min-w-0 w-full max-w-full order-1 lg:order-2 max-sm:[&_.tds-dot-plate]:min-h-[320px] [&_.tds-dot-plate_svg]:w-full [&_.tds-dot-plate_svg]:max-w-full [&_.tds-dot-plate_svg]:h-auto [&_.tds-dot-plate_svg]:block">
+          <div className="min-w-0 w-full max-w-full order-1 lg:order-2 [&>div]:min-w-0 [&>div]:max-w-full max-sm:[&_.tds-dot-plate]:min-h-[320px] [&_.tds-dot-plate_svg]:w-full [&_.tds-dot-plate_svg]:max-w-full [&_.tds-dot-plate_svg]:h-auto [&_.tds-dot-plate_svg]:block">
             <InvestigateNetworkCanvas
               language={language}
               copy={copy.canvas}
@@ -679,7 +679,7 @@ export function InvestigatePage() {
           </div>
 
           {/* Column 3 (End / Left in RTL): 4 Scientific Metric Cards */}
-          <div className="min-w-0 w-full max-w-full order-3 [&_section]:min-w-0 [&_.overflow-x-auto]:w-full [&_.overflow-x-auto]:max-w-full">
+          <div className="min-w-0 w-full max-w-full order-3 [&>section]:min-w-0 [&>section]:max-w-full [&>section>div]:min-w-0 [&>section>div>div]:min-w-0 [&>section>div>div]:max-w-full [&_.overflow-x-auto]:w-full [&_.overflow-x-auto]:max-w-full [&_.overflow-x-auto]:overflow-x-auto [&_.overflow-x-auto]:justify-start sm:[&_.overflow-x-auto]:justify-center">
             <ScientificMetricsColumn
               language={language}
               copy={copy.metrics}
@@ -692,7 +692,7 @@ export function InvestigatePage() {
 
         {/* Tool D (Conditional): Snapshot A vs Current Run (B) Comparison Table */}
         {snapshotA && (
-          <div className="min-w-0 w-full max-w-full [&>section]:min-w-0 [&_.overflow-x-auto]:w-full [&_.overflow-x-auto]:max-w-full">
+          <div className="min-w-0 w-full max-w-full [&>section]:min-w-0 [&>section]:max-w-full [&_.overflow-x-auto]:w-full [&_.overflow-x-auto]:max-w-full [&_.overflow-x-auto]:overflow-x-auto">
             <SnapshotDiffCard
               copy={copy.snapshot}
               snapshotA={snapshotA}
@@ -709,7 +709,7 @@ export function InvestigatePage() {
         )}
 
         {/* Tool A: Live Structural Causal Diagnosis Panel */}
-        <div className="min-w-0 w-full max-w-full [&>section]:min-w-0 [&_div.grid]:min-w-0 [&_div.grid>div]:min-w-0 [&_.overflow-x-auto]:w-full [&_.overflow-x-auto]:max-w-full">
+        <div className="min-w-0 w-full max-w-full [&>section]:min-w-0 [&>section]:max-w-full [&_div.grid]:min-w-0 [&_div.grid>div]:min-w-0 [&_div.grid>div]:max-w-full [&_.overflow-x-auto]:w-full [&_.overflow-x-auto]:max-w-full [&_.overflow-x-auto]:overflow-x-auto [&_.overflow-x-auto]:justify-start sm:[&_.overflow-x-auto]:justify-center">
           <StructuralDiagnosisCard
             copy={copy.diagnosis}
             metrics={metrics}
@@ -720,7 +720,7 @@ export function InvestigatePage() {
         </div>
 
         {/* Tool C: Side-by-Side Live Distortion Curve + Local Exposure Distribution */}
-        <div className="min-w-0 w-full max-w-full [&>section]:min-w-0 [&>section>article]:min-w-0 [&_svg[role='img']]:w-full [&_svg[role='img']]:max-w-full [&_svg[role='img']]:h-auto [&_svg[role='img']]:block">
+        <div className="min-w-0 w-full max-w-full [&>section]:min-w-0 [&>section]:max-w-full [&>section>article]:min-w-0 [&>section>article]:max-w-full [&_svg[role='img']]:w-full [&_svg[role='img']]:max-w-full [&_svg[role='img']]:h-auto [&_svg[role='img']]:block">
           <AnalyticsChartsRow
             copy={copy.charts}
             curvePoints={distortionCurve}
@@ -733,7 +733,7 @@ export function InvestigatePage() {
         </div>
 
         {/* Section 04: Academic Grounding, Reproducible Export (Tool E) & Media Bridge */}
-        <div className="min-w-0 w-full max-w-full [&>div>div>section]:min-w-0 [&_.overflow-x-auto]:w-full [&_.overflow-x-auto]:max-w-full">
+        <div className="min-w-0 w-full max-w-full [&>div]:min-w-0 [&>div]:max-w-full [&>div>div]:min-w-0 [&>div>div>section]:min-w-0 [&>div>div>section]:max-w-full [&_div.grid]:min-w-0 [&_div.grid>div]:min-w-0 [&_div.grid>div]:max-w-full [&_.overflow-x-auto]:w-full [&_.overflow-x-auto]:max-w-full [&_.overflow-x-auto]:overflow-x-auto">
           <InvestigateAcademicFooter
             copy={copy.academic}
             seedFormatted={seedFormatted}
@@ -745,12 +745,14 @@ export function InvestigatePage() {
       </div>
 
       {/* Non-Blocking Interactive Lab Guide Drawer */}
-      <LabGuideDrawer
-        isOpen={isLabGuideOpen}
-        language={language}
-        onClose={() => setIsLabGuideOpen(false)}
-        onApplyGuidePreset={handleApplyGuidePreset}
-      />
+      {isLabGuideOpen && (
+        <LabGuideDrawer
+          isOpen={isLabGuideOpen}
+          language={language}
+          onClose={() => setIsLabGuideOpen(false)}
+          onApplyGuidePreset={handleApplyGuidePreset}
+        />
+      )}
     </main>
   );
 }
