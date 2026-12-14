@@ -1,789 +1,398 @@
 import type { Language } from '../../types/platform';
-import type { PhenomenonAppliedGuide } from '../../types/phenomenon';
+import type {
+  BilingualText,
+  PhenomenonAppliedGuide,
+} from '../../types/phenomenon';
 
-export type InlineTextSegment =
-  | { type: 'text'; text: string }
-  | { type: 'bdi'; text: string }
-  | { type: 'strong'; text: string }
-  | { type: 'ref'; refId: string };
+export type ConceptPinId = 'opinion-leaders' | 'immediate-env' | 'climate-gap';
 
-export type TheorySectionId =
-  | 'concept'
-  | 'roots'
-  | 'mechanism'
-  | 'manifestations'
-  | 'bridge';
-
-export interface TheorySubsection {
-  title: string;
-  paragraphs: readonly (readonly InlineTextSegment[])[];
+export interface ConceptPinContent {
+  id: ConceptPinId;
+  pinSymbol: '①' | '②' | '③';
+  shortLabel: BilingualText;
+  termAr: string;
+  termEn: string;
+  meaning: BilingualText;
+  everydayExample: BilingualText;
+  referenceIds: readonly string[];
 }
 
-export interface TheoryCallout {
-  title: string;
-  body: readonly InlineTextSegment[];
+export type StoryChapterId = 'two-step' | 'majority-illusion' | 'spiral-silence';
+
+export interface StoryChapterContent {
+  id: StoryChapterId;
+  chapterNumber: '1' | '2' | '3';
+  titleAr: string;
+  titleEn: string;
+  coreIdea: BilingualText;
+  connectionNote: BilingualText;
+  secondaryTerm?: BilingualText;
+  referenceIds: readonly string[];
 }
 
-export interface ConceptLabMapping {
-  id: string;
-  communicationTerm: string;
-  communicationSubterm?: string;
-  communicationExplanation: string;
-  labRepresentation: string;
-  labTechnicalTerm?: string;
+export type ReflexivityOptionId = 'leaders-echo' | 'silent-assumption';
+
+export interface ReflexivityOptionContent {
+  id: ReflexivityOptionId;
+  promptPill: BilingualText;
+  insight: BilingualText;
 }
 
-export interface TheorySectionContent {
-  id: TheorySectionId;
-  number: string;
-  shortLabel: string;
-  title: string;
-  paragraphs: readonly (readonly InlineTextSegment[])[];
-  pullQuote?: readonly InlineTextSegment[];
-  subsections?: readonly TheorySubsection[];
-  callout?: TheoryCallout;
-}
-
-export interface PhenomenonTheoryContent {
+export interface MajorityIllusionPedagogicalTheoryContent {
   masthead: {
     eyebrow: string;
-    title: string;
-    titleBdi?: string;
+    titleAr: string;
+    titleEn: string;
     subtitle: string;
-    readingTime: string;
-    sourcesCountLabel: string;
-    jumpToLabLabel: string;
   };
-  sidebar: {
-    outlineTitle: string;
-    pathTitle: string;
-    pathSteps: readonly {
-      number: string;
-      label: string;
-      route: 'exp01-theory' | 'exp01-discover' | 'exp01-applied';
-      isCurrent?: boolean;
-    }[];
-  };
-  sections: readonly TheorySectionContent[];
-  bridgeTable: {
-    colCommunication: string;
-    colLab: string;
-    rows: readonly ConceptLabMapping[];
-  };
-  endnotes: {
-    heading: string;
-    openInDbLabel: string;
-    referenceIds: readonly string[];
-  };
-  nextStep: {
-    eyebrow: string;
+  station01: {
+    index: string;
     title: string;
-    description: string;
+    tabScreen: string;
+    tabReality: string;
+    panelATitle: string;
+    panelACaption: string;
+    panelBTitle: string;
+    panelBCaption: string;
+    bridgeLine: string;
+    svg: {
+      screenHeader: string;
+      leaderLine: string;
+      repostLine: string;
+      quietLine: string;
+      societyLabel: string;
+    };
+  };
+  station02: {
+    index: string;
+    title: string;
+    subtitle: string;
+    meaningLabel: string;
+    exampleLabel: string;
+    referencesLabel: string;
+    svg: {
+      zone1Label: string;
+      zone2Label: string;
+      zone3Label: string;
+      consensusCloud: string;
+    };
+  };
+  station03: {
+    index: string;
+    title: string;
+    subtitle: string;
+    connectionLabel: string;
+    tapHint: string;
+    boundaryPrefix: string;
+    boundaryText: string;
+  };
+  station04: {
+    index: string;
+    title: string;
+    question: string;
+    endnotesLabel: string;
+    openAllLabel: string;
+    handoffEyebrow: string;
+    handoffTitle: string;
     primaryCta: string;
     secondaryCta: string;
   };
 }
 
-export const MAJORITY_ILLUSION_THEORY: Record<Language, PhenomenonTheoryContent> = {
+export const CONCEPT_PINS: readonly ConceptPinContent[] = [
+  {
+    id: 'opinion-leaders',
+    pinSymbol: '①',
+    shortLabel: {
+      ar: 'قادة الرأي',
+      en: 'Opinion Leaders',
+    },
+    termAr: 'قادة الرأي',
+    termEn: 'Opinion Leaders',
+    meaning: {
+      ar: 'أصوات وحسابات تحظى بمتابعة واسعة وحضور متكرر، فتتولّى ترشيح القضايا وإبرازها لجمهور عريض.',
+      en: 'Widely followed voices and accounts that filter public messages and bring select issues into broad view.',
+    },
+    everydayExample: {
+      ar: 'إعلامي معروف أو صانع محتوى يتابعه الآلاف يعيد نشر رأيٍ عابر، فيظهر هذا الرأي فجأة في شاشات متابعين لم يبحثوا عنه.',
+      en: 'A well-known journalist or creator reposts a niche opinion, abruptly placing it across the daily screens of followers who never sought it out.',
+    },
+    referenceIds: ['katz-lazarsfeld-1955', 'barabasi-albert-1999'],
+  },
+  {
+    id: 'immediate-env',
+    pinSymbol: '②',
+    shortLabel: {
+      ar: 'البيئة الاتصالية المباشرة',
+      en: 'Immediate Environment',
+    },
+    termAr: 'البيئة الاتصالية المباشرة',
+    termEn: 'Immediate Communicative Environment',
+    meaning: {
+      ar: 'الدائرة المحدودة من الأصدقاء والصفحات التي نتابعها يومياً، ونراقب من خلالها النقاش العام بدل رؤية المجتمع كله.',
+      en: 'The narrow daily circle of friends and pages we follow, through which we observe public conversation instead of seeing society as a whole.',
+    },
+    everydayExample: {
+      ar: 'قائمة الحسابات التي تفتح عليها هاتفك كل صباح؛ فهي تمثّل نافذتك الوحيدة على ما يبدو مهمّاً أو شائعاً لدى الناس.',
+      en: 'The feed of accounts you open every morning—acting as your sole window into what people seem to care about.',
+    },
+    referenceIds: ['feld-1991'],
+  },
+  {
+    id: 'climate-gap',
+    pinSymbol: '③',
+    shortLabel: {
+      ar: 'فجوة مناخ الرأي العام',
+      en: 'Opinion Climate Gap',
+    },
+    termAr: 'فجوة مناخ الرأي العام',
+    termEn: 'Perceived vs. Actual Opinion Climate',
+    meaning: {
+      ar: 'المسافة بين ما يشعر به الفرد بوصفه «رأي الأغلبية» مما يتكرر أمامه، وبين التوزع الفعلي للآراء في المجتمع.',
+      en: 'The distance between what an individual senses as the prevailing majority view and how opinions are actually distributed across society.',
+    },
+    everydayExample: {
+      ar: 'رؤية منشورات متشابهة طوال الأسبوع توحي لك بأن «الجميع متفق على هذا الموقف»، بينما تبقى القناعة الحقيقية محصورةً في قلة.',
+      en: 'Seeing similar posts all week creates the feeling that "everyone agrees," even when real conviction remains limited to a small minority.',
+    },
+    referenceIds: ['lerman-2016'],
+  },
+];
+
+export const THEORY_STORY_CHAPTERS: readonly StoryChapterContent[] = [
+  {
+    id: 'two-step',
+    chapterNumber: '1',
+    titleAr: 'تدفق الاتصال على مرحلتين',
+    titleEn: 'Two-Step Flow',
+    coreIdea: {
+      ar: 'لا تصل الرسائل الإعلامية إلى الجمهور دفعةً واحدة؛ بل يلتقطها قادة الرأي أولاً ويعيدون تداولها داخل دوائرهم.',
+      en: 'Media messages rarely reach everyone directly; opinion leaders pick them up first and relay them into everyday circles.',
+    },
+    connectionNote: {
+      ar: 'في المنصات الرقمية، يقوم المؤثرون والحسابات البارزة بدور البوابة الأولى التي تمنح الرأي حضوراً متكرراً.',
+      en: 'On social platforms, prominent creators and journalists act as the first relay that gives a viewpoint repeated presence.',
+    },
+    referenceIds: ['katz-lazarsfeld-1955'],
+  },
+  {
+    id: 'majority-illusion',
+    chapterNumber: '2',
+    titleAr: 'وهم الأغلبية',
+    titleEn: 'Majority Illusion',
+    secondaryTerm: {
+      ar: 'وقد يقوى بالتضخيم المنسّق',
+      en: 'Reinforced by Coordinated Amplification',
+    },
+    coreIdea: {
+      ar: 'حين يتصدّر رأيّ نادر شاشات المتابعين عبر قادة الرأي أو النشر المتزامن، تظنّ كل دائرة أن هذا الرأي هو السائد.',
+      en: 'When a rare view dominates screens through central voices or synchronized posting, ordinary feeds mistake it for consensus.',
+    },
+    connectionNote: {
+      ar: 'هنا يتكوّن التفاوت: الرسالة لم تنتشر في المجتمع كله، بل تكرّرت في نوافذ المشاهدة اليومية فبدت أغلبيةً.',
+      en: 'Here the gap opens: the message did not spread across all of society, yet it repeated inside daily feed windows.',
+    },
+    referenceIds: ['lerman-2016', 'keller-2020'],
+  },
+  {
+    id: 'spiral-silence',
+    chapterNumber: '3',
+    titleAr: 'لولب الصمت',
+    titleEn: 'Spiral of Silence',
+    coreIdea: {
+      ar: 'عندما يعتقد الجمهور أن الأغلبية تسير في اتجاه واحد، يميل أصحاب الرأي الآخر إلى التردّد والصمت خشية العزلة.',
+      en: 'Once people sense that a single view dominates the public mood, dissenters tend to step back and stay quiet to avoid isolation.',
+    },
+    connectionNote: {
+      ar: 'كلما تراجعت الأصوات الهادئة عن التعبير، زادت سطوة الصوت الأعلى حضوراً واكتملت حلقة الانطباع العام.',
+      en: 'As quieter voices step back from speaking openly, the loudest visible voice feels even more dominant.',
+    },
+    referenceIds: ['noelle-neumann-1974'],
+  },
+];
+
+export const REFLEXIVITY_OPTIONS: readonly ReflexivityOptionContent[] = [
+  {
+    id: 'leaders-echo',
+    promptPill: {
+      ar: 'لأنني رأيته يتكرر لدى حسابات بارزة أتابعها',
+      en: 'Because prominent accounts I follow kept posting it',
+    },
+    insight: {
+      ar: 'هذا بالضبط أثر «البيئة الاتصالية المباشرة»: قلةٌ من قادة الرأي تملأ نافذتك اليومية، فتبدو وكأنها صوت المجتمع كله.',
+      en: 'That is your Immediate Environment at work: a handful of Opinion Leaders fill your feed window and feel like the whole public.',
+    },
+  },
+  {
+    id: 'silent-assumption',
+    promptPill: {
+      ar: 'ظننتُ أن هدوء الآخرين يعني موافقتهم',
+      en: 'Because everyone else seemed quiet, I assumed agreement',
+    },
+    insight: {
+      ar: 'هنا يلتقي «وهم الأغلبية» مع «لولب الصمت»: هدوء الأغلبية لا يعني غياب الرأي المختلف، بل قد يكون تردداً أمام إجماع ظاهري.',
+      en: 'This is where Majority Illusion meets the Spiral of Silence: public quietness often reflects hesitation rather than genuine agreement.',
+    },
+  },
+];
+
+export const MAJORITY_ILLUSION_THEORY_COPY: Record<
+  Language,
+  MajorityIllusionPedagogicalTheoryContent
+> = {
   ar: {
     masthead: {
-      eyebrow: 'PHENOMENON 01 · THEORETICAL FRAMEWORK',
-      title: 'وهم الأغلبية',
-      titleBdi: 'Majority Illusion',
+      eyebrow: '01 · THEORETICAL FRAMEWORK · MEDIA & COMMUNICATION',
+      titleAr: 'وهم الأغلبية',
+      titleEn: 'Majority Illusion',
       subtitle:
-        'التأصيل النظري بلغة علوم الإعلام والاتصال — لماذا يبدو صوت الأقلية أحياناً كإجماع عام؟',
-      readingTime: '٥ دقائق قراءة',
-      sourcesCountLabel: '٦ مراجع محكّمة',
-      jumpToLabLabel: 'انتقل مباشرة إلى المختبر التفاعلي',
+        'كيف يتحوّل رأي قلّةٍ حاضرةٍ بقوة في خلاصاتنا اليومية إلى انطباع عامّ بأن الجميع يوافق عليه.',
     },
-    sidebar: {
-      outlineTitle: 'محاور التأصيل النظري',
-      pathTitle: 'مسار الدراسة الأكاديمية',
-      pathSteps: [
-        {
-          number: '01',
-          label: 'التأصيل النظري',
-          route: 'exp01-theory',
-          isCurrent: true,
-        },
-        {
-          number: '02',
-          label: 'المختبر التفاعلي',
-          route: 'exp01-discover',
-        },
-        {
-          number: '03',
-          label: 'الدليل التطبيقي',
-          route: 'exp01-applied',
-        },
-      ],
+    station01: {
+      index: '01',
+      title: 'لماذا نصدّق ما نراه على الشاشة؟',
+      tabScreen: 'على شاشة هاتفك',
+      tabReality: 'في الواقع حولك',
+      panelATitle: 'على شاشة هاتفك',
+      panelACaption: 'أصوات متكررة تتصدّر المشهد',
+      panelBTitle: 'في الواقع حولك',
+      panelBCaption: 'الرأي نفسه نادر في المجتمع الفعلي',
+      bridgeLine:
+        'العين ترى النافذة الضيقة أمامها… فتظنها صورة المجتمع بأكمله.',
+      svg: {
+        screenHeader: 'خلاصتك اليومية',
+        leaderLine: 'حساب بارز · موقف متكرر',
+        repostLine: 'إعادة نشر واسعة',
+        quietLine: 'حديث يومي هادئ',
+        societyLabel: 'الحياة اليومية المشتركة',
+      },
     },
-    sections: [
-      {
-        id: 'concept',
-        number: '01',
-        shortLabel: 'المفهوم الاتصالي',
-        title: 'المفهوم الاتصالي لوهم الأغلبية',
-        paragraphs: [
-          [
-            {
-              type: 'text',
-              text: 'في بيئات الاتصال الرقمي المعاصرة، لا تتشكّل قناعة الجمهور بما هو «شائع» أو «سائد» عبر إحصاءٍ شاملٍ لآراء المجتمع كله، بل عبر ما يراه كل فردٍ في خلاصته اليومية ودائرة متابعاته. يشير مفهوم ',
-            },
-            { type: 'strong', text: 'وهم الأغلبية' },
-            { type: 'text', text: ' ' },
-            { type: 'bdi', text: '(Majority Illusion)' },
-            {
-              type: 'text',
-              text: ' إلى فجوةٍ إدراكيةٍ حادّة بين ',
-            },
-            { type: 'strong', text: 'مناخ الرأي العام الفعلي' },
-            { type: 'text', text: ' ' },
-            { type: 'bdi', text: '(Actual Opinion Climate)' },
-            { type: 'text', text: ' و' },
-            { type: 'strong', text: 'مناخ الرأي العام المُدرَك' },
-            { type: 'text', text: ' ' },
-            { type: 'bdi', text: '(Perceived Opinion Climate)' },
-            {
-              type: 'text',
-              text: '؛ إذ قد يبدو موقفٌ تتبنّاه أقليةٌ محدودة في المجتمع الرقمي وكأنه رأي الأغلبية الساحقة لدى معظم المتلقّين ',
-            },
-            { type: 'ref', refId: 'lerman-2016' },
-            { type: 'text', text: '.' },
-          ],
-          [
-            {
-              type: 'text',
-              text: 'الأهم من ذلك في التحليل الإعلامي أن هذه الظاهرة لا تنشأ عن قصورٍ في وعي الجمهور أو سذاجة الفرد، بل عن ',
-            },
-            {
-              type: 'strong',
-              text: 'تشوّهٍ بنيوي في الظهور الاتصالي',
-            },
-            { type: 'text', text: ' ' },
-            { type: 'bdi', text: '(Structural Distortion in Communicative Visibility)' },
-            {
-              type: 'text',
-              text: '. فعندما تتوزّع الأصوات على نحوٍ غير متكافئ داخل شبكة التفاعلات، يصبح ما يلتقطه المتلقّي الصادق من بيئته المباشرة عيّنةً منحازةً توحي له بوجود إجماعٍ غير حقيقي.',
-            },
-          ],
-        ],
-        pullQuote: [
-          {
-            type: 'text',
-            text: 'لا يكمن وهم الأغلبية في خللٍ بإدراك الفرد، بل في الطريقة التي تنظّم بها الشبكة الاجتماعية من يظهر في مجال رؤيته اليومي.',
-          },
-        ],
+    station02: {
+      index: '02',
+      title: 'أين تولد هذه الفجوة؟',
+      subtitle:
+        'اضغط على أي علامة لاستكشاف المفاهيم الاتصالية الثلاثة التي تصنع هذا الانطباع.',
+      meaningLabel: 'المعنى الاتصالي',
+      exampleLabel: 'مثال يومي',
+      referencesLabel: 'المرجع العلمي',
+      svg: {
+        zone1Label: 'قادة الرأي',
+        zone2Label: 'البيئة المباشرة',
+        zone3Label: 'فجوة المناخ العام',
+        consensusCloud: 'انطباع بإجماع عام',
       },
-      {
-        id: 'roots',
-        number: '02',
-        shortLabel: 'الجذور النظرية',
-        title: 'الجذور في نظريات الإعلام والاتصال',
-        paragraphs: [
-          [
-            {
-              type: 'text',
-              text: 'على الرغم من أن الصياغة الرياضية الحديثة لوهم الأغلبية برزت في علم الشبكات الحاسوبية، فإن جوهرها يتقاطع مباشرةً مع ركيزتين كلاسيكيتين في بحوث الاتصال الجماهيري والرأي العام.',
-            },
-          ],
-        ],
-        subsections: [
-          {
-            title: 'أولاً: نظرية تدفق الاتصال على مرحلتين وقادة الرأي',
-            paragraphs: [
-              [
-                {
-                  type: 'text',
-                  text: 'بيّن إليهو كاتز وبول لازارسفيلد في دراستهما التأسيسية حول ',
-                },
-                { type: 'strong', text: 'تدفق الاتصال على مرحلتين' },
-                { type: 'text', text: ' ' },
-                { type: 'bdi', text: '(Two-Step Flow of Communication)' },
-                {
-                  type: 'text',
-                  text: ' أن الرسائل الإعلامية لا تصل إلى الجمهور بوصفهم أفراداً معزولين متساوي التأثير، بل تمرّ عبر ',
-                },
-                { type: 'strong', text: 'قادة الرأي' },
-                { type: 'text', text: ' ' },
-                { type: 'bdi', text: '(Opinion Leaders)' },
-                {
-                  type: 'text',
-                  text: ' الذين يعيدون تأطير القضايا وتفسيرها في محيطهم الشخصي ',
-                },
-                { type: 'ref', refId: 'katz-lazarsfeld-1955' },
-                { type: 'text', text: '.' },
-              ],
-              [
-                {
-                  type: 'text',
-                  text: 'في المنصات الرقمية المعاصرة، يتضاعف أثر هذه الوساطة بسبب بنية الانتباه غير المتكافئة: إذ تتركّز المتابعات في قلةٍ من الحسابات المحورية فائقة الظهور مقابل أغلبيةٍ محدودة الانتشار ',
-                },
-                { type: 'ref', refId: 'barabasi-albert-1999' },
-                {
-                  type: 'text',
-                  text: '. وحين يتبنّى قادة الرأي أو الحسابات المركزية موقفاً بعينه، يتضخّم حضوره في قنوات التلقّي اليومية بما يفوق وزنه العددي الحقيقي.',
-                },
-              ],
-            ],
-          },
-          {
-            title: 'ثانياً: نظرية لولب الصمت وإدراك مناخ الرأي',
-            paragraphs: [
-              [
-                {
-                  type: 'text',
-                  text: 'قدّمت إليزابيث نويل-نيومان نظرية ',
-                },
-                { type: 'strong', text: 'لولب الصمت' },
-                { type: 'text', text: ' ' },
-                { type: 'bdi', text: '(Spiral of Silence)' },
-                {
-                  type: 'text',
-                  text: ' لتفسير كيف يراقب الفرد «حاسة الرأي» في محيطه باستمرار تقديراً لما يعتقده الآخرون؛ فإذا شعر أن رأيه ينتمي إلى الأغلبية الصاعدة عبّر عنه بثقة، وإذا ظنّ نفسه في أقليةٍ معزولة آثر الصمت خوفاً من العزلة الاجتماعية ',
-                },
-                { type: 'ref', refId: 'noelle-neumann-1974' },
-                { type: 'text', text: '.' },
-              ],
-              [
-                {
-                  type: 'text',
-                  text: 'هنا يظهر التقاطع الحاسم: يعمل وهم الأغلبية بوصفه ',
-                },
-                { type: 'strong', text: 'المُشغِّل الإدراكي' },
-                { type: 'text', text: ' ' },
-                { type: 'bdi', text: '(Perceptual Trigger)' },
-                {
-                  type: 'text',
-                  text: ' الذي يدفع أغلبيةً صامتةً إلى الاعتقاد الخاطئ بأنها أقلية، فتتراجع عن التعبير في الفضاء العام وتترك المشهد الظاهر فعلياً لصوت الأقلية.',
-                },
-              ],
-            ],
-          },
-        ],
-      },
-      {
-        id: 'mechanism',
-        number: '03',
-        shortLabel: 'البيئة المحلية والإدراك',
-        title: 'البيئة الاتصالية المحلية ومفارقة الإدراك',
-        paragraphs: [
-          [
-            {
-              type: 'text',
-              text: 'لماذا يخطئ الجمهور تقدير حجم التأييد في الفضاء الرقمي؟ الإجابة في بساطتها عميقة: لا يملك أي مستخدمٍ نافذةً موضوعيةً تطل على المجتمع الرقمي بأسره. كل فردٍ لا يراقب إلا ',
-            },
-            { type: 'strong', text: 'بيئته الاتصالية المباشرة' },
-            { type: 'text', text: ' ' },
-            { type: 'bdi', text: '(Immediate Communicative Circle)' },
-            {
-              type: 'text',
-              text: ' المكوّنة من الأصدقاء والمتابَعين والمصادر التي يطّلع على منشوراتها.',
-            },
-          ],
-          [
-            {
-              type: 'text',
-              text: 'هنا تتجلّى الآلية التي صاغها عالم الاجتماع سكوت فيلد تحت اسم ',
-            },
-            { type: 'strong', text: 'مفارقة الصداقة' },
-            { type: 'text', text: ' ' },
-            { type: 'bdi', text: '(Friendship Paradox)' },
-            {
-              type: 'text',
-              text: ': لأن الشخصيات العامة والحسابات عالية التفاعل ترتبط بأعدادٍ كبيرة جداً من الناس، فإنها حاضرةٌ في دوائر التلقّي لدى عددٍ غير متناسب من المستخدمين مقارنةً بالفرد العادي ',
-            },
-            { type: 'ref', refId: 'feld-1991' },
-            {
-              type: 'text',
-              text: '. وبناءً على ذلك، يميل متوسط ما يراه المتلقّي في محيطه إلى عكس آراء الأكثر بروزاً لا آراء الأكثر عدداً ',
-            },
-            { type: 'ref', refId: 'lerman-2016' },
-            { type: 'text', text: '.' },
-          ],
-        ],
-      },
-      {
-        id: 'manifestations',
-        number: '04',
-        shortLabel: 'التجلّيات الرقمية',
-        title: 'التجلّيات المعاصرة في الفضاء الرقمي',
-        paragraphs: [
-          [
-            {
-              type: 'text',
-              text: 'تُفسّر هذه الآلية كيف تتحوّل أقليةٌ مترابطة أو مدعومة بحساباتٍ مركزية إلى ظاهرةٍ طاغية في الإدراك العام عبر منصات التواصل. في دراسات الرأي العام الرقمي، تبرز هذه الظاهرة في حالات ',
-            },
-            { type: 'strong', text: 'التضخيم المنسّق والحملات المصطنعة' },
-            { type: 'text', text: ' ' },
-            { type: 'bdi', text: '(Coordinated Amplification & Astroturfing)' },
-            {
-              type: 'text',
-              text: '؛ حيث يجري استهداف العقد ذات الظهور العالي أو تنسيق شبكات نشرٍ متزامنة لصناعة انطباعٍ بتيّارٍ شعبي عارم ',
-            },
-            { type: 'ref', refId: 'keller-2020' },
-            { type: 'text', text: '.' },
-          ],
-          [
-            {
-              type: 'text',
-              text: 'ونلاحظ التجلّي نفسه في ',
-            },
-            { type: 'strong', text: 'صناعة الترند' },
-            { type: 'text', text: ' ' },
-            { type: 'bdi', text: '(Manufactured Trending Hashtags)' },
-            {
-              type: 'text',
-              text: ' والنقاشات الاستهلاكية أو الاجتماعية الحادّة: فحين تتكرّر الفكرة في الخط الزمني لدى معظم المتابعين بسبب تمركزها لدى حساباتٍ محورية، يتشكّل انطباعٌ تلقائي بأن «الجميع يتحدث عن هذا الآن» رغم محدودية قاعدتها الفعلية.',
-            },
-          ],
-        ],
-        callout: {
-          title: 'تمييز منهجي: تشوّه التعرّض البنيوي مقابل الإقناع النفسي',
-          body: [
-            {
-              type: 'text',
-              text: 'يركّز نموذج وهم الأغلبية على ',
-            },
-            { type: 'strong', text: 'هندسة التعرّض والظهور' },
-            {
-              type: 'text',
-              text: ' (من يرى ماذا؟)، وليس على جودة الحجّة الإقناعية أو التحوّل الأيديولوجي طويل الأمد. فالجمهور قد ينخدع بحجم التيّار المُمثَّل أمامه حتى قبل أن يتبنّاه أو يناقشه.',
-            },
-          ],
-        },
-      },
-      {
-        id: 'bridge',
-        number: '05',
-        shortLabel: 'جسر إلى المختبر',
-        title: 'جسر المفاهيم: من لغة الإعلام والاتصال إلى المختبر التفاعلي',
-        paragraphs: [
-          [
-            {
-              type: 'text',
-              text: 'في الركيزة الثانية (المختبر التفاعلي)، تتحوّل هذه المفاهيم الاتصالية إلى شبكةٍ بصرية تفاعلية مكوّنة من ',
-            },
-            { type: 'bdi', text: '100' },
-            {
-              type: 'text',
-              text: ' فرد تتيح لك اختبار أثر البنية بنفسك. يلخّص الجدول التالي كيف يترجم المختبر كل مفهومٍ إعلامي إلى تمثيلٍ بصري ومؤشّرٍ قابلٍ للقياس:',
-            },
-          ],
-        ],
-      },
-    ],
-    bridgeTable: {
-      colCommunication: 'المفهوم في علوم الإعلام والاتصال',
-      colLab: 'التمثيل في المختبر التفاعلي',
-      rows: [
-        {
-          id: 'opinion-leaders',
-          communicationTerm: 'قادة الرأي والحسابات المركزية',
-          communicationSubterm: 'Opinion Leaders & Central Accounts',
-          communicationExplanation:
-            'الفاعلون الأكثر ارتباطاً وتأثيراً في توجيه الانتباه داخل الفضاء العام.',
-          labRepresentation: 'العقد المحورية الكبرى باللون الطيني',
-          labTechnicalTerm: 'Hubs',
-        },
-        {
-          id: 'actual-climate',
-          communicationTerm: 'مناخ الرأي العام الفعلي',
-          communicationSubterm: 'Actual Opinion Climate',
-          communicationExplanation:
-            'النسبة الحقيقية لمن يتبنّون الرأي داخل المجتمع الكلّي بعيداً عن ضجيج الظهور.',
-          labRepresentation: 'نسبة الانتشار الحقيقي في المجتمع',
-          labTechnicalTerm: 'Actual Prevalence, p',
-        },
-        {
-          id: 'immediate-circle',
-          communicationTerm: 'البيئة الاتصالية المباشرة للفرد',
-          communicationSubterm: 'Immediate Communicative Circle',
-          communicationExplanation:
-            'المحيط الشخصي المحدود الذي يستقي منه الفرد انطباعه عن السائد.',
-          labRepresentation: 'شبكة المتابعات المباشرة والتعرّض المحلي',
-          labTechnicalTerm: 'Local Exposure',
-        },
-        {
-          id: 'perceived-consensus',
-          communicationTerm: 'انخداع الجمهور بإجماع ظاهري',
-          communicationSubterm: 'Perceived Consensus Illusion',
-          communicationExplanation:
-            'نسبة الأفراد الذين يبدو لهم الرأي النادر وكأنه رأي الأغلبية في دوائرهم.',
-          labRepresentation: 'معدل وهم الأغلبية',
-          labTechnicalTerm: 'Majority Illusion Rate',
-        },
-        {
-          id: 'prominence-skew',
-          communicationTerm: 'انحياز الظهور لدى المؤثرين',
-          communicationSubterm: 'Prominence Visibility Skew',
-          communicationExplanation:
-            'طغيان حضور الأكثر شهرةً داخل خلاصات المتابعين مقارنةً بحجمهم العددي.',
-          labRepresentation: 'انحياز التعرّض المحلي ومفارقة الصداقة',
-          labTechnicalTerm: 'LEB & Friendship Paradox',
-        },
-      ],
     },
-    endnotes: {
-      heading: 'قائمة الهوامش والمصادر الموظّفة في هذا التأصيل',
-      openInDbLabel: 'عرض في قاعدة المصادر',
-      referenceIds: [
-        'lerman-2016',
-        'katz-lazarsfeld-1955',
-        'noelle-neumann-1974',
-        'feld-1991',
-        'barabasi-albert-1999',
-        'keller-2020',
-      ],
+    station03: {
+      index: '03',
+      title: 'رحلة الفكرة: من التلقّي اليومي إلى الصمت العام',
+      subtitle:
+        'ثلاثة فصول متصلة تشرح كيف ينتقل الأثر من شاشة الفرد إلى مناخ الرأي العام.',
+      connectionLabel: 'صلة الوصل بالواقع',
+      tapHint: 'اضغط على أي فصل لقراءة صلته بالواقع',
+      boundaryPrefix: 'حدود النظرية:',
+      boundaryText:
+        'تفسّر هذه المفاهيم لماذا تبدو الأقلية أكبر مما هي عليه في خلاصاتنا؛ لكنها لا تعني وحدها أن الجمهور قد اقتنع أو التزم الصمت بالفعل.',
     },
-    nextStep: {
-      eyebrow: 'NEXT PILLAR · HANDS-ON SIMULATION',
-      title: 'اختبر هذه النظرية بصرياً وتفاعلياً',
-      description:
-        'الآن وقد اتضحت الجذور الاتصالية لوهم الأغلبية، انتقل إلى المختبر التفاعلي لتشهد المفارقة بعينيك عبر ثلاث مراحل: اكتشف، جرّب، ثم حلّل.',
+    station04: {
+      index: '04',
+      title: 'وقفة تأمّل: راقب نافذتك الرقمية',
+      question:
+        'فكّر في آخر موضوع شعرتَ أنه «حديث الجميع» على منصات التواصل؛ لماذا تشكّل هذا الانطباع لديك؟',
+      endnotesLabel: 'المصادر الأساسية للدرس:',
+      openAllLabel: 'قاعدة المصادر الكاملة',
+      handoffEyebrow: 'الخطوة التالية · التجربة الحية',
+      handoffTitle: 'اختبر هذا الأثر بنفسك داخل المختبر التفاعلي أو الدليل التطبيقي',
       primaryCta: 'انتقل إلى 02 · المختبر التفاعلي',
-      secondaryCta: 'تصفّح 03 · الدليل التطبيقي',
+      secondaryCta: 'انتقل إلى 03 · الدليل التطبيقي',
     },
   },
   en: {
     masthead: {
-      eyebrow: 'PHENOMENON 01 · THEORETICAL FRAMEWORK',
-      title: 'Majority Illusion',
+      eyebrow: '01 · THEORETICAL FRAMEWORK · MEDIA & COMMUNICATION',
+      titleAr: 'Majority Illusion',
+      titleEn: 'Majority Illusion',
       subtitle:
-        'Theoretical foundations in Media & Communication Studies — why a minority voice can appear as public consensus.',
-      readingTime: '5 min read',
-      sourcesCountLabel: '6 Peer-Reviewed Sources',
-      jumpToLabLabel: 'Jump straight to Interactive Lab',
+        'How a view held by a vocal few in our daily feeds turns into a quiet impression that everyone agrees.',
     },
-    sidebar: {
-      outlineTitle: 'Framework Sections',
-      pathTitle: 'Academic Study Path',
-      pathSteps: [
-        {
-          number: '01',
-          label: 'Theoretical Framework',
-          route: 'exp01-theory',
-          isCurrent: true,
-        },
-        {
-          number: '02',
-          label: 'Interactive Lab',
-          route: 'exp01-discover',
-        },
-        {
-          number: '03',
-          label: 'Applied Guide',
-          route: 'exp01-applied',
-        },
-      ],
+    station01: {
+      index: '01',
+      title: 'Why Do We Trust What Appears on Screen?',
+      tabScreen: 'On Your Phone Screen',
+      tabReality: 'In Reality Around You',
+      panelATitle: 'On Your Phone Screen',
+      panelACaption: 'Repeated voices fill your feed',
+      panelBTitle: 'In Reality Around You',
+      panelBCaption: 'The same view is rare in actual society',
+      bridgeLine:
+        'The eye sees only the narrow window in front of it—and mistakes it for the whole room.',
+      svg: {
+        screenHeader: 'Your Daily Feed',
+        leaderLine: 'Prominent Voice · Repeated View',
+        repostLine: 'Widely Shared Repost',
+        quietLine: 'Quiet Everyday Topic',
+        societyLabel: 'Everyday Shared Life',
+      },
     },
-    sections: [
-      {
-        id: 'concept',
-        number: '01',
-        shortLabel: 'Communicative Concept',
-        title: 'The Communicative Concept of Majority Illusion',
-        paragraphs: [
-          [
-            {
-              type: 'text',
-              text: 'In digital communication environments, audiences rarely form impressions of what is "popular" or "prevailing" by conducting a census of the entire society. Instead, people infer consensus from what appears repeatedly in their daily feeds and personal circles. The ',
-            },
-            { type: 'strong', text: 'Majority Illusion' },
-            {
-              type: 'text',
-              text: ' names a sharp perceptual gap between the ',
-            },
-            { type: 'strong', text: 'actual climate of public opinion' },
-            { type: 'text', text: ' and the ' },
-            { type: 'strong', text: 'perceived climate of public opinion' },
-            {
-              type: 'text',
-              text: '—a condition in which a small minority viewpoint appears to most observers as the local majority consensus ',
-            },
-            { type: 'ref', refId: 'lerman-2016' },
-            { type: 'text', text: '.' },
-          ],
-          [
-            {
-              type: 'text',
-              text: 'Crucially for media scholarship, this illusion does not stem from gullibility or faulty reasoning on the part of the audience. Rather, it is a ',
-            },
-            {
-              type: 'strong',
-              text: 'structural distortion in communicative visibility',
-            },
-            {
-              type: 'text',
-              text: ': when attention and connections are distributed unevenly, ordinary users drawing accurate conclusions from their immediate environment still arrive at a distorted picture of society.',
-            },
-          ],
-        ],
-        pullQuote: [
-          {
-            type: 'text',
-            text: 'The Majority Illusion is not a flaw in individual judgment; it is a property of how the social network arranges who is visible in everyday life.',
-          },
-        ],
+    station02: {
+      index: '02',
+      title: 'Where Does This Gap Begin?',
+      subtitle:
+        'Select any marker on the diagram or below to explore the three core communication concepts behind the illusion.',
+      meaningLabel: 'Communication Meaning',
+      exampleLabel: 'Everyday Example',
+      referencesLabel: 'Academic Source',
+      svg: {
+        zone1Label: 'Opinion Leaders',
+        zone2Label: 'Immediate Feed',
+        zone3Label: 'Climate Gap',
+        consensusCloud: 'Apparent Consensus',
       },
-      {
-        id: 'roots',
-        number: '02',
-        shortLabel: 'Communication Roots',
-        title: 'Roots in Media & Communication Theories',
-        paragraphs: [
-          [
-            {
-              type: 'text',
-              text: 'While its formal mathematical proof emerged in computational network science, the communicative logic of the Majority Illusion builds directly on two foundational pillars of media and public opinion theory.',
-            },
-          ],
-        ],
-        subsections: [
-          {
-            title: '1. Two-Step Flow of Communication & Opinion Leaders',
-            paragraphs: [
-              [
-                {
-                  type: 'text',
-                  text: 'Elihu Katz and Paul Lazarsfeld established through the ',
-                },
-                { type: 'strong', text: 'Two-Step Flow of Communication' },
-                {
-                  type: 'text',
-                  text: ' that media messages do not reach atomized individuals equally; instead, they flow through central ',
-                },
-                { type: 'strong', text: 'opinion leaders' },
-                {
-                  type: 'text',
-                  text: ' who filter, amplify, and frame issues within interpersonal circles ',
-                },
-                { type: 'ref', refId: 'katz-lazarsfeld-1955' },
-                { type: 'text', text: '.' },
-              ],
-              [
-                {
-                  type: 'text',
-                  text: 'Modern digital platforms intensify this asymmetry through skewed, scale-free attention distributions, in which a handful of highly visible accounts hold vastly more connections than ordinary users ',
-                },
-                { type: 'ref', refId: 'barabasi-albert-1999' },
-                {
-                  type: 'text',
-                  text: '. When opinion leaders or central accounts champion a stance, its visibility across everyday feeds scales far beyond its true headcount.',
-                },
-              ],
-            ],
-          },
-          {
-            title: '2. The Spiral of Silence & Perceived Opinion Climate',
-            paragraphs: [
-              [
-                {
-                  type: 'text',
-                  text: 'Elisabeth Noelle-Neumann’s ',
-                },
-                { type: 'strong', text: 'Spiral of Silence' },
-                {
-                  type: 'text',
-                  text: ' theory argues that people continuously scan their social environment with a "quasi-statistical organ" to gauge the prevailing opinion climate. Those who perceive their view as gaining ground speak openly, whereas those who feel isolated fall silent out of fear of social isolation ',
-                },
-                { type: 'ref', refId: 'noelle-neumann-1974' },
-                { type: 'text', text: '.' },
-              ],
-              [
-                {
-                  type: 'text',
-                  text: 'Here lies the decisive link between the two traditions: Majority Illusion serves as the ',
-                },
-                { type: 'strong', text: 'perceptual trigger' },
-                {
-                  type: 'text',
-                  text: ' that can convince a quiet majority that it is actually a minority—inducing self-censorship and leaving the public stage to a vocal few.',
-                },
-              ],
-            ],
-          },
-        ],
-      },
-      {
-        id: 'mechanism',
-        number: '03',
-        shortLabel: 'Local Environment',
-        title: 'Local Communicative Environment & Perceptual Distortion',
-        paragraphs: [
-          [
-            {
-              type: 'text',
-              text: 'Why do audiences misread consensus so systematically? Because no individual observes the entire digital public sphere directly. Each person samples only a narrow ',
-            },
-            { type: 'strong', text: 'immediate communicative circle' },
-            {
-              type: 'text',
-              text: ' composed of the friends, creators, and accounts they follow.',
-            },
-          ],
-          [
-            {
-              type: 'text',
-              text: 'This is where sociologist Scott Feld’s ',
-            },
-            { type: 'strong', text: 'Friendship Paradox' },
-            {
-              type: 'text',
-              text: ' shapes media perception: because prominent accounts and opinion leaders appear in the feeds of vastly more people than ordinary individuals do, their voices systematically over-represent themselves inside the average user’s local feed ',
-            },
-            { type: 'ref', refId: 'feld-1991' },
-            {
-              type: 'text',
-              text: '. Consequently, widespread local illusion can emerge even when global support remains minimal ',
-            },
-            { type: 'ref', refId: 'lerman-2016' },
-            { type: 'text', text: '.' },
-          ],
-        ],
-      },
-      {
-        id: 'manifestations',
-        number: '04',
-        shortLabel: 'Digital Manifestations',
-        title: 'Contemporary Digital Media Manifestations',
-        paragraphs: [
-          [
-            {
-              type: 'text',
-              text: 'In digital public opinion research, this structural mechanism illuminates how coordinated actors manufacture the appearance of widespread consensus. Empirical studies of ',
-            },
-            {
-              type: 'strong',
-              text: 'Coordinated Amplification & Astroturfing',
-            },
-            {
-              type: 'text',
-              text: ' show how strategic positioning around high-visibility hubs creates the impression of grassroots momentum where organic participation is scarce ',
-            },
-            { type: 'ref', refId: 'keller-2020' },
-            { type: 'text', text: '.' },
-          ],
-          [
-            {
-              type: 'text',
-              text: 'The same visibility skew underlies ',
-            },
-            { type: 'strong', text: 'manufactured trending hashtags' },
-            {
-              type: 'text',
-              text: ' and polarized consumer or civic debates: when a viewpoint circulates through central hubs simultaneously, most observers conclude that "everyone is talking about it" regardless of its actual population share.',
-            },
-          ],
-        ],
-        callout: {
-          title:
-            'Analytical Distinction: Structural Exposure Distortion vs. Psychological Persuasion',
-          body: [
-            {
-              type: 'text',
-              text: 'The Majority Illusion model isolates ',
-            },
-            { type: 'strong', text: 'exposure architecture' },
-            {
-              type: 'text',
-              text: ' (who sees whose stance), not persuasive rhetoric or deep attitude change. An audience can misperceive a minority as a majority before a single persuasive argument even takes hold.',
-            },
-          ],
-        },
-      },
-      {
-        id: 'bridge',
-        number: '05',
-        shortLabel: 'Concept-to-Lab Bridge',
-        title: 'Concept-to-Lab Translation Bridge',
-        paragraphs: [
-          [
-            {
-              type: 'text',
-              text: 'In Pillar 2 (the Interactive Lab), these communication concepts become a live 100-person network where you can manipulate visibility yourself. The table below maps each communication concept to its exact visual and quantitative representation in the lab:',
-            },
-          ],
-        ],
-      },
-    ],
-    bridgeTable: {
-      colCommunication: 'Media & Communication Concept',
-      colLab: 'Interactive Lab Representation',
-      rows: [
-        {
-          id: 'opinion-leaders',
-          communicationTerm: 'Opinion Leaders & Central Accounts',
-          communicationExplanation:
-            'High-visibility actors who disproportionately mediate attention across feeds.',
-          labRepresentation: 'Terracotta high-degree central nodes',
-          labTechnicalTerm: 'Hubs',
-        },
-        {
-          id: 'actual-climate',
-          communicationTerm: 'Actual Opinion Climate',
-          communicationExplanation:
-            'The true share of society holding the viewpoint, independent of feed prominence.',
-          labRepresentation: 'Global share of active nodes in the network',
-          labTechnicalTerm: 'Actual Prevalence, p',
-        },
-        {
-          id: 'immediate-circle',
-          communicationTerm: 'Immediate Communicative Circle',
-          communicationExplanation:
-            'The narrow personal neighborhood from which an observer infers public consensus.',
-          labRepresentation: 'Direct follow connections & neighbor share',
-          labTechnicalTerm: 'Local Exposure',
-        },
-        {
-          id: 'perceived-consensus',
-          communicationTerm: 'Perceived Consensus Illusion',
-          communicationExplanation:
-            'Share of observers whose immediate circle makes the minority appear as a majority.',
-          labRepresentation: 'Percentage of nodes under local majority illusion',
-          labTechnicalTerm: 'Majority Illusion Rate',
-        },
-        {
-          id: 'prominence-skew',
-          communicationTerm: 'Prominence Visibility Skew',
-          communicationExplanation:
-            'Over-representation of highly connected voices inside ordinary observers’ feeds.',
-          labRepresentation: 'Neighbor degree skew & local bias indicator',
-          labTechnicalTerm: 'LEB & Friendship Paradox',
-        },
-      ],
     },
-    endnotes: {
-      heading: 'Endnotes in This Framework',
-      openInDbLabel: 'Open in References',
-      referenceIds: [
-        'lerman-2016',
-        'katz-lazarsfeld-1955',
-        'noelle-neumann-1974',
-        'feld-1991',
-        'barabasi-albert-1999',
-        'keller-2020',
-      ],
+    station03: {
+      index: '03',
+      title: 'The Theory Story: From Daily Exposure to Public Silence',
+      subtitle:
+        'Three connected chapters explaining how visibility travels from personal screens to the public opinion climate.',
+      connectionLabel: 'Real-World Connection',
+      tapHint: 'Select any chapter to read its real-world link',
+      boundaryPrefix: 'Conceptual Boundary:',
+      boundaryText:
+        'These frameworks explain why a minority looks larger in our feeds; they do not by themselves prove psychological persuasion or actual silence.',
     },
-    nextStep: {
-      eyebrow: 'NEXT PILLAR · HANDS-ON SIMULATION',
-      title: 'Test This Theory Visually & Interactively',
-      description:
-        'Now that the communication foundations are clear, step into the Interactive Lab to experience the perceptual paradox firsthand across three stages: Discover, Explore, and Investigate.',
-      primaryCta: 'Proceed to 02 · Interactive Lab',
-      secondaryCta: 'Explore 03 · Applied Guide',
+    station04: {
+      index: '04',
+      title: 'Reflexivity Pause: Observe Your Own Feed',
+      question:
+        'Think of the last topic that felt like "everyone was talking about it" online—what shaped that impression for you?',
+      endnotesLabel: 'Core readings behind this lesson:',
+      openAllLabel: 'Open References Database',
+      handoffEyebrow: 'NEXT PILLAR · HANDS-ON EXPLORATION',
+      handoffTitle:
+        'See how this communication effect behaves in the live lab or applied guide',
+      primaryCta: 'Go to 02 · Interactive Lab',
+      secondaryCta: 'Go to 03 · Applied Guide',
     },
   },
 };
 
+export const THEORY_ENDNOTE_IDS: readonly string[] = [
+  'lerman-2016',
+  'katz-lazarsfeld-1955',
+  'noelle-neumann-1974',
+  'feld-1991',
+  'barabasi-albert-1999',
+  'keller-2020',
+];
+
+
 export const MAJORITY_ILLUSION_APPLIED_GUIDE: PhenomenonAppliedGuide = {
   subtitle: {
-    ar: 'دليل منهجي تطبيقي لطلبة الإعلام والاتصال (ليسانس، ماستر، دكتوراه) لتحويل مفهوم وهم الأغلبية من قراءة نظرية إلى تحليل ميداني قابل للقياس.',
-    en: 'An operational research guide for Media & Communication students (BA, MA, PhD) translating the Majority Illusion from theoretical prose into measurable empirical analysis.',
+    ar: 'الخطأ الأشهر في البحوث هو إعادة كتابة النظرية بصيغة الماضي؛ جرّب الأدوات الثلاث أدناه لتنتقل من التنظير إلى القياس الفعلي.',
+    en: 'The most common thesis mistake is retelling theory in past tense; use the three interactive tools below to move from theory to empirical measurement.',
   },
   problemFraming: {
-    ar: 'أكثر الأخطاء شيوعاً في الفصول التطبيقية هو الاكتفاء بإعادة كتابة التعريف النظري بصيغة الماضي («أثبتت دراستنا أن وهم الأغلبية يضلل الجمهور...») دون قياسٍ فعلي للبنية أو العينة. صُمّم هذا الدليل لينقلك خطوةً بخطوة من التوصيف النظري العام إلى التحويل الإجرائي وتصميم دراسة حالة رقمية متكاملة.',
-    en: 'The most frequent pitfall in applied thesis chapters is repeating theoretical definitions in the past tense ("our study proved that Majority Illusion misleads audiences...") without empirical operationalization. This guide bridges the gap from general conceptual prose to measurable indicators and a worked case study.',
+    ar: 'بدل الاكتفاء بوصف الظاهرة نظرياً، استخدم هذه المحطات لتحويل كل مفهوم إلى مؤشر قابل للرصد والقياس في عينتك.',
+    en: 'Instead of restating theory, use these stations to translate each communication concept into a measurable empirical indicator.',
   },
   contrasts: [
     {
@@ -792,22 +401,30 @@ export const MAJORITY_ILLUSION_APPLIED_GUIDE: PhenomenonAppliedGuide = {
         ar: '01 · توصيف الظاهرة في العينة',
         en: '01 · Framing the Phenomenon in the Sample',
       },
+      shortLabel: {
+        ar: '01 · توصيف العينة',
+        en: '01 · Sample',
+      },
       flawedTheoreticalDraft: {
         ar: '«أثبتت دراستنا أن وهم الأغلبية ظاهرة خطيرة تجعل الأقلية تبدو كأغلبية في مواقع التواصل الاجتماعي.»',
         en: '"Our study proved that the Majority Illusion is a dangerous phenomenon that makes a minority appear as a majority on social media."',
       },
       flawedReason: {
-        ar: 'مجرد تكرار للتعريف النظري بصيغة الماضي دون أي مؤشر أو دليل مستخرج من عينة الدراسة.',
-        en: 'Merely restates the theoretical definition in the past tense with zero empirical evidence from the sample.',
+        ar: 'تكرار نظري بصيغة الماضي دون حجم عينة أو أي مؤشر مستخرج من البيانات.',
+        en: 'Past-tense theoretical repetition with no sample size or empirical metric.',
       },
       soundAppliedDraft: {
-        ar: '«أظهر تحليل 240 منشوراً ضمن الوسم أن 11% فقط من الحسابات الناشرة (14 حساباً مركزياً يتجاوز متابعو كل منها 50 ألفاً) استحوذت على 71% من إجمالي إعادة النشر والتعرض المرئي في العينة.»',
-        en: '"Content analysis of 240 posts under the hashtag revealed that just 11% of publishing accounts (14 central accounts exceeding 50,000 followers each) accounted for 71% of total reposts and visible feed exposure in the sample."',
+        ar: '«أظهر تحليل 240 منشوراً ضمن الوسم أن 11% فقط من الحسابات الناشرة (14 حساباً مركزياً) استحوذت على 71% من إجمالي إعادة النشر والظهور المرئي في العينة.»',
+        en: '"Analysis of 240 posts under the hashtag showed that just 11% of publishing accounts (14 central accounts) generated 71% of total reposts and visible exposure."',
       },
       appliedReason: {
-        ar: 'يحدّد حجم العينة، ونسبة الفاعلين المركزيين، وحجم التفاوت الفعلي في الظهور بالأرقام.',
+        ar: 'يحدّد حجم العينة بدقة، وحصة الحسابات المركزية، وفجوة الظهور بالأرقام.',
         en: 'Specifies exact sample size, central actor share, and quantified visibility skew.',
       },
+      proofChips: [
+        { ar: 'حجم عينة محدد (240 منشوراً)', en: 'Defined sample (240 posts)' },
+        { ar: 'مؤشر تمركز مقاس (11% ← 71%)', en: 'Measured skew (11% → 71%)' },
+      ],
     },
     {
       id: 'opinion-leaders',
@@ -815,22 +432,30 @@ export const MAJORITY_ILLUSION_APPLIED_GUIDE: PhenomenonAppliedGuide = {
         ar: '02 · تحليل دور قادة الرأي',
         en: '02 · Analyzing Opinion Leaders',
       },
+      shortLabel: {
+        ar: '02 · قادة الرأي',
+        en: '02 · Opinion Leaders',
+      },
       flawedTheoreticalDraft: {
         ar: '«يلعب المؤثرون وقادة الرأي دوراً كبيراً في توجيه الجمهور كما أوضح كاتز ولازارسفيلد في نظرية التدفق على مرحلتين.»',
         en: '"Influencers and opinion leaders play a major role in guiding the public, as Katz and Lazarsfeld explained in the Two-Step Flow theory."',
       },
       flawedReason: {
         ar: 'استشهاد نظري عام لم يُختبر إجرائياً على حسابات العينة أو توقيت النشر.',
-        en: 'A generic literature citation that was never operationalized or tested against the dataset.',
+        en: 'Generic literature citation never operationalized or tested on the dataset.',
       },
       soundAppliedDraft: {
-        ar: '«بتصنيف الحسابات إلى فئتين (حسابات مركزية > 20k متابع مقابل حسابات عادية < 1k)، تبيّن أن 9 من أصل 10 منشورات تصدّرت واجهة الوسم صدرت عن الفئة الأولى خلال الساعات الست الأولى.»',
-        en: '"Classifying accounts into two tiers (central accounts > 20k followers vs. ordinary accounts < 1k) showed that 9 out of the 10 top-ranked posts in the hashtag feed originated from central accounts within the first six hours."',
+        ar: '«بتصنيف الحسابات إلى مركزية (> 20k متابع) وعادية (< 1k)، تبيّن أن 9 من أصل 10 منشورات تصدّرت واجهة الوسم صدرت عن الفئة الأولى خلال الساعات الست الأولى.»',
+        en: '"Grouping accounts into central (> 20k followers) vs. ordinary (< 1k) tiers showed 9 of the top 10 ranked hashtag posts came from central accounts in the first 6 hours."',
       },
       appliedReason: {
-        ar: 'يعرّف «قادة الرأي» بعتبة قابلة للقياس ويقارن حضورهم زمنياً داخل واجهة التلقّي.',
-        en: 'Defines opinion leaders with a measurable threshold and tracks their visibility share over time.',
+        ar: 'يعرّف «قادة الرأي» بعتبة رقمية واضحة ويقارن حضورهم زمنياً داخل الواجهة.',
+        en: 'Defines opinion leaders by a numeric threshold and tracks their early feed share.',
       },
+      proofChips: [
+        { ar: 'عتبة متابعين واضحة (> 20k)', en: 'Clear follower threshold (> 20k)' },
+        { ar: 'نسبة تصدّر زمني مقاسة (9/10)', en: 'Early feed dominance (9/10)' },
+      ],
     },
     {
       id: 'perceived-climate',
@@ -838,22 +463,30 @@ export const MAJORITY_ILLUSION_APPLIED_GUIDE: PhenomenonAppliedGuide = {
         ar: '03 · قراءة مناخ الرأي العام والتعليقات',
         en: '03 · Measuring Perceived Opinion Climate',
       },
+      shortLabel: {
+        ar: '03 · التعليقات والمناخ',
+        en: '03 · Opinion Climate',
+      },
       flawedTheoreticalDraft: {
         ar: '«شعر المستخدمون أن الجميع يؤيد القرار بسبب وجود إجماع كبير على المنصة.»',
         en: '"Users felt that everyone supported the decision because there was strong consensus across the platform."',
       },
       flawedReason: {
-        ar: 'تعميم نفسي غير مقاس يفترض وجود إجماع دون مقارنة بين واجهة التفاعل والعينة العشوائية.',
-        en: 'Unmeasured psychological generalization that assumes consensus without comparing prominent feeds to an organic baseline.',
+        ar: 'تعميم نفسي غير مقاس يفترض الإجماع دون مقارنة بالعينة العشوائية.',
+        en: 'Unmeasured psychological generalization assuming consensus without a baseline check.',
       },
       soundAppliedDraft: {
-        ar: '«رغم أن 64% من التفاعلات الظاهرة تحت منشورات الحسابات المركزية كانت مؤيدة، كشف الفحص العشوائي لـ 150 منشوراً لحسابات عادية خارج دائرة المؤثرين أن نسبة التأييد لم تتجاوز 18%.»',
-        en: '"Although 64% of visible replies beneath central accounts’ posts expressed support, a random sample of 150 posts from ordinary accounts outside influencer circles showed only 18% support."',
+        ar: '«رغم أن 71% من الظهور والتفاعلات المتصدّرة كان مؤيداً، كشف الفحص العشوائي لـ 150 منشوراً لحسابات عادية أن نسبة التأييد الفعلي لم تتجاوز 18%.»',
+        en: '"While 71% of prominent top-feed exposure expressed support, a random baseline sample of 150 ordinary accounts showed only 18% actual support."',
       },
       appliedReason: {
-        ar: 'يقارن بين مناخ الرأي الظاهر (64%) ومناخ الرأي في القاعدة العادية (18%) لكشف الفجوة.',
-        en: 'Contrasts visible feed sentiment (64%) against ordinary baseline sentiment (18%) to expose the perception gap.',
+        ar: 'يقارن مناخ الواجهة الظاهرة (71%) بمناخ القاعدة العادية (18%) لكشف الفجوة.',
+        en: 'Contrasts top-feed visibility (71%) with organic baseline support (18%).',
       },
+      proofChips: [
+        { ar: 'مقارنة طبقتين (ظاهر vs عادي)', en: 'Two-layer check (top vs. baseline)' },
+        { ar: 'فجوة مناخ مقاسة (+53%)', en: 'Measured climate gap (+53%)' },
+      ],
     },
     {
       id: 'empirical-scope',
@@ -861,211 +494,259 @@ export const MAJORITY_ILLUSION_APPLIED_GUIDE: PhenomenonAppliedGuide = {
         ar: '04 · مناقشة حدود النتائج',
         en: '04 · Discussing Empirical Scope',
       },
+      shortLabel: {
+        ar: '04 · حدود النتائج',
+        en: '04 · Empirical Scope',
+      },
       flawedTheoreticalDraft: {
         ar: '«وبذلك نثبت أن الجمهور اقتنع فعلياً بهذا الرأي وتبنّاه في حياته اليومية.»',
         en: '"Thus we prove that the audience was genuinely persuaded and adopted this opinion in daily life."',
       },
       flawedReason: {
-        ar: 'خلط منهجي بين تشوّه التعرّض البنيوي على المنصة وبين الإقناع النفسي طويل الأمد.',
-        en: 'Conflates structural exposure distortion on a platform with internal psychological persuasion.',
+        ar: 'خلط منهجي بين تشوّه الظهور الرقمي وبين الإقناع النفسي طويل الأمد.',
+        en: 'Conflates structural exposure skew with internal psychological persuasion.',
       },
       soundAppliedDraft: {
-        ar: '«تثبت المؤشرات وجود تشوه بنيوي في التعرض المحلي يضخّم حضور الأقلية المؤيدة (+46% فجوة ظهور)، غير أن التحقق من أثره النفسي في تغيير القناعات أو الصمت يتطلب استبياناً أو مقابلات معمّقة مع العينة.»',
-        en: '"The indicators confirm a structural local-exposure distortion amplifying the supportive minority (+46% visibility gap); however, verifying whether this shifted personal beliefs or triggered silence requires survey or interview data."',
+        ar: '«تثبت المؤشرات تشوهاً بنيوياً في التعرّض المحلي (+53% فجوة ظهور)، غير أن التحقق من تغيّر القناعات أو الصمت الفعلي يتطلب استبياناً أو مقابلات معمّقة.»',
+        en: '"Indicators confirm a structural exposure distortion (+53% visibility gap); however, verifying attitude change or actual silence requires a follow-up survey or interviews."',
       },
       appliedReason: {
-        ar: 'يلتزم بحدود أداة تحليل المضمون والشبكات ويقترح أداة ميدانية مكملة لقياس الأثر النفسي.',
-        en: 'Respects content/network analysis boundaries and specifies the complementary instrument needed for psychological claims.',
+        ar: 'يلتزم بحدود تحليل المضمون ويحدّد الأداة الميدانية اللازمة للادعاء النفسي.',
+        en: 'Respects content-analysis limits and specifies the instrument needed for attitude claims.',
       },
+      proofChips: [
+        { ar: 'فصل بين البنية والاقتناع', en: 'Separates structure from persuasion' },
+        { ar: 'حدود تعميم منضبطة', en: 'Bounded empirical scope' },
+      ],
     },
   ],
   operationalizationMatrix: [
     {
       id: 'op-hubs',
+      shortLabel: {
+        ar: 'قادة الرأي',
+        en: 'Opinion Leaders',
+      },
       concept: {
-        ar: 'قادة الرأي والحسابات المركزية (Opinion Leaders & Central Hubs)',
+        ar: 'قادة الرأي والحسابات المركزية (Opinion Leaders)',
         en: 'Opinion Leaders & Central Hubs',
       },
       operationalDefinition: {
-        ar: 'الحسابات الواقعة ضمن أعلى 10% من حيث عدد المتابعين أو درجة الترابط أو متوسط إعادة التغريد/المشاركة داخل الوسم.',
-        en: 'Accounts ranking in the top 10% by follower count, network degree, or mean repost volume within the sampled discourse.',
+        ar: 'الحسابات الواقعة ضمن أعلى 10% من حيث عدد المتابعين أو حجم التفاعل داخل الوسم المدروس.',
+        en: 'Accounts ranking in the top 10% by follower count or interaction volume within the sampled hashtag.',
       },
       measurableIndicators: {
-        ar: 'نسبة الحسابات المركزية في العينة · حصة هذه الحسابات من إجمالي الظهور وإعادة النشر (%)',
-        en: 'Share of central accounts (%) · Share of total impressions & reposts generated by top-10% accounts (%)',
+        ar: 'حصة أعلى 10% من الحسابات من إجمالي الظهور وإعادة النشر (%)',
+        en: 'Share of total impressions & reposts generated by top-10% accounts (%)',
       },
       collectionMethod: {
-        ar: 'استخراج بيانات وصفية للحسابات + تصنيف طبقي حسب العتبة العددية للمتابعين',
-        en: 'Account metadata extraction + stratified degree/follower thresholding',
+        ar: 'جرد البيانات الوصفية للحسابات + تصنيف طبقي حسب عتبة المتابعين',
+        en: 'Account metadata audit + stratified follower-count thresholding',
       },
       referenceIds: ['katz-lazarsfeld-1955', 'barabasi-albert-1999'],
     },
     {
       id: 'op-prevalence',
+      shortLabel: {
+        ar: 'الانتشار الفعلي',
+        en: 'Actual Prevalence',
+      },
       concept: {
-        ar: 'الانتشار الفعلي للرأي (Actual Opinion Prevalence)',
+        ar: 'الانتشار الفعلي للرأي (Actual Prevalence)',
         en: 'Actual Opinion Prevalence',
       },
       operationalDefinition: {
-        ar: 'نسبة الحسابات الفردية الفريدة التي تتبنى الموقف (مؤيد / معارض / محايد) ضمن عينة عشوائية مستقلة عن الترويج.',
-        en: 'Proportion of unique ordinary accounts expressing a stance (pro / anti / neutral) in an unweighted random baseline sample.',
+        ar: 'نسبة الحسابات الفردية الفريدة المؤيدة في عينة عشوائية مستقلة عن خوارزمية التصدر.',
+        en: 'Proportion of unique individual accounts supporting the stance in an unweighted random baseline sample.',
       },
       measurableIndicators: {
-        ar: 'نسبة المؤيدين الفعليين (p) مع استبعاد الحسابات المكررة أو الآلية',
-        en: 'True supporter share (p) after deduplicating repeat posters and automated accounts',
+        ar: 'نسبة المؤيدين الفعليين (p) بعد استبعاد التكرار والحسابات الآلية',
+        en: 'Baseline supporter share (p) after removing duplicates and automated posters',
       },
       collectionMethod: {
         ar: 'عينة عشوائية طبقية + استمارة تحليل مضمون بترميز ثلاثي للموقف',
-        en: 'Stratified random sampling + 3-level stance content-analysis codebook',
+        en: 'Stratified random sampling + 3-level stance content-analysis sheet',
       },
       referenceIds: ['lerman-2016'],
     },
     {
       id: 'op-local-exposure',
+      shortLabel: {
+        ar: 'التعرض المحلي',
+        en: 'Local Exposure',
+      },
       concept: {
-        ar: 'كثافة التعرض المحلي الظاهري (Perceived Local Exposure)',
+        ar: 'التعرض المحلي الظاهري (Local Exposure)',
         en: 'Perceived Local Exposure',
       },
       operationalDefinition: {
-        ar: 'متوسط نسبة المنشورات المؤيدة التي يصادفها المستخدم العادي في التبويب الافتراضي (Top/Trending) أو داخل شبكة متابعيه المباشرة.',
-        en: 'Share of pro-stance posts encountered by a typical observer in default Top/Trending feeds or immediate follow neighborhoods.',
+        ar: 'نسبة المنشورات المؤيدة التي يصادفها المتلقي العادي في التبويب الرائج أو داخل دائرة متابعته.',
+        en: 'Share of pro-stance posts encountered by an ordinary user in default Top/Trending feeds or follow circles.',
       },
       measurableIndicators: {
-        ar: 'نسبة المنشورات المؤيدة في أول 50 نتيجة ظهور · نسبة الدوائر التي يتجاوز فيها التأييد 50%',
-        en: 'Pro-stance share in top 50 ranked posts · Share of neighborhoods with >50% local exposure',
+        ar: 'نسبة المنشورات المؤيدة ضمن أعلى 50 نتيجة ظهور في الواجهة الافتراضية',
+        en: 'Pro-stance share across the top 50 ranked posts in default feeds (%)',
       },
       collectionMethod: {
-        ar: 'رصد واجهة المنصة (Top Feed) + تحليل شبكة التفاعلات الثنائية (Repost/Reply Graph)',
-        en: 'Ranked feed audit (Top/Trending) + interaction-network graph mapping',
+        ar: 'رصد واجهة التبويب الرائج (Top Feed) + تتبع شبكة إعادة النشر',
+        en: 'Default Top-feed audit + repost interaction graph mapping',
       },
       referenceIds: ['lerman-2016', 'feld-1991'],
     },
     {
       id: 'op-astroturfing',
+      shortLabel: {
+        ar: 'التضخيم المنسّق',
+        en: 'Coordinated Amplification',
+      },
       concept: {
-        ar: 'التضخيم المنسّق وتمركز التفاعل (Coordinated Amplification & Concentration)',
-        en: 'Coordinated Amplification & Concentration',
+        ar: 'التضخيم المنسّق (Coordinated Amplification)',
+        en: 'Coordinated Amplification',
       },
       operationalDefinition: {
-        ar: 'تكرار النشر المتزامن أو تمركز إعادة المشاركة حول مجموعة ضيقة من الحسابات خلال نوافذ زمنية قصيرة.',
-        en: 'Synchronized posting bursts or concentration of reposts around a tight cluster of accounts within short time windows.',
+        ar: 'موجات نشر متزامنة أو تركيز التفاعل حول عنقود ضيق من الحسابات خلال نافذة زمنية وجيزة.',
+        en: 'Synchronized posting bursts or repost concentration around a tight cluster within short time windows.',
       },
       measurableIndicators: {
-        ar: 'معامل التمركز (نسبة التفاعل لأعلى 5% حسابات) · التزامن الزمني للنشر (≤ 60 ثانية)',
-        en: 'Concentration ratio (top 5% interaction share) · Temporal burst synchrony (≤ 60s)',
+        ar: 'حصة التفاعل لأعلى 5% حسابات · تزامن النشر خلال ≤ 60 ثانية',
+        en: 'Top-5% interaction ratio · Posting burst synchrony (≤ 60s window)',
       },
       collectionMethod: {
-        ar: 'تحليل السلاسل الزمنية للطوابع الزمنية + فحص تشابه النصوص والوسوم',
-        en: 'Timestamp burst analysis + cross-account text and hashtag co-occurrence checks',
+        ar: 'تحليل الطوابع الزمنية + فحص تطابق النصوص والوسوم المرفقة',
+        en: 'Timestamp burst clustering + cross-account text/hashtag matching',
       },
       referenceIds: ['keller-2020'],
     },
     {
       id: 'op-climate-gap',
+      shortLabel: {
+        ar: 'فجوة مناخ الرأي',
+        en: 'Opinion Climate Gap',
+      },
       concept: {
-        ar: 'مؤشر فجوة مناخ الرأي العام (Opinion Climate Gap)',
+        ar: 'فجوة مناخ الرأي العام (Opinion Climate Gap)',
         en: 'Opinion Climate Gap',
       },
       operationalDefinition: {
-        ar: 'الفارق الحسابي بين نسبة التأييد الظاهرة في الواجهة أو لدى عينة من الجمهور وبين نسبة التأييد الفعلي في القاعدة العادية.',
-        en: 'Arithmetic difference between perceived support in prominent feeds (or audience estimates) and actual support in the baseline sample.',
+        ar: 'الفارق الحسابي بين التأييد الظاهر في الواجهة الرائجة والتأييد الفعلي في القاعدة العادية.',
+        en: 'Arithmetic gap between visible support in prominent feeds and baseline support among ordinary accounts.',
       },
       measurableIndicators: {
-        ar: 'فجوة الإدراك (Δ = الظهور المحلي % − الانتشار الفعلي %) · معدل الإحجام عن التعليق',
-        en: 'Perception gap (Δ = local visibility % − baseline prevalence %) · Self-censorship / silence rate',
+        ar: 'فجوة الإدراك (Δ = الظهور في الواجهة % − الانتشار الفعلي %)',
+        en: 'Perception gap (Δ = prominent feed visibility % − baseline prevalence %)',
       },
       collectionMethod: {
-        ar: 'مقارنة نتائج تحليل المضمون باستبيان قصير لقياس تقدير الجمهور للرأي السائد',
-        en: 'Triangulating content analysis metrics with a brief audience perception survey',
+        ar: 'مقارنة نتائج طبقتي تحليل المضمون أو ربطها باستبيان إدراك موجز',
+        en: 'Two-layer content analysis comparison paired with a brief perception survey',
       },
       referenceIds: ['noelle-neumann-1974', 'lerman-2016'],
     },
   ],
   caseStudy: {
     title: {
-      ar: 'دراسة حالة نموذجية: تحليل وسم نقاشي حول قرار خدمي/جامعي عام على منصات التواصل',
-      en: 'Worked Case Study: Analyzing a Public-Service / University Policy Hashtag Debate',
+      ar: 'دراسة حالة نموذجية: تحليل وسم نقاشي حول قرار خدمي/جامعي عام',
+      en: 'Worked Case Study: Analyzing a Public-Service / University Policy Hashtag',
     },
     contextNote: {
-      ar: 'ملاحظة منهجية: تمثّل هذه الحالة قالباً تعليمياً توضيحياً لخطوات البحث التطبيقي (ببيانات تمثيلية محايدة)، ولا تشير إلى واقعة سياسية بعينها.',
-      en: 'Methodological note: This case study provides a neutral, illustrative thesis template demonstrating operational procedures rather than reporting a specific real-world political event.',
+      ar: 'مثال تطبيقي: تحليل وسم نقاشي حول قرار خدمي/جامعي عام (بيانات تعليمية محايدة)',
+      en: 'Template: Analyzing a public-service / university policy hashtag debate (neutral instructional data)',
     },
     steps: [
       {
         stepNumber: '01',
+        shortLabel: {
+          ar: '01 · الإشكالية',
+          en: '01 · Problem',
+        },
         title: {
-          ar: '01 · الإشكالية والتساؤل التطبيقي',
-          en: '01 · Research Problem & Applied Question',
+          ar: 'الإشكالية والتساؤل التطبيقي',
+          en: 'Research Problem & Applied Question',
         },
         content: {
-          ar: 'عند متابعة وسمٍ نقاشي حول تعديل جدول أو رسم خدمي جامعي، يبدو للوهلة الأولى أن الغالبية الكاسحة تؤيد المقترح، بينما تشير النقاشات الميدانية إلى فتورٍ أو تحفّظ واسع. يصوغ الباحث التساؤل الإجرائي الآتي:',
-          en: 'When observing an online hashtag debate over a university or public-service policy update, the feed initially suggests overwhelming endorsement, whereas offline conversations sound cautious. The researcher frames a testable question:',
+          ar: 'تبدو واجهة الوسم مؤيدةً للقرار الجامعي، بينما يسود التحفّظ في النقاش المباشر؛ فيصوغ الباحث تساؤلاً قابلاً للقياس:',
+          en: 'The hashtag feed appears strongly supportive of the campus update while offline talk sounds cautious, prompting a testable question:',
         },
         exampleBox: {
-          ar: '«هل يعكس الزخم الظاهري للوسم تأييداً فعلياً واسعاً بين الطلبة، أم أنه ناتج عن وهم الأغلبية بفعل تمركز النشر لدى فئة محدودة من الحسابات المؤثرة؟»',
-          en: '"Does the visible momentum under the hashtag reflect broad actual support among students, or is it a Majority Illusion driven by posting concentration among a small tier of central accounts?"',
+          ar: '«هل يعكس زخم الوسم تأييداً فعلياً بين الطلبة، أم أنه وهم أغلبية ناتج عن تمركز النشر لدى حسابات مؤثرة محدودة؟»',
+          en: '"Does the hashtag momentum reflect broad student support, or a Majority Illusion created by posting concentration among a few central accounts?"',
         },
       },
       {
         stepNumber: '02',
+        shortLabel: {
+          ar: '02 · الفرضيات',
+          en: '02 · Hypotheses',
+        },
         title: {
-          ar: '02 · الفرضيات الإجرائية القابلة للاختبار',
-          en: '02 · Testable Operational Hypotheses',
+          ar: 'الفرضيات الإجرائية القابلة للاختبار',
+          en: 'Testable Operational Hypotheses',
         },
         content: {
-          ar: 'بدلاً من فرضيات عامة غير قابلة للقياس، يربط الباحث الإطار النظري بمتغيرات محددة قابلة للرفض أو القبول إحصائياً:',
-          en: 'Instead of vague claims, the researcher translates theoretical expectations into falsifiable operational hypotheses:',
+          ar: 'يربط الباحث الإطار النظري بمتغيرين قابلين للاختبار الإحصائي داخل عينة الوسم:',
+          en: 'The researcher translates theory into two falsifiable empirical hypotheses:',
         },
         exampleBox: {
-          ar: 'H1: توجد فروق ذات دلالة في حصة الظهور وإعادة النشر بين الحسابات المركزية والعادية لصالح الفئة الأولى. H2: ترتفع نسبة التعرّض للموقف المؤيد في الواجهة الظاهرة مقارنةً بنسبة التأييد الفعلي في العينة العشوائية للحسابات العادية.',
-          en: 'H1: Central accounts capture a disproportionately higher share of reposts and feed visibility than ordinary accounts. H2: Apparent pro-policy support in top-ranked feeds significantly exceeds baseline support in an unweighted random sample.',
+          ar: 'H1: تستحوذ الحسابات المركزية على حصة الظهور الأعلى مقارنةً بالحسابات العادية. H2: تتجاوز نسبة التأييد في واجهة الوسم (Top) نسبتها في العينة العشوائية العادية.',
+          en: 'H1: Central accounts capture disproportionately higher visibility than ordinary accounts. H2: Apparent support in Top feeds exceeds organic baseline support.',
         },
         referenceIds: ['lerman-2016', 'katz-lazarsfeld-1955'],
       },
       {
         stepNumber: '03',
+        shortLabel: {
+          ar: '03 · العينة',
+          en: '03 · Sample',
+        },
         title: {
-          ar: '03 · مجتمع البحث، العينة، وأداة الجمع',
-          en: '03 · Population, Sampling & Data Collection',
+          ar: 'مجتمع البحث، العينة، وأداة الجمع',
+          en: 'Population, Sampling & Data Collection',
         },
         content: {
-          ar: 'يحدّد الباحث إطاراً زمنياً واضحاً (7 أيام متصلة منذ إطلاق القرار) ويجمع طبقتين للمقارنة المنهجية عبر استمارة تحليل مضمون رقمية محكّمة:',
-          en: 'The researcher defines a 7-day observation window from policy announcement and draws two comparable layers coded via a standardized content-analysis sheet:',
+          ar: 'يجمع الباحث طبقتين للمقارنة خلال 7 أيام متصلة عبر استمارة تحليل مضمون محكّمة:',
+          en: 'Over a 7-day window, the researcher codes two comparable sample layers via a standardized content-analysis sheet:',
         },
         exampleBox: {
-          ar: 'طبقة أ (واجهة الظهور — Top/Trending): أعلى 100 منشور تفاعلاً وظهوراً في الوسم. طبقة ب (القاعدة العادية — Organic Baseline): عينة عشوائية من 150 منشوراً لحسابات فردية عادية (< 1k متابع) منشورة في الفترة الزمنية نفسها.',
-          en: 'Layer A (Top/Trending): Top 100 most visible/engaged posts in the hashtag. Layer B (Organic Baseline): Random sample of 150 posts from ordinary individual accounts (< 1k followers) published during the same 7-day window.',
+          ar: 'طبقة أ (واجهة الظهور — Top): أعلى 100 منشور تفاعلاً. طبقة ب (القاعدة العادية): عينة عشوائية من 150 منشوراً لحسابات عادية (< 1k متابع).',
+          en: 'Layer A (Top Feed): Top 100 most visible posts. Layer B (Organic Baseline): Random sample of 150 posts from ordinary accounts (< 1k followers).',
         },
       },
       {
         stepNumber: '04',
+        shortLabel: {
+          ar: '04 · التحليل',
+          en: '04 · Analysis',
+        },
         title: {
-          ar: '04 · خطوات التحليل الكمي والكيفي',
-          en: '04 · Quantitative & Qualitative Analysis Steps',
+          ar: 'مقارنة الظهور بالقاعدة العادية',
+          en: 'Comparing Feed Visibility vs. Organic Baseline',
         },
         content: {
-          ar: 'تُرمَّز المنشورات في كلتا الطبقتين إلى ثلاث فئات موقف (مؤيد / معارض / محايد) بعد حساب معامل الثبات بين المحكّمين، ثم تُحسب حصة الحسابات المركزية ومؤشرات التضخيم المنسّق:',
-          en: 'Posts across both layers are coded for stance (pro / anti / neutral) after verifying inter-coder reliability, followed by hub concentration and coordination checks:',
+          ar: 'بعد ترميز المواقف (مؤيد / معارض / محايد) وحساب الثبات، تكشف المقارنة فجوة حادة بين الواجهة والقاعدة:',
+          en: 'After stance coding and inter-coder reliability checks, comparing both layers reveals a sharp gap between visibility and baseline prevalence:',
         },
         exampleBox: {
-          ar: 'كشفت المقارنة أن 10% فقط من الحسابات (الحسابات المركزية) أنتجت 68% من الظهور المؤيد في الطبقة أ، بينما لم تتجاوز نسبة التأييد الفعلي في الطبقة ب حدود 10%، مع رصد موجات إعادة نشر متزامنة في الدقائق العشرين الأولى.',
-          en: 'Comparison revealed that 10% of accounts (central hubs) accounted for 68% of visible endorsement in Layer A, whereas baseline support in Layer B was only 10%, accompanied by synchronized repost bursts in the opening 20 minutes.',
+          ar: 'استحوذت الحسابات المركزية على 71% من الظهور المؤيد في الطبقة أ، مقابل 18% تأييداً فعلياً فقط في الطبقة ب، مع موجات إعادة نشر متزامنة في أول 20 دقيقة.',
+          en: 'Central accounts accounted for 71% of visible endorsement in Layer A, whereas baseline support in Layer B was only 18%, paired with synchronized repost bursts in the first 20 minutes.',
         },
         referenceIds: ['keller-2020'],
       },
       {
         stepNumber: '05',
+        shortLabel: {
+          ar: '05 · النتيجة',
+          en: '05 · Findings',
+        },
         title: {
-          ar: '05 · نموذج صياغة النتائج التطبيقية ومناقشتها',
-          en: '05 · Writing & Interpreting Applied Findings',
+          ar: 'صياغة النتائج وحدود الاستنتاج',
+          en: 'Writing & Bounding Applied Findings',
         },
         content: {
-          ar: 'تُعرض النتائج بصياغة أكاديمية منضبطة تربط الأرقام بالتفسير الاتصالي مع الإقرار الصريح بحدود الاستنتاج البنيوي:',
-          en: 'Findings are written up by linking quantified gaps back to communication theory while explicitly stating structural boundaries:',
+          ar: 'تُربط الفجوة الكمية بالنظرية الاتصالية مع تحديد سقف التفسير البنيوي بوضوح:',
+          en: 'The quantified gap is linked back to communication theory while clearly stating structural inference boundaries:',
         },
         exampleBox: {
-          ar: '«تشير الفجوة البالغة +58 نقطة مئوية بين الظهور في واجهة الوسم (68%) والانتشار في القاعدة العادية (10%) إلى تحقق وهم الأغلبية وفق نموذج Lerman وآخرون (2016)؛ وهو ما يهيّئ بيئةً إدراكيةً قد تدفع المعارضين إلى الإحجام عن التعبير وفق آلية لولب الصمت لدى Noelle-Neumann (1974). غير أن الجزم بوقوع الصمت الفعلي لدى الطلبة يستدعي استكمال الدراسة باستبيان ميداني.»',
-          en: '"The +58 percentage-point gap between prominent feed visibility (68%) and baseline prevalence (10%) demonstrates a Majority Illusion consistent with Lerman et al. (2016), creating a perceptual climate capable of triggering Noelle-Neumann’s (1974) Spiral of Silence. Confirming actual behavioral self-censorship among students remains a subject for follow-up survey research."',
+          ar: '«تكشف فجوة الإدراك (+53%) بين الظهور الرائج (71%) والقاعدة العادية (18%) تحقق وهم الأغلبية، مما يهيّئ مناخاً قد يفعّل لولب الصمت؛ غير أن إثبات الصمت الفعلي يتطلب استبياناً ميدانياً.»',
+          en: '"The +53% perception gap between prominent feed visibility (71%) and baseline support (18%) confirms a Majority Illusion capable of triggering a Spiral of Silence; verifying actual silence requires a field survey."',
         },
         referenceIds: ['lerman-2016', 'noelle-neumann-1974'],
       },
@@ -1082,58 +763,59 @@ export const MAJORITY_ILLUSION_APPLIED_GUIDE: PhenomenonAppliedGuide = {
     {
       id: 'chk-no-past-tense-theory',
       criterion: {
-        ar: 'تجنّبتُ تكرار التعريف النظري للظاهرة بصيغة الماضي واستبدلتُه بأرقام من عينتي.',
-        en: 'I replaced past-tense theoretical summaries with quantified evidence from my own dataset.',
+        ar: 'استبدلتُ تكرار التعريف النظري بصيغة الماضي بأرقام ونسب مستخرجة من عينتي.',
+        en: 'I replaced past-tense theoretical summaries with quantified figures from my dataset.',
       },
       explanation: {
-        ar: 'القارئ ينتظر في الجانب التطبيقي نسبةً، وعدداً، وتوزيعاً مستخلصاً من بياناتك لا إعادة شرحٍ للنظرية.',
-        en: 'Applied chapters require counts, proportions, and distributions drawn from your sample rather than literature restatements.',
+        ar: 'بيانات من عينتك لا إعادة شرح للنظرية.',
+        en: 'Sample counts and ratios, not literature restatements.',
       },
     },
     {
       id: 'chk-operational-threshold',
       criterion: {
         ar: 'عرّفتُ «قادة الرأي / الحسابات المركزية» بعتبة رقمية واضحة وقابلة للتحقق.',
-        en: 'I defined "opinion leaders / central accounts" with a clear, auditable numeric threshold.',
+        en: 'I defined "opinion leaders / central accounts" with a clear numeric threshold.',
       },
       explanation: {
-        ar: 'مثال: أعلى 10% من الحسابات متابعةً أو الحسابات التي تتجاوز عتبة متابعين محددة داخل العينة.',
-        en: 'Example: top 10% of accounts by follower count or degree centrality within the collected sample.',
+        ar: 'مثلاً: أعلى 10% من الحسابات متابعةً في العينة.',
+        en: 'For example: top 10% by follower count or degree.',
       },
     },
     {
       id: 'chk-baseline-comparison',
       criterion: {
-        ar: 'قارنتُ بين طبقة الظهور الأعلى (Top/Trending) وعينة عشوائية من القاعدة العادية.',
-        en: 'I compared top-ranked/prominent feeds against an unweighted organic baseline sample.',
+        ar: 'قارنتُ بين طبقة الظهور الأعلى (Top) وعينة عشوائية من القاعدة العادية.',
+        en: 'I compared top-ranked feeds against a random organic baseline sample.',
       },
       explanation: {
-        ar: 'لا يمكن كشف وهم الأغلبية بفحص المنشورات الرائجة وحدها؛ المقارنة هي التي تكشف الفجوة.',
-        en: 'Majority Illusion cannot be detected from trending feeds alone; the baseline comparison exposes the gap.',
+        ar: 'المقارنة بين الطبقتين هي ما يكشف فجوة الإدراك.',
+        en: 'Comparing both layers is what exposes the perception gap.',
       },
     },
     {
       id: 'chk-distinction-scope',
       criterion: {
-        ar: 'ميّزتُ بوضوح بين «التضخيم البنيوي للظهور» وبين «الاقتناع النفسي الفعلي» في تفسير النتائج.',
-        en: 'I clearly distinguished structural visibility distortion from psychological persuasion in my conclusions.',
+        ar: 'ميّزتُ بين «تضخيم الظهور البنيوي» وبين «الاقتناع النفسي الفعلي» في النتائج.',
+        en: 'I distinguished structural visibility skew from psychological persuasion in conclusions.',
       },
       explanation: {
-        ar: 'تحليل الشبكات والمحتوى يثبت تشوّه التعرّض، بينما يتطلب قياس القناعة أو الصمت استبياناً أو مقابلات.',
-        en: 'Network/content metrics establish exposure distortion; internal attitude or silence claims require audience instruments.',
+        ar: 'تحليل الشبكة يقيس التعرّض، بينما يقيس الاستبيان القناعة.',
+        en: 'Network metrics track exposure; surveys measure attitude.',
       },
     },
     {
       id: 'chk-citation-tieback',
       criterion: {
         ar: 'ربطتُ كل مؤشر كمي في المناقشة بمرجعه العلمي الأصلي وبحدود الدراسة.',
-        en: 'I tied each empirical indicator in the discussion back to its primary citation and scope limits.',
+        en: 'I tied every empirical indicator back to its primary citation and scope limits.',
       },
       explanation: {
-        ar: 'التحليل الرصين يجمع بين دقة الإحصاء الوصفي ووضوح التأصيل المرجعي وتواضع التعميم.',
-        en: 'Rigorous applied analysis pairs accurate descriptive figures with clear scholarly attribution and bounded claims.',
+        ar: 'إحصاء وصفي دقيق + توثيق مرجعي + تعميم منضبط.',
+        en: 'Accurate metrics + scholarly attribution + bounded claims.',
       },
     },
   ],
 };
+
 

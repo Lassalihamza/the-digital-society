@@ -41,14 +41,17 @@ export interface PhenomenonMeta {
 export interface TheoryVsAppliedContrast {
   id: string;
   stage: BilingualText;
+  shortLabel?: BilingualText;
   flawedTheoreticalDraft: BilingualText;
   flawedReason: BilingualText;
   soundAppliedDraft: BilingualText;
   appliedReason: BilingualText;
+  proofChips?: BilingualText[];
 }
 
 export interface OperationalizationRow {
   id: string;
+  shortLabel?: BilingualText;
   concept: BilingualText;
   operationalDefinition: BilingualText;
   measurableIndicators: BilingualText;
@@ -58,6 +61,7 @@ export interface OperationalizationRow {
 
 export interface CaseStudyStep {
   stepNumber: string;
+  shortLabel?: BilingualText;
   title: BilingualText;
   content: BilingualText;
   exampleBox?: BilingualText;
