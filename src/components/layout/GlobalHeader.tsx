@@ -4,6 +4,13 @@ import { EDITORIAL_CHROME_COPY } from '../../i18n/editorialPagesCopy';
 import { HOMEPAGE_COPY } from '../../i18n/homepageCopy';
 import type { PlatformRoute } from '../../types/platform';
 
+interface HeaderNavItem {
+  id: 'home' | 'phenomenon01' | 'references' | 'about';
+  route: PlatformRoute;
+  label: string;
+  isActive: (current: PlatformRoute) => boolean;
+}
+
 export function GlobalHeader() {
   const { language, setLanguage, currentRoute, navigate, isInstructorMode } =
     usePlatform();
@@ -12,12 +19,17 @@ export function GlobalHeader() {
   const [scrollProgress, setScrollProgress] = useState(0);
 
   const isExperimentRoute =
+    currentRoute === 'exp01-theory' ||
     currentRoute === 'exp01-discover' ||
     currentRoute === 'exp01-explore' ||
-    currentRoute === 'exp01-investigate';
+    currentRoute === 'exp01-investigate' ||
+    currentRoute === 'exp01-applied';
 
   const isReadingProgressRoute =
     currentRoute === 'home' ||
+    currentRoute === 'exp01-theory' ||
+    currentRoute === 'exp01-applied' ||
+    currentRoute === 'references' ||
     currentRoute === 'about' ||
     currentRoute === 'terms' ||
     currentRoute === 'privacy';
@@ -76,12 +88,31 @@ export function GlobalHeader() {
     }
   };
 
-  const navItems: Array<{ route: PlatformRoute; label: string }> = [
-    { route: 'home', label: chromeCopy.navItems.home },
-    { route: 'exp01-discover', label: chromeCopy.navItems.discover },
-    { route: 'exp01-explore', label: chromeCopy.navItems.explore },
-    { route: 'exp01-investigate', label: chromeCopy.navItems.investigate },
-    { route: 'about', label: chromeCopy.navItems.about },
+  const navItems: HeaderNavItem[] = [
+    {
+      id: 'home',
+      route: 'home',
+      label: chromeCopy.navItems.home,
+      isActive: (route) => route === 'home',
+    },
+    {
+      id: 'phenomenon01',
+      route: 'exp01-theory',
+      label: chromeCopy.navItems.phenomenon01,
+      isActive: (route) => route.startsWith('exp01-'),
+    },
+    {
+      id: 'references',
+      route: 'references',
+      label: chromeCopy.navItems.references,
+      isActive: (route) => route === 'references',
+    },
+    {
+      id: 'about',
+      route: 'about',
+      label: chromeCopy.navItems.about,
+      isActive: (route) => route === 'about',
+    },
   ];
 
   return (
@@ -96,11 +127,11 @@ export function GlobalHeader() {
         <button
           type="button"
           onClick={handleWordmarkClick}
-          className="text-start group cursor-pointer rounded-[var(--radius-button)] py-1 min-w-0 shrink-0 focus-visible:outline-3 focus-visible:outline-[var(--color-focus)]"
+          className="text-start group cursor-pointer rounded-[var(--radius-button)] py-1 min-w-0 flex-1 md:flex-initial focus-visible:outline-3 focus-visible:outline-[var(--color-focus)]"
         >
           <span
             dir="ltr"
-            className="block tds-font-en-editorial text-[15px] sm:text-[18px] leading-[1.15] tracking-[0.02em] text-[var(--color-text-primary)] group-hover:text-[var(--color-primary)] transition-colors truncate"
+            className="block tds-font-en-editorial text-[14.5px] sm:text-[18px] leading-[1.15] tracking-[0.02em] text-[var(--color-text-primary)] group-hover:text-[var(--color-primary)] transition-colors truncate"
           >
             {homeHeaderCopy.wordmark}
           </span>
@@ -111,20 +142,20 @@ export function GlobalHeader() {
           </span>
         </button>
 
-        {/* Center (Desktop >= 768px): 5 Direct Quick-Jump Navigation Items */}
+        {/* Center (Desktop >= 768px): 4 Clean Platform-Level Navigation Items */}
         <nav
           aria-label={chromeCopy.navAriaLabel}
-          className="hidden md:flex items-center justify-center gap-5 lg:gap-7 min-w-0"
+          className="hidden md:flex items-center justify-center gap-6 lg:gap-8 min-w-0"
         >
           {navItems.map((item) => {
-            const isActive = currentRoute === item.route;
+            const isActive = item.isActive(currentRoute);
             return (
               <button
-                key={item.route}
+                key={item.id}
                 type="button"
                 onClick={() => navigate(item.route)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`py-2 text-[14px] whitespace-nowrap cursor-pointer border-b-2 transition-colors rounded-t-[var(--radius-button)] focus-visible:outline-3 focus-visible:outline-[var(--color-focus)] ${
+                className={`py-2 text-[14px] whitespace-nowrap shrink-0 cursor-pointer border-b-2 transition-colors rounded-t-[var(--radius-button)] focus-visible:outline-3 focus-visible:outline-[var(--color-focus)] ${
                   isActive
                     ? 'text-[var(--color-primary)] font-semibold border-[var(--color-primary)]'
                     : 'text-[var(--color-text-secondary)] font-normal border-transparent hover:text-[var(--color-text-primary)]'
@@ -141,7 +172,7 @@ export function GlobalHeader() {
           role="group"
           dir="ltr"
           aria-label={homeHeaderCopy.langToggleAriaLabel}
-          className="grid grid-cols-2 w-[80px] h-[36px] p-[2px] gap-[2px] rounded-[var(--radius-toggle)] border border-[var(--color-border)] bg-[var(--color-surface)] shrink-0"
+          className="grid grid-cols-2 w-[80px] h-[38px] p-[2px] gap-[2px] rounded-[var(--radius-toggle)] border border-[var(--color-border)] bg-[var(--color-surface)] shrink-0"
         >
           <button
             type="button"
@@ -170,25 +201,25 @@ export function GlobalHeader() {
         </div>
       </div>
 
-      {/* Mobile (< 768px) Quick-Jump Sub-Bar (Zero Horizontal Page Overflow) */}
+      {/* Mobile (< 768px) Quick-Jump Sub-Bar (Clean Wrap, Zero Clipping at 360px) */}
       <nav
         aria-label={chromeCopy.navAriaLabel}
-        className="md:hidden border-t border-[var(--color-divider)] bg-[#F4F1E8]/95 overflow-x-auto"
+        className="md:hidden border-t border-[var(--color-divider)] bg-[#F4F1E8]/95"
       >
         <div
           className={`tds-container ${
             isProjectorWidth ? 'tds-container--projector' : ''
-          } min-h-[44px] flex items-center justify-between gap-2 sm:gap-3 w-max min-w-full`}
+          } min-h-[42px] flex flex-wrap items-center justify-center sm:justify-between gap-x-3 gap-y-0.5`}
         >
           {navItems.map((item) => {
-            const isActive = currentRoute === item.route;
+            const isActive = item.isActive(currentRoute);
             return (
               <button
-                key={item.route}
+                key={item.id}
                 type="button"
                 onClick={() => navigate(item.route)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`min-h-[42px] px-1.5 text-[12.5px] whitespace-nowrap cursor-pointer border-b-2 transition-colors flex items-center justify-center shrink-0 focus-visible:outline-3 focus-visible:outline-[var(--color-focus)] ${
+                className={`min-h-[40px] px-2 text-[12.5px] whitespace-nowrap cursor-pointer border-b-2 transition-colors flex items-center justify-center shrink-0 focus-visible:outline-3 focus-visible:outline-[var(--color-focus)] ${
                   isActive
                     ? 'text-[var(--color-primary)] font-semibold border-[var(--color-primary)]'
                     : 'text-[var(--color-text-secondary)] font-normal border-transparent hover:text-[var(--color-text-primary)]'

@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowLeftRight, ArrowRight } from 'lucide-react';
+import { BidiText } from '../common/BidiText';
 import type { HomepageCopy } from '../../i18n/homepageCopy';
 import type { Language } from '../../types/platform';
 
@@ -6,14 +7,17 @@ interface ActiveExperimentCardProps {
   language: Language;
   copy: HomepageCopy['gallery']['exp01'];
   onStart: () => void;
+  onOpenPillar: (pillarId: 'theory' | 'lab' | 'applied' | 'references') => void;
 }
 
 export function ActiveExperimentCard({
   language,
   copy,
   onStart,
+  onOpenPillar,
 }: ActiveExperimentCardProps) {
   const ArrowIcon = language === 'ar' ? ArrowLeft : ArrowRight;
+  const isRtl = language === 'ar';
 
   return (
     <article className="tds-card-active w-full flex flex-col justify-between">
@@ -34,8 +38,16 @@ export function ActiveExperimentCard({
           </span>
         </div>
 
-        <h3 className="tds-font-display tds-type-h2 text-[var(--color-text-primary)] mt-3">
-          {copy.title}
+        <h3 className="tds-font-display tds-type-h2 text-[var(--color-text-primary)] mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+          <span>{copy.title}</span>
+          {language === 'ar' && (
+            <bdi
+              dir="ltr"
+              className="tds-font-en-editorial text-[18px] sm:text-[21px] font-normal text-[var(--color-text-secondary)]"
+            >
+              (Majority Illusion)
+            </bdi>
+          )}
         </h3>
         <p className="text-[15px] sm:text-[16px] font-medium text-[var(--color-primary)] mt-1">
           {copy.subtitle}
@@ -51,15 +63,50 @@ export function ActiveExperimentCard({
               key={tag}
               className="inline-flex items-center px-2.5 py-1 rounded-[var(--radius-badge)] bg-[var(--color-bg-paper)] border border-[var(--color-border)] text-[12px] font-medium text-[var(--color-text-secondary)]"
             >
-              {tag}
+              <BidiText text={tag} isRtl={isRtl} />
             </span>
           ))}
+        </div>
+
+        {/* Clickable 4-Pillar Mini-Roadmap */}
+        <div className="mt-5 space-y-2">
+          <div className="text-[12px] font-semibold text-[var(--color-text-muted)]">
+            {copy.pillarsHeading}
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+            {copy.pillars.map((pillar) => (
+              <button
+                key={pillar.id}
+                type="button"
+                onClick={() => onOpenPillar(pillar.id)}
+                className="group min-h-[44px] px-3 py-2 rounded-[var(--radius-button)] bg-[var(--color-bg-paper)] border border-[var(--color-border)] hover:border-[var(--color-primary)] hover:bg-[#F5E7E2]/35 text-start flex items-center justify-between gap-2 transition-colors cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#496878]"
+              >
+                <span className="flex items-center gap-2 min-w-0">
+                  <span
+                    dir="ltr"
+                    className="tds-font-mono tds-tabular-nums text-[12px] font-semibold text-[var(--color-primary)] shrink-0"
+                  >
+                    {pillar.code}
+                  </span>
+                  <span className="text-[13px] font-medium text-[var(--color-text-primary)] group-hover:text-[var(--color-primary)] truncate">
+                    {pillar.label}
+                  </span>
+                </span>
+                <ArrowIcon
+                  size={14}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                  className="text-[var(--color-text-muted)] group-hover:text-[var(--color-primary)] shrink-0 transition-colors"
+                />
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Visual & Numeric Preview Box (Visible on Desktop & Mobile, Non-Interactive Static Comparison) */}
         <div className="mt-5 rounded-[var(--radius-button)] bg-[var(--color-surface-muted)] border border-[var(--color-border)] p-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-5 sm:gap-7">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-7">
               <div>
                 <div
                   dir="ltr"

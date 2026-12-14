@@ -4,7 +4,7 @@ import { DISCOVER_COPY } from '../i18n/discoverCopy';
 import type { PlatformRoute } from '../types/platform';
 
 interface ExperimentPlaceholderProps {
-  route: Exclude<PlatformRoute, 'home' | 'exp01-discover'>;
+  route: 'exp01-explore' | 'exp01-investigate';
 }
 
 export function ExperimentPlaceholder({ route }: ExperimentPlaceholderProps) {

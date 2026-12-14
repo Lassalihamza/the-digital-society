@@ -125,8 +125,8 @@ export function SnapshotDiffCard({
         </button>
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full text-[13px] border-collapse">
+      <div className="w-full max-w-full overflow-x-auto">
+        <table className="w-full min-w-[520px] text-[13px] border-collapse">
           <thead>
             <tr className="border-b border-[var(--color-border)] text-[var(--color-text-muted)] text-[12px]">
               <th className="py-2 px-3 text-start font-medium">

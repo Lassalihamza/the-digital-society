@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, FlaskConical } from 'lucide-react';
 import { usePlatform } from '../context/PlatformContext';
 import { HOMEPAGE_COPY } from '../i18n/homepageCopy';
 import type { PageStatus } from '../types/platform';
@@ -9,6 +9,7 @@ import {
 } from '../components/home/ExperimentCard';
 import { HomepageSkeleton } from '../components/home/HomepageSkeleton';
 import { ErrorBanner } from '../components/common/ErrorBanner';
+import { BidiText } from '../components/common/BidiText';
 
 interface HomePageProps {
   status: PageStatus;
@@ -20,8 +21,25 @@ export function HomePage({ status, onRetry }: HomePageProps) {
   const copy = HOMEPAGE_COPY[language];
   const StartArrow = language === 'ar' ? ArrowLeft : ArrowRight;
 
-  const scrollToPhilosophy = () => {
-    document.getElementById('philosophy')?.scrollIntoView({ behavior: 'smooth' });
+  const handleOpenPillar = (
+    pillarId: 'theory' | 'lab' | 'applied' | 'references',
+  ) => {
+    switch (pillarId) {
+      case 'theory':
+        navigate('exp01-theory');
+        break;
+      case 'lab':
+        navigate('exp01-discover');
+        break;
+      case 'applied':
+        navigate('exp01-applied');
+        break;
+      case 'references':
+        navigate('references', {
+          referencesFilter: { phenomenon: 'majority-illusion' },
+        });
+        break;
+    }
   };
 
   if (status === 'loading') {
@@ -69,7 +87,7 @@ export function HomePage({ status, onRetry }: HomePageProps) {
           <div className="lg:col-span-7 lg:col-start-1 lg:row-start-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
             <button
               type="button"
-              onClick={() => navigate('exp01-discover')}
+              onClick={() => navigate('exp01-theory')}
               className="tds-btn-primary"
             >
               <span>{copy.hero.primaryCta}</span>
@@ -78,11 +96,11 @@ export function HomePage({ status, onRetry }: HomePageProps) {
 
             <button
               type="button"
-              onClick={scrollToPhilosophy}
+              onClick={() => navigate('exp01-discover')}
               className="tds-btn-secondary"
             >
+              <FlaskConical size={18} strokeWidth={1.75} aria-hidden="true" />
               <span>{copy.hero.secondaryCta}</span>
-              <ArrowDown size={18} strokeWidth={1.75} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -121,7 +139,8 @@ export function HomePage({ status, onRetry }: HomePageProps) {
                 <ActiveExperimentCard
                   language={language}
                   copy={copy.gallery.exp01}
-                  onStart={() => navigate('exp01-discover')}
+                  onStart={() => navigate('exp01-theory')}
+                  onOpenPillar={handleOpenPillar}
                 />
               </div>
               <UpcomingResearchRoadmap
@@ -195,7 +214,7 @@ export function HomePage({ status, onRetry }: HomePageProps) {
             {copy.methodology.title}
           </h2>
           <p className="tds-type-body-lg text-[var(--color-text-secondary)] mt-3 max-w-[65ch]">
-            {copy.methodology.body}
+            <BidiText text={copy.methodology.body} isRtl={language === 'ar'} />
           </p>
         </div>
       </section>

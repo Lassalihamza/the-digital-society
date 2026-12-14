@@ -1,15 +1,17 @@
 import { ShieldCheck } from 'lucide-react';
+import { BidiText } from '../components/common/BidiText';
 import { usePlatform } from '../context/PlatformContext';
 import { EDITORIAL_CHROME_COPY } from '../i18n/editorialPagesCopy';
 
 export function PrivacyPage() {
   const { language, navigate } = usePlatform();
   const copy = EDITORIAL_CHROME_COPY[language].privacy;
+  const isRtl = language === 'ar';
 
   return (
     <main id="main-content" tabIndex={-1} className="py-8 sm:py-12 focus:outline-none">
       <div className="tds-container">
-        <article className="max-w-[820px] mx-auto rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] p-6 sm:p-10 shadow-[var(--shadow-card)] space-y-8">
+        <article className="max-w-[820px] mx-auto rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] p-5 sm:p-10 shadow-[var(--shadow-card)] space-y-8">
           <header className="space-y-2 pb-6 border-b border-[var(--color-divider)]">
             <div className="flex items-center gap-2">
               <ShieldCheck
@@ -51,24 +53,24 @@ export function PrivacyPage() {
                   </h2>
                 </div>
                 <p className="tds-type-body text-[var(--color-text-secondary)]">
-                  {section.body}
+                  <BidiText text={section.body} isRtl={isRtl} />
                 </p>
               </section>
             ))}
           </div>
 
-          <footer className="pt-6 border-t border-[var(--color-divider)] flex flex-wrap items-center justify-between gap-3">
+          <footer className="pt-6 border-t border-[var(--color-divider)] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => navigate('home')}
-              className="tds-btn-primary"
+              className="tds-btn-primary w-full sm:w-auto"
             >
               {copy.backHomeCta}
             </button>
             <button
               type="button"
               onClick={() => navigate('terms')}
-              className="tds-btn-secondary"
+              className="tds-btn-secondary w-full sm:w-auto"
             >
               {copy.goTermsCta}
             </button>

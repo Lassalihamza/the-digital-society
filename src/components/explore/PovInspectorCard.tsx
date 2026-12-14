@@ -109,15 +109,14 @@ export function PovInspectorCard({
 
       {/* Sub-panel 1: Immediate Circle (Radial Diagram + 3 Tabular Stats) */}
       <div className="pt-4">
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center justify-between gap-3 sm:gap-4">
           <div
             dir="ltr"
-            className="w-[130px] h-[130px] shrink-0 rounded-[var(--radius-button)] bg-[var(--color-surface-muted)]/60 border border-[var(--color-divider)] flex items-center justify-center"
+            className="w-[108px] h-[108px] sm:w-[130px] sm:h-[130px] shrink-0 rounded-[var(--radius-button)] bg-[var(--color-surface-muted)]/60 border border-[var(--color-divider)] flex items-center justify-center"
           >
             <svg
               viewBox="0 0 130 130"
-              width="130"
-              height="130"
+              className="w-full h-full block"
               role="img"
               aria-label={copy.radialAriaLabel(
                 selectedNode.id,

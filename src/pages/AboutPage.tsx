@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowRight, BookOpen, ExternalLink, Sparkles, User } from 'lucide-react';
+import { BidiText } from '../components/common/BidiText';
 import { GitHubIcon, LinkedInIcon } from '../components/common/SocialIcons';
 import { usePlatform } from '../context/PlatformContext';
 import { EDITORIAL_CHROME_COPY } from '../i18n/editorialPagesCopy';
@@ -6,12 +7,13 @@ import { EDITORIAL_CHROME_COPY } from '../i18n/editorialPagesCopy';
 export function AboutPage() {
   const { language, navigate } = usePlatform();
   const copy = EDITORIAL_CHROME_COPY[language].about;
-  const StartArrow = language === 'ar' ? ArrowLeft : ArrowRight;
+  const isRtl = language === 'ar';
+  const StartArrow = isRtl ? ArrowLeft : ArrowRight;
 
   return (
     <main id="main-content" tabIndex={-1} className="py-8 sm:py-12 focus:outline-none">
       <div className="tds-container">
-        <article className="max-w-[820px] mx-auto rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] p-6 sm:p-10 shadow-[var(--shadow-card)] space-y-8">
+        <article className="max-w-[820px] mx-auto rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] p-5 sm:p-10 shadow-[var(--shadow-card)] space-y-8">
           {/* Page Header */}
           <header className="space-y-2 pb-6 border-b border-[var(--color-divider)]">
             <p
@@ -43,7 +45,9 @@ export function AboutPage() {
             </div>
             <div className="space-y-3 tds-type-body text-[var(--color-text-secondary)]">
               {copy.missionParagraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+                <p key={paragraph}>
+                  <BidiText text={paragraph} isRtl={isRtl} />
+                </p>
               ))}
             </div>
           </section>
@@ -63,7 +67,7 @@ export function AboutPage() {
             </div>
 
             <p className="tds-type-body text-[var(--color-text-secondary)]">
-              {copy.creatorBody}
+              <BidiText text={copy.creatorBody} isRtl={isRtl} />
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -108,7 +112,7 @@ export function AboutPage() {
             <div className="rounded-[var(--radius-button)] bg-[var(--color-surface-muted)] border border-[var(--color-border)] p-4 space-y-2">
               <p
                 dir="ltr"
-                className="tds-font-en-editorial text-[14px] font-normal leading-[1.6] text-[var(--color-text-primary)] text-start"
+                className="tds-font-en-editorial text-[14px] font-normal leading-[1.6] text-[var(--color-text-primary)] text-start break-words [overflow-wrap:anywhere]"
               >
                 {copy.groundingCitation}
               </p>
@@ -119,11 +123,11 @@ export function AboutPage() {
           </section>
 
           {/* Bottom Navigation Actions */}
-          <footer className="pt-6 border-t border-[var(--color-divider)] flex flex-wrap items-center justify-between gap-3">
+          <footer className="pt-6 border-t border-[var(--color-divider)] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3">
             <button
               type="button"
-              onClick={() => navigate('exp01-discover')}
-              className="tds-btn-primary"
+              onClick={() => navigate('exp01-theory')}
+              className="tds-btn-primary w-full sm:w-auto"
             >
               <span>{copy.startExpCta}</span>
               <StartArrow size={17} strokeWidth={1.75} aria-hidden="true" />
@@ -132,7 +136,7 @@ export function AboutPage() {
             <button
               type="button"
               onClick={() => navigate('home')}
-              className="tds-btn-secondary"
+              className="tds-btn-secondary w-full sm:w-auto"
             >
               {copy.backHomeCta}
             </button>

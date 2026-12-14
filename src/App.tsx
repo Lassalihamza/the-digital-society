@@ -3,10 +3,14 @@ import { PlatformProvider, usePlatform } from './context/PlatformContext';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { GlobalHeader } from './components/layout/GlobalHeader';
 import { GlobalFooter } from './components/layout/GlobalFooter';
+import { PhenomenonLayout } from './components/phenomenon/PhenomenonLayout';
 import { HomePage } from './pages/HomePage';
+import { TheoryPage } from './pages/TheoryPage';
 import { DiscoverPage } from './pages/DiscoverPage';
 import { ExplorePage } from './pages/ExplorePage';
 import { InvestigatePage } from './pages/InvestigatePage';
+import { AppliedGuidePage } from './pages/AppliedGuidePage';
+import { ReferencesPage } from './pages/ReferencesPage';
 import { AboutPage } from './pages/AboutPage';
 import { TermsPage } from './pages/TermsPage';
 import { PrivacyPage } from './pages/PrivacyPage';
@@ -47,8 +51,53 @@ function PlatformShell() {
     }
   }, []);
 
+  const renderRouteContent = () => {
+    switch (currentRoute) {
+      case 'home':
+        return <HomePage status={pageStatus} onRetry={handleRetry} />;
+      case 'exp01-theory':
+        return (
+          <PhenomenonLayout>
+            <TheoryPage />
+          </PhenomenonLayout>
+        );
+      case 'exp01-discover':
+        return (
+          <PhenomenonLayout>
+            <DiscoverPage />
+          </PhenomenonLayout>
+        );
+      case 'exp01-explore':
+        return (
+          <PhenomenonLayout>
+            <ExplorePage />
+          </PhenomenonLayout>
+        );
+      case 'exp01-investigate':
+        return (
+          <PhenomenonLayout>
+            <InvestigatePage />
+          </PhenomenonLayout>
+        );
+      case 'exp01-applied':
+        return (
+          <PhenomenonLayout>
+            <AppliedGuidePage />
+          </PhenomenonLayout>
+        );
+      case 'references':
+        return <ReferencesPage />;
+      case 'about':
+        return <AboutPage />;
+      case 'terms':
+        return <TermsPage />;
+      case 'privacy':
+        return <PrivacyPage />;
+    }
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--color-bg-paper)] text-[var(--color-text-primary)]">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col bg-[var(--color-bg-paper)] text-[var(--color-text-primary)]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:inline-flex focus:items-center focus:min-h-[40px] focus:px-4 focus:py-2 focus:rounded-[4px] focus:bg-[#94432E] focus:text-[#FFFCF6] focus:text-[14px] focus:font-medium focus:outline focus:outline-[3px] focus:outline-[#496878] focus:outline-offset-2"
@@ -58,23 +107,9 @@ function PlatformShell() {
 
       <GlobalHeader />
 
-      <div className="flex-1">
-        <div key={`${currentRoute}-${routeRevision}`} className="tds-page-enter">
-          {currentRoute === 'home' ? (
-            <HomePage status={pageStatus} onRetry={handleRetry} />
-          ) : currentRoute === 'exp01-discover' ? (
-            <DiscoverPage />
-          ) : currentRoute === 'exp01-explore' ? (
-            <ExplorePage />
-          ) : currentRoute === 'exp01-investigate' ? (
-            <InvestigatePage />
-          ) : currentRoute === 'about' ? (
-            <AboutPage />
-          ) : currentRoute === 'terms' ? (
-            <TermsPage />
-          ) : (
-            <PrivacyPage />
-          )}
+      <div className="flex-1 min-w-0 w-full max-w-full">
+        <div key={`${currentRoute}-${routeRevision}`} className="tds-page-enter min-w-0 w-full max-w-full">
+          {renderRouteContent()}
         </div>
       </div>
 

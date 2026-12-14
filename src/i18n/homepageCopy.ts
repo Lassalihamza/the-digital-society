@@ -31,6 +31,12 @@ export interface HomepageCopy {
       subtitle: string;
       description: string;
       tags: readonly string[];
+      pillarsHeading: string;
+      pillars: readonly {
+        id: 'theory' | 'lab' | 'applied' | 'references';
+        code: string;
+        label: string;
+      }[];
       previewTrueRatioValue: string;
       previewTrueRatioLabel: string;
       previewLocalMajorityValue: string;
@@ -92,33 +98,40 @@ export const HOMEPAGE_COPY: Record<Language, HomepageCopy> = {
       enLabel: 'EN',
     },
     hero: {
-      eyebrow: 'الإصدار الافتتاحي · الدراسة 01',
+      eyebrow: 'علوم الإعلام والاتصال · الدراسة الافتتاحية 01',
       brandTitle: 'THE DIGITAL SOCIETY',
-      headline: 'تجارب بصرية وتفاعلية لاستكشاف ظواهر الإعلام والمجتمع الرقمي',
+      headline: 'مختبر تفاعلي وتأصيل أكاديمي لظواهر الإعلام والمجتمع الرقمي',
       subheadline:
-        'ابدأ بالدراسة الافتتاحية المكتملة حول وهم الأغلبية: تجربة تفاعلية مستقلة تجمع الاكتشاف والتجريب والمختبر التعليمي.',
-      primaryCta: 'ابدأ التجربة 01',
-      secondaryCta: 'كيف تعمل المنصة؟',
-      captionLeft: 'A STUDY OF DIGITAL SOCIETY',
+        'منصة متكاملة في علوم الإعلام والاتصال تجمع التأصيل النظري، والمختبر التفاعلي، والدليل التطبيقي الإجرائي، والمراجع العلمية المحكّمة — بدءاً بالدراسة المكتملة حول «وهم الأغلبية».',
+      primaryCta: 'ابدأ الدراسة 01',
+      secondaryCta: '02 · المختبر التفاعلي',
+      captionLeft: 'MEDIA & COMMUNICATION STUDIES',
       captionRight: 'STUDY 01 · INAUGURAL',
       diagramAriaLabel: 'رسم توضيحي لشبكة علاقات اجتماعية تضم أفراداً مرتبطين بخطوط',
     },
     gallery: {
-      sectionTitle: 'التجارب التفاعلية',
-      sectionSubtitle: 'INTERACTIVE EXPERIMENTS',
+      sectionTitle: 'الدراسة الافتتاحية والأجندة البحثية',
+      sectionSubtitle: 'INAUGURAL STUDY & RESEARCH AGENDA',
       exp01: {
         eyebrow: 'الإصدار الافتتاحي · الدراسة 01',
         statusBadge: 'LIVE',
-        title: 'كم هم حقاً؟',
-        subtitle: 'وهم الأغلبية (Majority Illusion)',
+        title: 'وهم الأغلبية',
+        subtitle: '«كم هم حقاً؟»',
         description:
-          'دراسة تفاعلية مكتملة بذاتها تستكشف كيف تبدو الأقلية أغلبية محلية بسبب بنية شبكة العلاقات.',
-        tags: ['اكتشف · جرّب · حلّل', 'وضع المحاضرة (Instructor Mode)'],
+          'دراسة علمية متكاملة في علوم الإعلام والاتصال تستكشف كيف تبدو الأقلية أغلبية محلية مهيمنة بفعل بنية الشبكة ومراكز التأثير.',
+        tags: ['4 ركائز أكاديمية متكاملة', 'وضع المحاضرة (Instructor Mode)'],
+        pillarsHeading: 'ركائز الدراسة 01 (المسار الأكاديمي الكامل):',
+        pillars: [
+          { id: 'theory', code: '01', label: 'التأصيل النظري' },
+          { id: 'lab', code: '02', label: 'المختبر التفاعلي' },
+          { id: 'applied', code: '03', label: 'الدليل التطبيقي' },
+          { id: 'references', code: '04', label: 'المراجع (6)' },
+        ],
         previewTrueRatioValue: '10%',
         previewTrueRatioLabel: 'انتشار حقيقي توضيحي',
         previewLocalMajorityValue: '68%',
         previewLocalMajorityLabel: 'مع استراتيجية تفعيل المؤثرين',
-        ctaLabel: 'ابدأ التجربة',
+        ctaLabel: 'ابدأ الدراسة 01',
       },
       exp02: {
         roadmapLabel: 'الأجندة البحثية القادمة',
@@ -171,8 +184,8 @@ export const HOMEPAGE_COPY: Record<Language, HomepageCopy> = {
     },
     placeholder: {
       eyebrow: '01 · DISCOVER',
-      title: 'كم هم حقاً؟',
-      subtitle: 'وهم الأغلبية (Majority Illusion)',
+      title: 'وهم الأغلبية',
+      subtitle: 'كم هم حقاً؟',
       description:
         'صفحة السرد التفاعلي والاستكشاف البصري للتجربة 01 قيد التجهيز في المرحلة القادمة من المنصة.',
       backToHome: 'العودة للرئيسية',
@@ -189,33 +202,40 @@ export const HOMEPAGE_COPY: Record<Language, HomepageCopy> = {
       enLabel: 'EN',
     },
     hero: {
-      eyebrow: 'INAUGURAL RELEASE · STUDY 01',
+      eyebrow: 'MEDIA & COMMUNICATION STUDIES · STUDY 01',
       brandTitle: 'THE DIGITAL SOCIETY',
-      headline: 'Visual & interactive experiments exploring digital media and society',
+      headline: 'Interactive labs & academic studies for digital media and society',
       subheadline:
-        'Begin with the complete inaugural study of the Majority Illusion: a self-contained interactive experience spanning discovery, exploration, and a teaching lab.',
-      primaryCta: 'Start Experiment 01',
-      secondaryCta: 'How the platform works',
-      captionLeft: 'A STUDY OF DIGITAL SOCIETY',
+        'An integrated Media & Communication Studies platform uniting theoretical grounding, interactive simulations, operational research guides, and peer-reviewed references—starting with the Majority Illusion.',
+      primaryCta: 'Start Study 01',
+      secondaryCta: '02 · Interactive Lab',
+      captionLeft: 'MEDIA & COMMUNICATION STUDIES',
       captionRight: 'STUDY 01 · INAUGURAL',
       diagramAriaLabel: 'Editorial illustration of an interconnected social network of people',
     },
     gallery: {
-      sectionTitle: 'Interactive Experiments',
-      sectionSubtitle: 'INTERACTIVE EXPERIMENTS',
+      sectionTitle: 'Inaugural Study & Research Agenda',
+      sectionSubtitle: 'INAUGURAL STUDY & RESEARCH AGENDA',
       exp01: {
         eyebrow: 'INAUGURAL RELEASE · STUDY 01',
         statusBadge: 'LIVE',
-        title: 'How Many Are They Really?',
-        subtitle: 'The Majority Illusion',
+        title: 'Majority Illusion',
+        subtitle: '“How Many Are They Really?”',
         description:
-          'A complete, self-contained interactive study of how network structure can make a small minority appear as a local majority.',
-        tags: ['Discover · Explore · Investigate', 'Instructor Mode'],
+          'A complete Media & Communication Studies module examining how network hubs make a small minority appear as a dominant local majority.',
+        tags: ['4 Integrated Academic Pillars', 'Instructor Mode'],
+        pillarsHeading: 'Study 01 Four-Pillar Roadmap:',
+        pillars: [
+          { id: 'theory', code: '01', label: 'Theoretical Framework' },
+          { id: 'lab', code: '02', label: 'Interactive Lab' },
+          { id: 'applied', code: '03', label: 'Applied Guide' },
+          { id: 'references', code: '04', label: 'Sources (6)' },
+        ],
         previewTrueRatioValue: '10%',
         previewTrueRatioLabel: 'Illustrative true prevalence',
         previewLocalMajorityValue: '68%',
         previewLocalMajorityLabel: 'under Hubs activation',
-        ctaLabel: 'Start Experiment',
+        ctaLabel: 'Start Study 01',
       },
       exp02: {
         roadmapLabel: 'UPCOMING RESEARCH ROADMAP',
@@ -271,8 +291,8 @@ export const HOMEPAGE_COPY: Record<Language, HomepageCopy> = {
     },
     placeholder: {
       eyebrow: '01 · DISCOVER',
-      title: 'How Many Are They Really?',
-      subtitle: 'The Majority Illusion',
+      title: 'Majority Illusion',
+      subtitle: 'How Many Are They Really?',
       description:
         'The interactive visual storytelling module for Experiment 01 is prepared for the next platform milestone.',
       backToHome: 'Back to Homepage',

@@ -119,14 +119,14 @@ export function LabGuideDrawer({
         aria-modal="false"
         aria-label={copy.drawerAriaLabel}
         aria-hidden={!isOpen}
-        className={`fixed top-0 end-0 h-dvh w-full sm:w-[460px] lg:w-[500px] bg-[#FBF9F4] border-s border-[#D5CEC0] shadow-[var(--shadow-modal)] z-50 flex flex-col transition-transform duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        className={`fixed top-0 end-0 h-dvh w-full max-w-[100vw] sm:w-[460px] lg:w-[500px] overflow-x-hidden bg-[#FBF9F4] border-s border-[#D5CEC0] shadow-[var(--shadow-modal)] z-50 flex flex-col transition-transform duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
           isOpen
             ? 'translate-x-0 pointer-events-auto visible'
             : 'ltr:translate-x-full rtl:-translate-x-full pointer-events-none invisible'
         }`}
       >
         {/* Drawer Header */}
-        <header className="bg-[#F4F1E8] border-b border-[#D5CEC0] p-5 shrink-0">
+        <header className="bg-[#F4F1E8] border-b border-[#D5CEC0] p-4 sm:p-5 shrink-0">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div
@@ -135,7 +135,7 @@ export function LabGuideDrawer({
               >
                 {copy.eyebrow}
               </div>
-              <h3 className="tds-font-display text-[21px] sm:text-[23px] font-semibold leading-[1.3] text-[#292A26] mt-1">
+              <h3 className="tds-font-display text-[20px] sm:text-[23px] font-semibold leading-[1.3] text-[#292A26] mt-1">
                 {copy.title}
               </h3>
             </div>
@@ -145,7 +145,7 @@ export function LabGuideDrawer({
               type="button"
               onClick={onClose}
               aria-label={copy.closeAriaLabel}
-              className="w-9 h-9 min-w-[36px] min-h-[36px] rounded-[4px] flex items-center justify-center text-[#5D6058] hover:text-[#292A26] hover:bg-[#EAE5DA] transition-colors cursor-pointer shrink-0"
+              className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-[4px] flex items-center justify-center text-[#5D6058] hover:text-[#292A26] hover:bg-[#EAE5DA] transition-colors cursor-pointer shrink-0"
             >
               <X size={18} strokeWidth={1.75} aria-hidden="true" />
             </button>
@@ -170,7 +170,7 @@ export function LabGuideDrawer({
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`min-h-[34px] px-2 py-1.5 rounded-[3px] text-[12px] font-medium transition-colors cursor-pointer whitespace-nowrap truncate ${
+                  className={`min-h-[38px] px-2 py-1.5 rounded-[3px] text-[12px] font-medium transition-colors cursor-pointer whitespace-nowrap truncate ${
                     isSelected
                       ? 'bg-[#FBF9F4] text-[#94432E] font-semibold border border-[#D5CEC0]'
                       : 'text-[#5D6058] hover:text-[#292A26] border border-transparent'
@@ -186,7 +186,7 @@ export function LabGuideDrawer({
         {/* Scrollable Editorial Body */}
         <div
           ref={bodyScrollRef}
-          className="flex-1 overflow-y-auto p-5 space-y-4 text-[#292A26]"
+          className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden p-4 sm:p-5 space-y-4 text-[#292A26]"
         >
           {/* TAB 1: METRICS */}
           {activeTab === 'metrics' && (

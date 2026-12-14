@@ -42,9 +42,12 @@ import {
 import { InvestigateAcademicFooter } from '../components/investigate/InvestigateAcademicFooter';
 import { LabGuideDrawer } from '../components/investigate/LabGuideDrawer';
 
+import type { PhenomenonLabPreset } from '../types/phenomenon';
+
 function getInitialLabState(
   fallbackStrategy: ActivationStrategy,
   fallbackActiveIds: ReadonlySet<number>,
+  preset: PhenomenonLabPreset | null,
 ) {
   const parsed =
     typeof window !== 'undefined'
@@ -93,6 +96,31 @@ function getInitialLabState(
     };
   }
 
+  if (preset) {
+    const base = buildInvestigateNetwork(preset.topology, EXP01_SEED);
+    const rewired = applyAssortativityRewiring(
+      base,
+      preset.assortativity,
+      EXP01_SEED,
+    );
+    const active = selectActiveNodesByStrategy({
+      nodes: rewired.nodes,
+      topology: preset.topology,
+      seed: EXP01_SEED,
+      strategy: preset.strategy,
+      targetCount: preset.prevalence,
+    });
+    return {
+      topology: preset.topology,
+      assortativity: preset.assortativity,
+      seed: EXP01_SEED,
+      strategy: preset.strategy,
+      prevalencePct: preset.prevalence,
+      activeNodeIds: active,
+      isXRayMode: preset.xRay,
+    };
+  }
+
   const initialPrevalence =
     fallbackActiveIds.size > 0 ? fallbackActiveIds.size : 10;
   return {
@@ -114,6 +142,7 @@ export function InvestigatePage() {
     setIsInstructorMode,
     exp01ActiveNodeIds,
     exp01Strategy,
+    activeLabPreset,
   } = usePlatform();
 
   const copy = INVESTIGATE_COPY[language];
@@ -121,7 +150,7 @@ export function InvestigatePage() {
   const [isLabGuideOpen, setIsLabGuideOpen] = useState<boolean>(false);
 
   const [initial] = useState(() =>
-    getInitialLabState(exp01Strategy, exp01ActiveNodeIds),
+    getInitialLabState(exp01Strategy, exp01ActiveNodeIds, activeLabPreset),
   );
 
   const [topology, setTopology] = useState<NetworkTopology>(initial.topology);
@@ -513,12 +542,12 @@ export function InvestigatePage() {
       id="main-content"
       tabIndex={-1}
       data-contrast={isInstructorMode ? 'classroom' : undefined}
-      className={`w-full max-w-full overflow-x-hidden ${
+      className={`w-full max-w-full overflow-x-clip ${
         isInstructorMode ? 'py-4 sm:py-5' : 'py-6 sm:py-8 md:py-10'
       } focus:outline-none`}
     >
       <div
-        className={`tds-container w-full mx-auto px-4 sm:px-6 lg:px-8 overflow-x-hidden ${
+        className={`tds-container w-full mx-auto px-4 sm:px-6 lg:px-8 overflow-x-clip ${
           isInstructorMode
             ? 'tds-container--projector max-w-[1680px] space-y-4'
             : 'max-w-[1520px] space-y-6 md:space-y-8'

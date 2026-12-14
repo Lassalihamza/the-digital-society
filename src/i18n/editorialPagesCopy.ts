@@ -7,9 +7,8 @@ export interface GlobalChromeCopy {
     subtitleExperiment: string;
     navItems: {
       home: string;
-      discover: string;
-      explore: string;
-      investigate: string;
+      phenomenon01: string;
+      references: string;
       about: string;
     };
   };
@@ -19,10 +18,13 @@ export interface GlobalChromeCopy {
     badge: string;
     colExperimentsTitle: string;
     colExperimentsLinks: {
+      theory: string;
       discover: string;
       explore: string;
       investigate: string;
+      applied: string;
       instructor: string;
+      references: string;
     };
     upcomingLabel: string;
     colInfoTitle: string;
@@ -32,7 +34,6 @@ export interface GlobalChromeCopy {
       terms: string;
       privacy: string;
     };
-    colCreatorTitle: string;
     creatorCredit: string;
     githubLabel: string;
     linkedinLabel: string;
@@ -86,12 +87,11 @@ export const EDITORIAL_CHROME_COPY: Record<Language, GlobalChromeCopy> = {
     header: {
       navAriaLabel: 'التنقل الرئيسي في المنصة',
       subtitleHomeInfo: 'المجتمع الرقمي · Interactive Media Experiences',
-      subtitleExperiment: 'المجتمع الرقمي · Experiment 01',
+      subtitleExperiment: 'المجتمع الرقمي · 01 · وهم الأغلبية (Majority Illusion)',
       navItems: {
         home: 'الرئيسية',
-        discover: '01 · اكتشف',
-        explore: '02 · جرّب',
-        investigate: '03 · حلّل',
+        phenomenon01: 'وهم الأغلبية',
+        references: 'قاعدة المصادر',
         about: 'عن المنصة',
       },
     },
@@ -100,22 +100,24 @@ export const EDITORIAL_CHROME_COPY: Record<Language, GlobalChromeCopy> = {
       mission:
         'منصة تفاعلية تحريرية تحوّل نظريات الإعلام الرقمي وتحليل الشبكات الاجتماعية إلى تجارب بصرية قابلة للاستكشاف والتدريس الجامعي.',
       badge: 'v1.0 · Client-Side Educational Lab',
-      colExperimentsTitle: 'التجارب والمختبر',
+      colExperimentsTitle: 'ركائز الدراسة 01 — وهم الأغلبية',
       colExperimentsLinks: {
-        discover: '01 · اكتشف الظاهرة (Discover)',
-        explore: '02 · جرّب بنفسك (Explore)',
-        investigate: '03 · المختبر المتقدم (Investigate)',
+        theory: '01 · التأصيل النظري (Theory)',
+        discover: '02.1 · اكتشف الظاهرة (Discover)',
+        explore: '02.2 · جرّب بنفسك (Explore)',
+        investigate: '02.3 · المختبر المتقدم (Investigate)',
+        applied: '03 · الدليل التطبيقي (Applied Guide)',
         instructor: 'وضع المحاضرة (Instructor Mode)',
+        references: '04 · قاعدة المصادر والمراجع العلمية',
       },
       upcomingLabel: 'الأجندة البحثية القادمة: الدراسة 02 · لولب الصمت',
-      colInfoTitle: 'معلومات وسياسات',
+      colInfoTitle: 'عن المنصة والسياسات',
       colInfoLinks: {
         about: 'عن المنصة والمطوّر',
-        methodology: 'المنهجية والمراجع العلمية',
+        methodology: 'المنهجية العلمية',
         terms: 'شروط الاستخدام',
         privacy: 'سياسة الخصوصية',
       },
-      colCreatorTitle: 'المطور والروابط',
       creatorCredit: 'تطوير: حمزة (Hamza Lassali)',
       githubLabel: 'GitHub',
       linkedinLabel: 'LinkedIn',
@@ -211,12 +213,11 @@ export const EDITORIAL_CHROME_COPY: Record<Language, GlobalChromeCopy> = {
     header: {
       navAriaLabel: 'Primary platform navigation',
       subtitleHomeInfo: 'Interactive Media Experiences',
-      subtitleExperiment: 'Experiment 01 · Majority Illusion',
+      subtitleExperiment: 'Study 01 · Majority Illusion',
       navItems: {
         home: 'Home',
-        discover: '01 · Discover',
-        explore: '02 · Explore',
-        investigate: '03 · Investigate',
+        phenomenon01: 'Majority Illusion',
+        references: 'References',
         about: 'About',
       },
     },
@@ -225,22 +226,24 @@ export const EDITORIAL_CHROME_COPY: Record<Language, GlobalChromeCopy> = {
       mission:
         'An interactive editorial platform transforming digital media theory and social network analysis into reproducible visual experiments for learning and university teaching.',
       badge: 'v1.0 · Client-Side Educational Lab',
-      colExperimentsTitle: 'Experiments & Lab',
+      colExperimentsTitle: 'Study 01 Academic Pillars',
       colExperimentsLinks: {
-        discover: '01 · Discover the Paradox',
-        explore: '02 · Interactive Playground',
-        investigate: '03 · Scientific Lab',
+        theory: '01 · Theoretical Framework',
+        discover: '02.1 · Discover the Paradox',
+        explore: '02.2 · Interactive Playground',
+        investigate: '02.3 · Scientific Lab',
+        applied: '03 · Applied Research Guide',
         instructor: 'Launch Instructor Mode',
+        references: '04 · Academic References Database',
       },
       upcomingLabel: 'Research Roadmap: Study 02 · Spiral of Silence',
-      colInfoTitle: 'Information & Legal',
+      colInfoTitle: 'Platform & Legal',
       colInfoLinks: {
         about: 'About Platform & Creator',
-        methodology: 'Methodology & Citations',
+        methodology: 'Scientific Methodology',
         terms: 'Terms of Use',
         privacy: 'Privacy Policy',
       },
-      colCreatorTitle: 'Creator & Links',
       creatorCredit: 'Created by Hamza Lassali',
       githubLabel: 'GitHub',
       linkedinLabel: 'LinkedIn',
