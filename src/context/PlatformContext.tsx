@@ -9,7 +9,13 @@ import {
   type ReactNode,
 } from 'react';
 import type { Language, PlatformRoute } from '../types/platform';
-import { EXP01_DEFAULT_POV_NODE_ID, RANDOM_10_IDS } from '../data/exp01Network';
+import type { PhenomenonId, PhenomenonLabPreset } from '../types/phenomenon';
+import {
+  EXP01_DEFAULT_POV_NODE_ID,
+  EXP01_SEED,
+  RANDOM_10_IDS,
+} from '../data/exp01Network';
+import { formatSeed4 } from '../utils/majorityIllusionMath';
 import { parseInvestigateUrlParams } from '../utils/investigateExport';
 
 const STORAGE_KEY = 'tds_lang';
@@ -17,9 +23,16 @@ const STORAGE_KEY = 'tds_lang';
 export type DiscoverBeat = 1 | 2 | 3;
 export type Exp01Strategy = 'hubs' | 'random' | 'manual';
 
+export interface ReferencesFilter {
+  phenomenon?: PhenomenonId;
+  highlightedRefId?: string;
+}
+
 export interface NavigateOptions {
   targetId?: string;
   instructorMode?: boolean;
+  referencesFilter?: ReferencesFilter;
+  investigatePreset?: PhenomenonLabPreset;
 }
 
 interface PlatformContextValue {
@@ -41,12 +54,19 @@ interface PlatformContextValue {
   setExp01Strategy: (strategy: Exp01Strategy) => void;
   selectedPovNodeId: number | null;
   setSelectedPovNodeId: (id: number | null) => void;
+  referencesFilter: ReferencesFilter;
+  setReferencesFilter: (filter: ReferencesFilter) => void;
+  activeLabPreset: PhenomenonLabPreset | null;
 }
 
 const PlatformContext = createContext<PlatformContextValue | null>(null);
 
 function isValidLanguage(value: string | null): value is Language {
   return value === 'ar' || value === 'en';
+}
+
+function isValidPhenomenonId(value: string | null): value is PhenomenonId {
+  return value === 'majority-illusion' || value === 'spiral-of-silence';
 }
 
 function readInitialLanguage(): Language {
@@ -85,11 +105,14 @@ function readRouteFromSearch(search: string): PlatformRoute {
   try {
     const params = new URLSearchParams(search);
     const view = params.get('view');
+    if (view === 'theory') return 'exp01-theory';
+    if (view === 'discover') return 'exp01-discover';
+    if (view === 'explore') return 'exp01-explore';
+    if (view === 'applied') return 'exp01-applied';
+    if (view === 'references') return 'references';
     if (view === 'about') return 'about';
     if (view === 'terms') return 'terms';
     if (view === 'privacy') return 'privacy';
-    if (view === 'discover') return 'exp01-discover';
-    if (view === 'explore') return 'exp01-explore';
   } catch {
     // Ignore malformed search strings
   }
@@ -97,10 +120,33 @@ function readRouteFromSearch(search: string): PlatformRoute {
   return parsed.hasInvestigateView ? 'exp01-investigate' : 'home';
 }
 
+function readReferencesFilterFromSearch(search: string): ReferencesFilter {
+  try {
+    const params = new URLSearchParams(search);
+    if (params.get('view') !== 'references') {
+      return {};
+    }
+    const phenom = params.get('phenom');
+    const ref = params.get('ref');
+    return {
+      phenomenon: isValidPhenomenonId(phenom) ? phenom : undefined,
+      highlightedRefId: ref || undefined,
+    };
+  } catch {
+    return {};
+  }
+}
+
 function readInitialRoute(): PlatformRoute {
   return typeof window === 'undefined'
     ? 'home'
     : readRouteFromSearch(window.location.search);
+}
+
+function readInitialReferencesFilter(): ReferencesFilter {
+  return typeof window === 'undefined'
+    ? {}
+    : readReferencesFilterFromSearch(window.location.search);
 }
 
 function getScrollBehavior(): ScrollBehavior {
@@ -110,12 +156,15 @@ function getScrollBehavior(): ScrollBehavior {
 }
 
 const VIEW_QUERY_BY_ROUTE: Partial<Record<PlatformRoute, string>> = {
-  about: 'about',
-  terms: 'terms',
-  privacy: 'privacy',
+  'exp01-theory': 'theory',
   'exp01-discover': 'discover',
   'exp01-explore': 'explore',
   'exp01-investigate': 'investigate',
+  'exp01-applied': 'applied',
+  references: 'references',
+  about: 'about',
+  terms: 'terms',
+  privacy: 'privacy',
 };
 
 const ROUTE_DOCUMENT_TITLES: Record<PlatformRoute, Record<Language, string>> = {
@@ -123,17 +172,29 @@ const ROUTE_DOCUMENT_TITLES: Record<PlatformRoute, Record<Language, string>> = {
     ar: 'THE DIGITAL SOCIETY — المجتمع الرقمي',
     en: 'THE DIGITAL SOCIETY — Interactive Media Experiences',
   },
+  'exp01-theory': {
+    ar: '01 · التأصيل النظري: وهم الأغلبية (Majority Illusion) — THE DIGITAL SOCIETY',
+    en: '01 · Theoretical Framework: Majority Illusion — THE DIGITAL SOCIETY',
+  },
   'exp01-discover': {
-    ar: '01 · اكتشف: وهم الأغلبية — THE DIGITAL SOCIETY',
+    ar: '01 · اكتشف: وهم الأغلبية (Majority Illusion) — THE DIGITAL SOCIETY',
     en: '01 · Discover: Majority Illusion — THE DIGITAL SOCIETY',
   },
   'exp01-explore': {
-    ar: '02 · جرّب: محاكاة الشبكة — THE DIGITAL SOCIETY',
-    en: '02 · Explore: Network Simulation — THE DIGITAL SOCIETY',
+    ar: '02 · جرّب: محاكاة وهم الأغلبية — THE DIGITAL SOCIETY',
+    en: '02 · Explore: Majority Illusion Simulation — THE DIGITAL SOCIETY',
   },
   'exp01-investigate': {
-    ar: '03 · حلّل: المختبر المتقدم — THE DIGITAL SOCIETY',
-    en: '03 · Investigate: Scientific Lab — THE DIGITAL SOCIETY',
+    ar: '03 · حلّل: مختبر وهم الأغلبية — THE DIGITAL SOCIETY',
+    en: '03 · Investigate: Majority Illusion Lab — THE DIGITAL SOCIETY',
+  },
+  'exp01-applied': {
+    ar: '03 · الدليل التطبيقي: وهم الأغلبية (Majority Illusion) — THE DIGITAL SOCIETY',
+    en: '03 · Applied Guide: Majority Illusion — THE DIGITAL SOCIETY',
+  },
+  references: {
+    ar: 'قاعدة المصادر والمراجع العلمية — THE DIGITAL SOCIETY',
+    en: 'Scientific References — THE DIGITAL SOCIETY',
   },
   about: {
     ar: 'عن المنصة والمطوّر — THE DIGITAL SOCIETY',
@@ -163,6 +224,11 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
   const [selectedPovNodeId, setSelectedPovNodeId] = useState<number | null>(
     EXP01_DEFAULT_POV_NODE_ID,
   );
+  const [referencesFilter, setReferencesFilter] = useState<ReferencesFilter>(
+    readInitialReferencesFilter,
+  );
+  const [activeLabPreset, setActiveLabPreset] =
+    useState<PhenomenonLabPreset | null>(null);
   const pendingTargetIdRef = useRef<string | null>(null);
   const previousNavigationRef = useRef({ currentRoute, routeRevision });
 
@@ -208,8 +274,15 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const handlePopState = (event: PopStateEvent) => {
-      setCurrentRoute(readRouteFromSearch(window.location.search));
+      const nextRoute = readRouteFromSearch(window.location.search);
+      setCurrentRoute(nextRoute);
       setIsInstructorMode(Boolean(event.state && event.state.instructorMode));
+      setActiveLabPreset(null);
+      if (event.state && event.state.referencesFilter) {
+        setReferencesFilter(event.state.referencesFilter as ReferencesFilter);
+      } else {
+        setReferencesFilter(readReferencesFilterFromSearch(window.location.search));
+      }
       pendingTargetIdRef.current = null;
       setRouteRevision((revision) => revision + 1);
     };
@@ -248,8 +321,30 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
           ? options.instructorMode
           : isInstructorMode;
 
+      const nextReferencesFilter: ReferencesFilter =
+        route === 'references'
+          ? options?.referencesFilter ?? (routeChanged ? {} : referencesFilter)
+          : {};
+
       if (typeof options?.instructorMode === 'boolean') {
         setIsInstructorMode(options.instructorMode);
+      }
+
+      if (route === 'references') {
+        if (options?.referencesFilter !== undefined || routeChanged) {
+          setReferencesFilter(nextReferencesFilter);
+        }
+      } else if (
+        referencesFilter.phenomenon !== undefined ||
+        referencesFilter.highlightedRefId !== undefined
+      ) {
+        setReferencesFilter({});
+      }
+
+      if (route === 'exp01-investigate' && options?.investigatePreset) {
+        setActiveLabPreset(options.investigatePreset);
+      } else if (routeChanged || activeLabPreset !== null) {
+        setActiveLabPreset(null);
       }
 
       if (routeChanged) {
@@ -257,7 +352,12 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
         setCurrentRoute(route);
       }
 
-      if (typeof window !== 'undefined' && routeChanged) {
+      if (
+        typeof window !== 'undefined' &&
+        (routeChanged ||
+          (route === 'references' && options?.referencesFilter !== undefined) ||
+          (route === 'exp01-investigate' && options?.investigatePreset !== undefined))
+      ) {
         try {
           const url = new URL(window.location.href);
           if (route === 'home') {
@@ -272,9 +372,36 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
             for (const key of ['net', 'assort', 'strat', 'p', 'seed', 'xray']) {
               url.searchParams.delete(key);
             }
+          } else if (options?.investigatePreset) {
+            const preset = options.investigatePreset;
+            url.searchParams.set('net', preset.topology);
+            url.searchParams.set('assort', preset.assortativity);
+            url.searchParams.set('strat', preset.strategy);
+            url.searchParams.set('p', String(preset.prevalence));
+            url.searchParams.set('seed', formatSeed4(EXP01_SEED));
+            url.searchParams.set('xray', preset.xRay ? '1' : '0');
+          }
+          if (route === 'references') {
+            if (nextReferencesFilter.phenomenon) {
+              url.searchParams.set('phenom', nextReferencesFilter.phenomenon);
+            } else {
+              url.searchParams.delete('phenom');
+            }
+            if (nextReferencesFilter.highlightedRefId) {
+              url.searchParams.set('ref', nextReferencesFilter.highlightedRefId);
+            } else {
+              url.searchParams.delete('ref');
+            }
+          } else {
+            url.searchParams.delete('phenom');
+            url.searchParams.delete('ref');
           }
           window.history.pushState(
-            { route, instructorMode: nextInstructorMode },
+            {
+              route,
+              instructorMode: nextInstructorMode,
+              referencesFilter: nextReferencesFilter,
+            },
             '',
             url.toString(),
           );
@@ -291,9 +418,8 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
           window.scrollTo({ top: 0, behavior });
         }
       }
-
     },
-    [currentRoute, isInstructorMode],
+    [currentRoute, isInstructorMode, referencesFilter, activeLabPreset],
   );
 
   const value = useMemo<PlatformContextValue>(
@@ -316,6 +442,9 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
       setExp01Strategy,
       selectedPovNodeId,
       setSelectedPovNodeId,
+      referencesFilter,
+      setReferencesFilter,
+      activeLabPreset,
     }),
     [
       language,
@@ -331,6 +460,8 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
       exp01ActiveNodeIds,
       exp01Strategy,
       selectedPovNodeId,
+      referencesFilter,
+      activeLabPreset,
     ],
   );
 

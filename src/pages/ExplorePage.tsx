@@ -13,6 +13,9 @@ import { computeNetworkSummaryMetrics } from '../utils/majorityIllusionMath';
 import { AnimatedNumber } from '../components/common/AnimatedNumber';
 import { ExploreNetworkCanvas } from '../components/explore/ExploreNetworkCanvas';
 import { PovInspectorCard } from '../components/explore/PovInspectorCard';
+import { MetricStrip } from '../components/common/MetricStrip';
+import { LabStageStepper } from '../components/phenomenon/LabStageStepper';
+import { EXPERIMENTS } from '../data/experiments';
 
 export function ExplorePage() {
   const {
@@ -127,44 +130,36 @@ export function ExplorePage() {
       className="py-6 sm:py-8 md:py-10 focus:outline-none"
     >
       <div className="tds-container space-y-6 md:space-y-8">
+        <LabStageStepper experiment={EXPERIMENTS['majority-illusion']} />
+
         {/* Section 01: Top Dual KPI Comparison Strip */}
         <section aria-label={copy.kpi.actualPrevalenceLabel}>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-            {/* KPI 1 — Actual Prevalence */}
-            <div className="rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] p-4 md:p-5 shadow-[var(--shadow-card)]">
-              <div className="text-[14px] font-medium text-[var(--color-text-secondary)]">
-                {copy.kpi.actualPrevalenceLabel}
-              </div>
-              <div
-                dir="ltr"
-                className="tds-type-metric text-[var(--color-text-primary)] mt-2 text-start"
-              >
-                <AnimatedNumber value={metrics.actualPrevalencePct} suffix="%" />
-              </div>
-              <div
-                dir="ltr"
-                className="tds-font-mono tds-tabular-nums text-[12px] text-[var(--color-text-muted)] mt-1.5 text-start"
-              >
-                {copy.kpi.actualPrevalenceSub(metrics.activeCount)}
-              </div>
-            </div>
-
-            {/* KPI 2 — Local Majority Exposure (2px Terracotta bottom border) */}
-            <div className="rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] border-b-2 border-b-[var(--color-primary)] p-4 md:p-5 shadow-[var(--shadow-card)]">
-              <div className="text-[14px] font-semibold text-[var(--color-primary)]">
-                {copy.kpi.localMajorityLabel}
-              </div>
-              <div
-                dir="ltr"
-                className="tds-type-metric text-[var(--color-primary)] mt-2 text-start"
-              >
-                <AnimatedNumber value={metrics.localMajorityPct} suffix="%" />
-              </div>
-              <div className="text-[12px] text-[var(--color-text-secondary)] mt-1.5">
-                {copy.kpi.localMajoritySub(metrics.localMajorityCount)}
-              </div>
-            </div>
-          </div>
+          <MetricStrip
+            isRtl={language === 'ar'}
+            items={[
+              {
+                label: copy.kpi.actualPrevalenceLabel,
+                value: (
+                  <AnimatedNumber
+                    value={metrics.actualPrevalencePct}
+                    suffix="%"
+                  />
+                ),
+                detail: copy.kpi.actualPrevalenceSub(metrics.activeCount),
+              },
+              {
+                label: copy.kpi.localMajorityLabel,
+                value: (
+                  <AnimatedNumber
+                    value={metrics.localMajorityPct}
+                    suffix="%"
+                  />
+                ),
+                detail: copy.kpi.localMajoritySub(metrics.localMajorityCount),
+                accent: true,
+              },
+            ] as const}
+          />
         </section>
 
         {/* Section 02: Main Interactive Workspace (Fluid 1fr Canvas + 380px Sidebar) */}
@@ -191,14 +186,13 @@ export function ExplorePage() {
             <div className="rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] p-5 shadow-[var(--shadow-card)]">
               {/* Always Side-by-Side 2-Tab Switcher (Desktop & Mobile 390px) */}
               <div
-                role="tablist"
+                role="group"
                 aria-label={copy.controls.tabsAriaLabel}
                 className="grid grid-cols-2 gap-1 p-1 rounded-[var(--radius-button)] bg-[var(--color-surface-muted)]"
               >
                 <button
                   type="button"
-                  role="tab"
-                  aria-selected={isQuickCompareActive}
+                  aria-pressed={isQuickCompareActive}
                   onClick={handleSelectQuickCompareTab}
                   className={`min-h-[44px] px-2 py-2 rounded-[var(--radius-button)] text-[12px] sm:text-[13px] transition-colors cursor-pointer leading-[1.3] ${
                     isQuickCompareActive
@@ -210,8 +204,7 @@ export function ExplorePage() {
                 </button>
                 <button
                   type="button"
-                  role="tab"
-                  aria-selected={!isQuickCompareActive}
+                  aria-pressed={!isQuickCompareActive}
                   onClick={handleSelectChallengeTab}
                   className={`min-h-[44px] px-2 py-2 rounded-[var(--radius-button)] text-[12px] sm:text-[13px] transition-colors cursor-pointer leading-[1.3] ${
                     !isQuickCompareActive

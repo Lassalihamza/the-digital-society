@@ -89,7 +89,7 @@ export interface DiscoverCopy {
 export const DISCOVER_COPY: Record<Language, DiscoverCopy> = {
   ar: {
     header: {
-      subtitle: '01 · كم هم حقاً؟ (Majority Illusion)',
+      subtitle: '01 · وهم الأغلبية (Majority Illusion) — كم هم حقاً؟',
       stepperAriaLabel: 'مراحل التجربة الأولى',
       steps: {
         discover: '01 · اكتشف',
@@ -191,7 +191,7 @@ export const DISCOVER_COPY: Record<Language, DiscoverCopy> = {
   },
   en: {
     header: {
-      subtitle: '01 · How Many Really? (Majority Illusion)',
+      subtitle: '01 · Majority Illusion — How Many Are They Really?',
       stepperAriaLabel: 'Experiment 01 stages',
       steps: {
         discover: '01 · Discover',

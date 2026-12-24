@@ -129,7 +129,7 @@ export function InvestigateAcademicFooter({
               </div>
               <p
                 dir="ltr"
-                className="tds-font-en-editorial text-[13px] font-normal leading-[1.55] text-[var(--color-text-primary)] text-start"
+                className="tds-font-en-editorial text-[13px] font-normal leading-[1.55] text-[var(--color-text-primary)] text-start break-words [overflow-wrap:anywhere]"
               >
                 {copy.citationText}
               </p>

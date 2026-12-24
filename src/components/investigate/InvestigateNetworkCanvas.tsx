@@ -188,7 +188,6 @@ export function InvestigateNetworkCanvas({
           <svg
             viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
             width="100%"
-            height="auto"
             className="relative z-0 w-full h-auto block"
             role="group"
             aria-label={copy.svgAriaLabel}

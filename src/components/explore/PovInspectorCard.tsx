@@ -101,7 +101,7 @@ export function PovInspectorCard({
           type="button"
           onClick={onClose}
           aria-label={copy.closeAriaLabel}
-          className="w-8 h-8 rounded-[var(--radius-button)] flex items-center justify-center text-[var(--color-text-muted)] hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer shrink-0"
+          className="h-11 w-11 shrink-0 rounded-[var(--radius-button)] flex items-center justify-center text-[var(--color-text-muted)] hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-text-primary)] transition-colors"
         >
           <X size={16} strokeWidth={1.75} aria-hidden="true" />
         </button>
@@ -109,15 +109,14 @@ export function PovInspectorCard({
 
       {/* Sub-panel 1: Immediate Circle (Radial Diagram + 3 Tabular Stats) */}
       <div className="pt-4">
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center justify-between gap-3 sm:gap-4">
           <div
             dir="ltr"
-            className="w-[130px] h-[130px] shrink-0 rounded-[var(--radius-button)] bg-[var(--color-surface-muted)]/60 border border-[var(--color-divider)] flex items-center justify-center"
+            className="w-[108px] h-[108px] sm:w-[130px] sm:h-[130px] shrink-0 rounded-[var(--radius-button)] bg-[var(--color-surface-muted)]/60 border border-[var(--color-divider)] flex items-center justify-center"
           >
             <svg
               viewBox="0 0 130 130"
-              width="130"
-              height="130"
+              className="w-full h-full block"
               role="img"
               aria-label={copy.radialAriaLabel(
                 selectedNode.id,

@@ -67,7 +67,6 @@ export function DiscoverNetworkStage({ beat }: DiscoverNetworkStageProps) {
         <svg
           viewBox="0 0 420 380"
           width="100%"
-          height="auto"
           className="relative z-0 w-full h-auto block"
           role="img"
           aria-label={ariaLabel}

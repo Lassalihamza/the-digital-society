@@ -164,18 +164,18 @@ export function InvestigateControlsCard({
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => onAssortativityChange(opt.id)}
-                  className={`min-h-[42px] px-1.5 py-1 rounded-[var(--radius-button)] flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer ${
+                  className={`min-w-0 min-h-[44px] px-1.5 py-1 rounded-[var(--radius-button)] flex flex-col items-center justify-center gap-0.5 text-center transition-colors cursor-pointer ${
                     isSelected
                       ? 'bg-[var(--color-secondary)] text-[var(--color-text-inverted)]'
                       : 'bg-transparent text-[var(--color-text-primary)] hover:bg-[var(--color-surface)]/70'
                   }`}
                 >
-                  <span className="text-[12px] font-semibold leading-[1.2]">
+                  <span className="text-[11.5px] sm:text-[12px] font-semibold leading-[1.2] break-words max-w-full">
                     {opt.main}
                   </span>
                   <span
                     dir="ltr"
-                    className={`tds-font-mono text-[10px] leading-[1.15] ${
+                    className={`tds-font-mono text-[10px] leading-[1.15] truncate max-w-full ${
                       isSelected
                         ? 'text-[var(--color-text-inverted)]/85'
                         : 'text-[var(--color-text-muted)]'
@@ -296,7 +296,7 @@ export function InvestigateControlsCard({
         >
           {copy.seedLabel}
         </label>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <input
             id="investigate-seed-input"
             type="text"
@@ -312,12 +312,12 @@ export function InvestigateControlsCard({
                 onSeedCommit();
               }
             }}
-            className="w-24 min-h-[40px] px-3 py-1.5 rounded-[var(--radius-input)] border border-[var(--color-border)] bg-[var(--color-bg-paper)] tds-font-mono tds-tabular-nums text-[14px] text-[var(--color-text-primary)]"
+            className="w-24 min-h-[42px] px-3 py-1.5 rounded-[var(--radius-input)] border border-[var(--color-border)] bg-[var(--color-bg-paper)] tds-font-mono tds-tabular-nums text-[14px] text-[var(--color-text-primary)]"
           />
           <button
             type="button"
             onClick={onNewSeed}
-            className="flex-1 min-h-[40px] px-3 py-1.5 rounded-[var(--radius-button)] border border-[var(--color-secondary)] bg-[var(--color-surface)] text-[var(--color-secondary)] hover:bg-[var(--color-secondary-soft)] text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap"
+            className="flex-1 min-w-[120px] min-h-[42px] px-3 py-1.5 rounded-[var(--radius-button)] border border-[var(--color-secondary)] bg-[var(--color-surface)] text-[var(--color-secondary)] hover:bg-[var(--color-secondary-soft)] text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap"
           >
             {copy.newSeedBtn}
           </button>

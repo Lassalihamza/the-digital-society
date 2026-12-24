@@ -127,7 +127,6 @@ export function AnalyticsChartsRow({
           <svg
             viewBox={`0 0 ${CHART_W} ${CHART_H}`}
             width="100%"
-            height="auto"
             className="w-full h-auto block"
             role="img"
             aria-label={copy.distortion.title}
@@ -454,7 +453,6 @@ export function AnalyticsChartsRow({
           <svg
             viewBox={`0 0 ${CHART_W} ${CHART_H}`}
             width="100%"
-            height="auto"
             className="w-full h-auto block"
             role="img"
             aria-label={copy.histogram.title}

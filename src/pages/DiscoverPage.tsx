@@ -6,6 +6,8 @@ import {
   formatEstimationGap,
 } from '../data/exp01Network';
 import { DiscoverNetworkStage } from '../components/discover/DiscoverNetworkStage';
+import { LabStageStepper } from '../components/phenomenon/LabStageStepper';
+import { EXPERIMENTS } from '../data/experiments';
 
 export function DiscoverPage() {
   const {
@@ -32,7 +34,9 @@ export function DiscoverPage() {
       tabIndex={-1}
       className="py-6 sm:py-10 md:py-12 focus:outline-none"
     >
-      <div className="tds-container space-y-10 md:space-y-14">
+      <div className="tds-container space-y-6 md:space-y-10">
+        <LabStageStepper experiment={EXPERIMENTS['majority-illusion']} />
+
         {/* Section 02: Interactive 3-Beat Storytelling Stage (Hero Focal Card) */}
         <section aria-labelledby="discover-stage-heading">
           <div className="rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] shadow-[var(--shadow-card)] overflow-hidden">
@@ -242,7 +246,7 @@ export function DiscoverPage() {
 
             {/* Bottom 3-Beat Stepper Strip inside Stage Card */}
             <div
-              role="tablist"
+              role="group"
               aria-label={copy.stage.eyebrow}
               className="border-t border-[var(--color-divider)] bg-[var(--color-bg-paper)]/60 grid grid-cols-1 sm:grid-cols-3"
             >
@@ -252,8 +256,7 @@ export function DiscoverPage() {
                   <button
                     key={tab.beat}
                     type="button"
-                    role="tab"
-                    aria-selected={isActive}
+                    aria-pressed={isActive}
                     onClick={() => setDiscoverBeat(tab.beat)}
                     className={`min-h-[48px] px-4 py-3 flex items-center justify-center gap-2.5 text-[13px] sm:text-[14px] border-b sm:border-b-0 sm:border-e border-[var(--color-divider)] last:border-b-0 last:sm:border-e-0 cursor-pointer transition-colors ${
                       isActive

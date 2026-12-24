@@ -1,37 +1,32 @@
 import { FileText } from 'lucide-react';
+import { BidiText } from '../components/common/BidiText';
+import { EditorialPageHeader } from '../components/common/EditorialPageHeader';
 import { usePlatform } from '../context/PlatformContext';
 import { EDITORIAL_CHROME_COPY } from '../i18n/editorialPagesCopy';
 
 export function TermsPage() {
   const { language, navigate } = usePlatform();
   const copy = EDITORIAL_CHROME_COPY[language].terms;
+  const isRtl = language === 'ar';
 
   return (
     <main id="main-content" tabIndex={-1} className="py-8 sm:py-12 focus:outline-none">
       <div className="tds-container">
-        <article className="max-w-[820px] mx-auto rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] p-6 sm:p-10 shadow-[var(--shadow-card)] space-y-8">
-          <header className="space-y-2 pb-6 border-b border-[var(--color-divider)]">
-            <div className="flex items-center gap-2">
+        <article className="max-w-[820px] mx-auto rounded-[var(--radius-card)] bg-[var(--color-surface)] border border-[var(--color-border)] p-5 sm:p-10 shadow-[var(--shadow-card)] space-y-8">
+          <EditorialPageHeader
+            kicker={copy.eyebrow}
+            title={copy.title}
+            subtitle={copy.subtitle}
+            isRtl={isRtl}
+            leadingIcon={
               <FileText
                 size={16}
                 strokeWidth={1.75}
                 aria-hidden="true"
-                className="text-[var(--color-primary)] shrink-0"
+                className="shrink-0 text-[var(--color-primary)]"
               />
-              <p
-                dir="ltr"
-                className="tds-font-mono text-[12px] font-semibold tracking-[0.06em] text-[var(--color-primary)] uppercase text-start"
-              >
-                {copy.eyebrow}
-              </p>
-            </div>
-            <h1 className="tds-font-display tds-type-h2 text-[var(--color-text-primary)]">
-              {copy.title}
-            </h1>
-            <p className="tds-type-body-lg text-[var(--color-text-secondary)]">
-              {copy.subtitle}
-            </p>
-          </header>
+            }
+          />
 
           <div className="space-y-6">
             {copy.sections.map((section) => (
@@ -51,24 +46,24 @@ export function TermsPage() {
                   </h2>
                 </div>
                 <p className="tds-type-body text-[var(--color-text-secondary)]">
-                  {section.body}
+                  <BidiText text={section.body} isRtl={isRtl} />
                 </p>
               </section>
             ))}
           </div>
 
-          <footer className="pt-6 border-t border-[var(--color-divider)] flex flex-wrap items-center justify-between gap-3">
+          <footer className="pt-6 border-t border-[var(--color-divider)] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => navigate('home')}
-              className="tds-btn-primary"
+              className="tds-btn-primary w-full sm:w-auto"
             >
               {copy.backHomeCta}
             </button>
             <button
               type="button"
               onClick={() => navigate('privacy')}
-              className="tds-btn-secondary"
+              className="tds-btn-secondary w-full sm:w-auto"
             >
               {copy.goPrivacyCta}
             </button>

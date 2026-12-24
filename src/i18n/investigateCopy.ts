@@ -194,7 +194,7 @@ export interface InvestigateCopy {
 export const INVESTIGATE_COPY: Record<Language, InvestigateCopy> = {
   ar: {
     header: {
-      eyebrow: 'EXPERIMENT 01 · STAGE 03 / INVESTIGATE',
+      eyebrow: 'الدراسة 01 · المرحلة 03 / التحليل',
       title: 'المختبر العلمي المتقدم',
       pinSnapshotBtn: 'تثبيت اللقطة A',
       updateSnapshotBtn: 'تحديث A',

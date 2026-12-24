@@ -167,7 +167,6 @@ export function HeroNetworkIllustration({
         <svg
           viewBox="0 0 480 340"
           width="100%"
-          height="auto"
           className="relative z-0 w-full h-auto block"
           role="img"
           aria-label={ariaLabel}

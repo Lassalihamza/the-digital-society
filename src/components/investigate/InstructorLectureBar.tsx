@@ -229,8 +229,8 @@ export function InstructorLectureBar({
 
       {/* Compact 1-Line Discussion Prompt Strip (when toggled open) */}
       {promptsOpen && (
-        <div className="pt-2 border-t border-[var(--color-divider)] flex items-center justify-between gap-3">
-          <p className="text-[13px] leading-[1.45] font-medium text-[var(--color-text-primary)] truncate sm:whitespace-normal">
+        <div className="pt-2 border-t border-[var(--color-divider)] flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+          <p className="min-w-0 text-[13px] leading-[1.5] font-medium text-[var(--color-text-primary)] whitespace-normal break-words">
             {copy.prompts[promptIndex]}
           </p>
 

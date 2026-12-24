@@ -109,7 +109,7 @@ export function ExploreNetworkCanvas({
         <button
           type="button"
           onClick={onReset}
-          className="inline-flex items-center gap-1.5 min-h-[36px] px-2.5 py-1 rounded-[var(--radius-button)] text-[13px] font-medium text-[var(--color-secondary)] hover:bg-[var(--color-secondary-soft)] hover:text-[var(--color-primary)] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 min-h-11 px-2.5 py-1 rounded-[var(--radius-button)] text-[13px] font-medium text-[var(--color-secondary)] hover:bg-[var(--color-secondary-soft)] hover:text-[var(--color-primary)] transition-colors"
         >
           <RotateCcw size={16} strokeWidth={1.75} aria-hidden="true" />
           <span>{copy.resetLabel}</span>
@@ -135,15 +135,14 @@ export function ExploreNetworkCanvas({
       <div className="px-4 sm:px-5 pt-3">
         <div
           dir="ltr"
-          className="relative tds-dot-plate rounded-[var(--radius-card)] border border-[var(--color-border)] overflow-hidden min-h-[340px] lg:min-h-[500px] pb-4 flex items-center justify-center"
+          className="relative tds-dot-plate rounded-[var(--radius-card)] border border-[var(--color-border)] overflow-hidden min-h-[clamp(300px,46vh,460px)] lg:min-h-[500px] pb-4 flex items-center justify-center"
         >
           <ObservationPlateOverlay plateLabel="FIG. 02 · INTERACTIVE TOPOLOGY (N=100)" />
 
           <svg
             viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
             width="100%"
-            height="auto"
-            className="relative z-0 w-full h-auto block"
+            className="relative z-0 w-full h-auto block [touch-action:pan-y]"
             role="group"
             aria-label={copy.svgAriaLabel}
             xmlns="http://www.w3.org/2000/svg"
