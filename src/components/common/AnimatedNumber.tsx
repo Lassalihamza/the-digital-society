@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { prefersCalmMotion } from '../../utils/motion';
 
 interface AnimatedNumberProps {
   value: number;
@@ -13,11 +14,6 @@ interface AnimatedNumberProps {
 function cubicBezierEaseOut(t: number): number {
   // Smooth cubic-bezier(0.22, 1, 0.36, 1) ease-out curve approximation
   return 1 - Math.pow(1 - t, 3.2);
-}
-
-function prefersReducedMotion(): boolean {
-  if (typeof window === 'undefined' || !window.matchMedia) return false;
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 export function AnimatedNumber({
@@ -45,7 +41,7 @@ export function AnimatedNumber({
 
     if (
       Math.abs(to - from) < 1e-6 ||
-      prefersReducedMotion() ||
+      prefersCalmMotion() ||
       typeof window === 'undefined'
     ) {
       currentRef.current = to;

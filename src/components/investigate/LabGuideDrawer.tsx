@@ -109,7 +109,7 @@ export function LabGuideDrawer({
         <div
           aria-hidden="true"
           onClick={onClose}
-          className="fixed inset-0 z-40 bg-[#292A26]/20 transition-opacity duration-200 motion-reduce:transition-none"
+          className="fixed inset-0 z-40 bg-[var(--color-scrim)]/20 transition-opacity duration-200 motion-reduce:transition-none"
         />
       )}
 
@@ -119,23 +119,23 @@ export function LabGuideDrawer({
         aria-modal="false"
         aria-label={copy.drawerAriaLabel}
         aria-hidden={!isOpen}
-        className={`fixed top-0 end-0 h-dvh w-full max-w-[100vw] sm:w-[460px] lg:w-[500px] overflow-x-hidden bg-[#FBF9F4] border-s border-[#D5CEC0] shadow-[var(--shadow-modal)] z-50 flex flex-col transition-transform duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        className={`fixed top-0 end-0 h-dvh w-full max-w-[100vw] sm:w-[460px] lg:w-[500px] overflow-x-hidden bg-[var(--color-surface)] border-s border-[var(--color-border)] shadow-[var(--shadow-modal)] z-50 flex flex-col transition-transform duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
           isOpen
             ? 'translate-x-0 pointer-events-auto visible'
             : 'ltr:translate-x-full rtl:-translate-x-full pointer-events-none invisible'
         }`}
       >
         {/* Drawer Header */}
-        <header className="bg-[#F4F1E8] border-b border-[#D5CEC0] p-4 sm:p-5 shrink-0">
+        <header className="bg-[var(--color-bg-paper)] border-b border-[var(--color-border)] p-4 sm:p-5 shrink-0">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div
                 dir="ltr"
-                className="tds-font-mono text-[11px] font-semibold tracking-[0.06em] text-[#94432E] text-start"
+                className="tds-font-mono text-[11px] font-semibold tracking-[0.06em] text-[var(--color-primary)] text-start"
               >
                 {copy.eyebrow}
               </div>
-              <h3 className="tds-font-display text-[20px] sm:text-[23px] font-semibold leading-[1.3] text-[#292A26] mt-1">
+              <h3 className="tds-font-display text-[20px] sm:text-[23px] font-semibold leading-[1.3] text-[var(--color-text-primary)] mt-1">
                 {copy.title}
               </h3>
             </div>
@@ -145,13 +145,13 @@ export function LabGuideDrawer({
               type="button"
               onClick={onClose}
               aria-label={copy.closeAriaLabel}
-              className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-[4px] flex items-center justify-center text-[#5D6058] hover:text-[#292A26] hover:bg-[#EAE5DA] transition-colors cursor-pointer shrink-0"
+              className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-[4px] flex items-center justify-center text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-muted)] transition-colors cursor-pointer shrink-0"
             >
               <X size={18} strokeWidth={1.75} aria-hidden="true" />
             </button>
           </div>
 
-          <p className="text-[13px] leading-[1.55] text-[#5D6058] mt-2">
+          <p className="text-[13px] leading-[1.55] text-[var(--color-text-secondary)] mt-2">
             {copy.subtitle}
           </p>
 
@@ -159,7 +159,7 @@ export function LabGuideDrawer({
           <div
             role="tablist"
             aria-label={copy.tabsAriaLabel}
-            className="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-[#EAE5DA] p-1 rounded-[4px] mt-4"
+            className="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-[var(--color-surface-muted)] p-1 rounded-[4px] mt-4"
           >
             {copy.tabs.map((tab) => {
               const isSelected = activeTab === tab.id;
@@ -172,8 +172,8 @@ export function LabGuideDrawer({
                   onClick={() => setActiveTab(tab.id)}
                   className={`min-h-[38px] px-2 py-1.5 rounded-[3px] text-[12px] font-medium transition-colors cursor-pointer whitespace-nowrap truncate ${
                     isSelected
-                      ? 'bg-[#FBF9F4] text-[#94432E] font-semibold border border-[#D5CEC0]'
-                      : 'text-[#5D6058] hover:text-[#292A26] border border-transparent'
+                      ? 'bg-[var(--color-surface)] text-[var(--color-primary)] font-semibold border border-[var(--color-border)]'
+                      : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] border border-transparent'
                   }`}
                 >
                   {tab.label}
@@ -186,7 +186,7 @@ export function LabGuideDrawer({
         {/* Scrollable Editorial Body */}
         <div
           ref={bodyScrollRef}
-          className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden p-4 sm:p-5 space-y-4 text-[#292A26]"
+          className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden p-4 sm:p-5 space-y-4 text-[var(--color-text-primary)]"
         >
           {/* TAB 1: METRICS */}
           {activeTab === 'metrics' && (
@@ -194,46 +194,46 @@ export function LabGuideDrawer({
               {copy.tab1Metrics.blocks.map((block) => (
                 <section
                   key={block.id}
-                  className="bg-[#F4F1E8]/60 border border-[#E2DCCE] rounded-[6px] p-4 space-y-3"
+                  className="bg-[var(--color-bg-paper)]/60 border border-[var(--color-divider)] rounded-[6px] p-4 space-y-3"
                 >
-                  <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#E2DCCE]">
-                    <h4 className="text-[14px] font-semibold text-[#292A26]">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[var(--color-divider)]">
+                    <h4 className="text-[14px] font-semibold text-[var(--color-text-primary)]">
                       {block.titleArOrEn}
                     </h4>
                     <span
                       dir="ltr"
-                      className="tds-font-mono text-[11px] font-medium text-[#94432E]"
+                      className="tds-font-mono text-[11px] font-medium text-[var(--color-primary)]"
                     >
                       {block.titleBadgeLtr}
                     </span>
                   </div>
 
                   <div className="space-y-1">
-                    <div className="text-[11.5px] font-semibold text-[#5E6C52]">
+                    <div className="text-[11.5px] font-semibold text-[var(--color-secondary)]">
                       {copy.sectionLabels.whatItMeasures}
                     </div>
-                    <p className="text-[13px] leading-[1.6] text-[#292A26]">
+                    <p className="text-[13px] leading-[1.6] text-[var(--color-text-primary)]">
                       <RichText segments={block.whatItMeasures} />
                     </p>
                   </div>
 
                   <div className="space-y-1.5">
-                    <div className="text-[11.5px] font-semibold text-[#5E6C52]">
+                    <div className="text-[11.5px] font-semibold text-[var(--color-secondary)]">
                       {copy.sectionLabels.formulaAndSymbols}
                     </div>
-                    <div className="rounded-[4px] bg-[#FBF9F4] border border-[#E2DCCE] px-3 py-2 overflow-x-auto flex justify-center">
+                    <div className="rounded-[4px] bg-[var(--color-surface)] border border-[var(--color-divider)] px-3 py-2 overflow-x-auto flex justify-center">
                       <MathFormula id={block.formulaId} size="sm" />
                     </div>
-                    <p className="text-[12px] leading-[1.55] text-[#5D6058]">
+                    <p className="text-[12px] leading-[1.55] text-[var(--color-text-secondary)]">
                       <RichText segments={block.symbolNotes} />
                     </p>
                   </div>
 
-                  <div className="rounded-[4px] bg-[#EAE5DA] border border-[#D5CEC0]/80 p-3 space-y-1">
-                    <div className="text-[11.5px] font-semibold text-[#94432E]">
+                  <div className="rounded-[4px] bg-[var(--color-surface-muted)] border border-[var(--color-border)]/80 p-3 space-y-1">
+                    <div className="text-[11.5px] font-semibold text-[var(--color-primary)]">
                       {copy.sectionLabels.workedExample}
                     </div>
-                    <p className="text-[12.5px] leading-[1.6] text-[#292A26]">
+                    <p className="text-[12.5px] leading-[1.6] text-[var(--color-text-primary)]">
                       <RichText segments={block.workedExample} />
                     </p>
                   </div>
@@ -244,13 +244,13 @@ export function LabGuideDrawer({
                 <button
                   type="button"
                   onClick={() => handlePresetClick(copy.tab1Metrics.presetId)}
-                  className="w-full inline-flex items-center justify-center gap-2 min-h-[40px] px-3.5 py-2 rounded-[4px] border border-[#94432E] text-[#94432E] hover:bg-[#F5E7E2] text-[13px] font-medium transition-colors cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 min-h-[40px] px-3.5 py-2 rounded-[4px] border border-[var(--color-primary)] text-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] text-[13px] font-medium transition-colors cursor-pointer"
                 >
                   <Play size={14} strokeWidth={1.75} aria-hidden="true" />
                   <span>{copy.tab1Metrics.presetBtnLabel}</span>
                 </button>
                 {appliedPresetId === copy.tab1Metrics.presetId && (
-                  <p className="text-[12px] text-[#456B50] font-medium text-center">
+                  <p className="text-[12px] text-[var(--color-success)] font-medium text-center">
                     {copy.presetSuccessNotice}
                   </p>
                 )}
@@ -264,16 +264,16 @@ export function LabGuideDrawer({
               {copy.tab2Drivers.blocks.map((block) => (
                 <section
                   key={block.id}
-                  className="bg-[#F4F1E8]/60 border border-[#E2DCCE] rounded-[6px] p-4 space-y-3"
+                  className="bg-[var(--color-bg-paper)]/60 border border-[var(--color-divider)] rounded-[6px] p-4 space-y-3"
                 >
-                  <div className="pb-2 border-b border-[#E2DCCE] space-y-0.5">
-                    <h4 className="text-[14px] font-semibold text-[#292A26]">
+                  <div className="pb-2 border-b border-[var(--color-divider)] space-y-0.5">
+                    <h4 className="text-[14px] font-semibold text-[var(--color-text-primary)]">
                       {block.title}
                     </h4>
                     {block.titleBadgeLtr && (
                       <div
                         dir="ltr"
-                        className="tds-font-mono text-[11px] text-[#94432E] text-start"
+                        className="tds-font-mono text-[11px] text-[var(--color-primary)] text-start"
                       >
                         {block.titleBadgeLtr}
                       </div>
@@ -283,7 +283,7 @@ export function LabGuideDrawer({
                   {block.paragraphs.map((para, pIdx) => (
                     <p
                       key={pIdx}
-                      className="text-[13px] leading-[1.6] text-[#292A26]"
+                      className="text-[13px] leading-[1.6] text-[var(--color-text-primary)]"
                     >
                       <RichText segments={para} />
                     </p>
@@ -294,11 +294,11 @@ export function LabGuideDrawer({
                       {block.formulas.map((f) => (
                         <div
                           key={f.formulaId}
-                          className="rounded-[4px] bg-[#FBF9F4] border border-[#E2DCCE] px-3 py-2 flex flex-col items-center gap-1 overflow-x-auto"
+                          className="rounded-[4px] bg-[var(--color-surface)] border border-[var(--color-divider)] px-3 py-2 flex flex-col items-center gap-1 overflow-x-auto"
                         >
                           <span
                             dir="ltr"
-                            className="tds-font-mono text-[10.5px] text-[#686A62]"
+                            className="tds-font-mono text-[10.5px] text-[var(--color-text-muted)]"
                           >
                             {f.label}
                           </span>
@@ -313,20 +313,20 @@ export function LabGuideDrawer({
                       {block.bullets.map((b, bIdx) => (
                         <li
                           key={bIdx}
-                          className="rounded-[4px] bg-[#FBF9F4] border border-[#E2DCCE] p-2.5 text-[12.5px] leading-[1.55] space-y-0.5"
+                          className="rounded-[4px] bg-[var(--color-surface)] border border-[var(--color-divider)] p-2.5 text-[12.5px] leading-[1.55] space-y-0.5"
                         >
-                          <div className="flex flex-wrap items-center gap-1.5 font-semibold text-[#292A26]">
+                          <div className="flex flex-wrap items-center gap-1.5 font-semibold text-[var(--color-text-primary)]">
                             <span>{b.label}</span>
                             {b.labelLtr && (
                               <bdi
                                 dir="ltr"
-                                className="inline-block tds-font-mono text-[11px] text-[#94432E]"
+                                className="inline-block tds-font-mono text-[11px] text-[var(--color-primary)]"
                               >
                                 ({b.labelLtr})
                               </bdi>
                             )}
                           </div>
-                          <p className="text-[#5D6058]">
+                          <p className="text-[var(--color-text-secondary)]">
                             <RichText segments={b.detail} />
                           </p>
                         </li>
@@ -340,13 +340,13 @@ export function LabGuideDrawer({
                 <button
                   type="button"
                   onClick={() => handlePresetClick(copy.tab2Drivers.presetId)}
-                  className="w-full inline-flex items-center justify-center gap-2 min-h-[40px] px-3.5 py-2 rounded-[4px] border border-[#94432E] text-[#94432E] hover:bg-[#F5E7E2] text-[13px] font-medium transition-colors cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 min-h-[40px] px-3.5 py-2 rounded-[4px] border border-[var(--color-primary)] text-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] text-[13px] font-medium transition-colors cursor-pointer"
                 >
                   <Play size={14} strokeWidth={1.75} aria-hidden="true" />
                   <span>{copy.tab2Drivers.presetBtnLabel}</span>
                 </button>
                 {appliedPresetId === copy.tab2Drivers.presetId && (
-                  <p className="text-[12px] text-[#456B50] font-medium text-center">
+                  <p className="text-[12px] text-[var(--color-success)] font-medium text-center">
                     {copy.presetSuccessNotice}
                   </p>
                 )}
@@ -360,16 +360,16 @@ export function LabGuideDrawer({
               {copy.tab3Charts.blocks.map((block) => (
                 <section
                   key={block.id}
-                  className="bg-[#F4F1E8]/60 border border-[#E2DCCE] rounded-[6px] p-4 space-y-3"
+                  className="bg-[var(--color-bg-paper)]/60 border border-[var(--color-divider)] rounded-[6px] p-4 space-y-3"
                 >
-                  <div className="pb-2 border-b border-[#E2DCCE] space-y-0.5">
-                    <h4 className="text-[14px] font-semibold text-[#292A26]">
+                  <div className="pb-2 border-b border-[var(--color-divider)] space-y-0.5">
+                    <h4 className="text-[14px] font-semibold text-[var(--color-text-primary)]">
                       {block.title}
                     </h4>
                     {block.titleBadgeLtr && (
                       <div
                         dir="ltr"
-                        className="tds-font-mono text-[11px] text-[#94432E] text-start"
+                        className="tds-font-mono text-[11px] text-[var(--color-primary)] text-start"
                       >
                         {block.titleBadgeLtr}
                       </div>
@@ -379,7 +379,7 @@ export function LabGuideDrawer({
                   {block.paragraphs.map((para, pIdx) => (
                     <p
                       key={pIdx}
-                      className="text-[13px] leading-[1.6] text-[#292A26]"
+                      className="text-[13px] leading-[1.6] text-[var(--color-text-primary)]"
                     >
                       <RichText segments={para} />
                     </p>
@@ -389,7 +389,7 @@ export function LabGuideDrawer({
                     {block.highlights.map((item, hIdx) => (
                       <li
                         key={hIdx}
-                        className="rounded-[4px] bg-[#FBF9F4] border border-[#E2DCCE] p-2.5 flex items-start gap-2.5 text-[12.5px] leading-[1.55] text-[#292A26]"
+                        className="rounded-[4px] bg-[var(--color-surface)] border border-[var(--color-divider)] p-2.5 flex items-start gap-2.5 text-[12.5px] leading-[1.55] text-[var(--color-text-primary)]"
                       >
                         <span
                           aria-hidden="true"
@@ -408,13 +408,13 @@ export function LabGuideDrawer({
                 <button
                   type="button"
                   onClick={() => handlePresetClick(copy.tab3Charts.presetId)}
-                  className="w-full inline-flex items-center justify-center gap-2 min-h-[40px] px-3.5 py-2 rounded-[4px] border border-[#94432E] text-[#94432E] hover:bg-[#F5E7E2] text-[13px] font-medium transition-colors cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 min-h-[40px] px-3.5 py-2 rounded-[4px] border border-[var(--color-primary)] text-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] text-[13px] font-medium transition-colors cursor-pointer"
                 >
                   <Play size={14} strokeWidth={1.75} aria-hidden="true" />
                   <span>{copy.tab3Charts.presetBtnLabel}</span>
                 </button>
                 {appliedPresetId === copy.tab3Charts.presetId && (
-                  <p className="text-[12px] text-[#456B50] font-medium text-center">
+                  <p className="text-[12px] text-[var(--color-success)] font-medium text-center">
                     {copy.presetSuccessNotice}
                   </p>
                 )}
@@ -428,23 +428,23 @@ export function LabGuideDrawer({
               {copy.tab4Lecture.blocks.map((block) => (
                 <section
                   key={block.id}
-                  className="bg-[#F4F1E8]/60 border border-[#E2DCCE] rounded-[6px] p-4 space-y-2.5"
+                  className="bg-[var(--color-bg-paper)]/60 border border-[var(--color-divider)] rounded-[6px] p-4 space-y-2.5"
                 >
-                  <div className="pb-2 border-b border-[#E2DCCE] space-y-0.5">
-                    <h4 className="text-[14px] font-semibold text-[#292A26]">
+                  <div className="pb-2 border-b border-[var(--color-divider)] space-y-0.5">
+                    <h4 className="text-[14px] font-semibold text-[var(--color-text-primary)]">
                       {block.title}
                     </h4>
                     {block.titleBadgeLtr && (
                       <div
                         dir="ltr"
-                        className="tds-font-mono text-[11px] text-[#94432E] text-start"
+                        className="tds-font-mono text-[11px] text-[var(--color-primary)] text-start"
                       >
                         {block.titleBadgeLtr}
                       </div>
                     )}
                   </div>
 
-                  <p className="text-[13px] leading-[1.65] text-[#292A26]">
+                  <p className="text-[13px] leading-[1.65] text-[var(--color-text-primary)]">
                     <RichText segments={block.body} />
                   </p>
                 </section>
@@ -454,7 +454,7 @@ export function LabGuideDrawer({
         </div>
 
         {/* Minimal Footer Anchor */}
-        <footer className="bg-[#F4F1E8] border-t border-[#D5CEC0] px-5 py-3 flex items-center justify-between gap-2 text-[11.5px] text-[#686A62] shrink-0">
+        <footer className="bg-[var(--color-bg-paper)] border-t border-[var(--color-border)] px-5 py-3 flex items-center justify-between gap-2 text-[11.5px] text-[var(--color-text-muted)] shrink-0">
           <span className="inline-flex items-center gap-1.5">
             <BookOpen size={13} strokeWidth={1.75} aria-hidden="true" />
             <bdi dir="ltr" className="inline-block tds-font-mono">

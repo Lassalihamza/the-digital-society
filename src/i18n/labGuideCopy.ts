@@ -408,7 +408,7 @@ export const LAB_GUIDE_COPY: Record<Language, LabGuideCopy> = {
           ],
           highlights: [
             {
-              dotColorClass: 'bg-[#94432E]',
+              dotColorClass: 'bg-[var(--color-primary)]',
               text: [
                 { text: 'الخط الطيني المتصل (' },
                 { text: 'Hubs Strategy', ltr: true, mono: true },
@@ -416,7 +416,7 @@ export const LAB_GUIDE_COPY: Record<Language, LabGuideCopy> = {
               ],
             },
             {
-              dotColorClass: 'bg-[#5E6C52]',
+              dotColorClass: 'bg-[var(--color-secondary)]',
               text: [
                 { text: 'الخط المريمي المتقطع (' },
                 { text: 'Random Mean · 40 Trials', ltr: true, mono: true },
@@ -446,7 +446,7 @@ export const LAB_GUIDE_COPY: Record<Language, LabGuideCopy> = {
           ],
           highlights: [
             {
-              dotColorClass: 'bg-[#A87528]',
+              dotColorClass: 'bg-[var(--color-ochre)]',
               text: [
                 { text: 'الأعمدة الذهبية (' },
                 { text: '> 50%', ltr: true, mono: true },
@@ -454,7 +454,7 @@ export const LAB_GUIDE_COPY: Record<Language, LabGuideCopy> = {
               ],
             },
             {
-              dotColorClass: 'bg-[#8E8A80]',
+              dotColorClass: 'bg-[var(--viz-inactive-node)]',
               text: [
                 { text: 'مرّر المؤشر فوق أي عمود لتمييز أفراده فوراً داخل الشبكة المركزية.' },
               ],
@@ -817,7 +817,7 @@ export const LAB_GUIDE_COPY: Record<Language, LabGuideCopy> = {
           ],
           highlights: [
             {
-              dotColorClass: 'bg-[#94432E]',
+              dotColorClass: 'bg-[var(--color-primary)]',
               text: [
                 { text: 'Solid Terracotta curve (' },
                 { text: 'Hubs Strategy', mono: true },
@@ -825,7 +825,7 @@ export const LAB_GUIDE_COPY: Record<Language, LabGuideCopy> = {
               ],
             },
             {
-              dotColorClass: 'bg-[#5E6C52]',
+              dotColorClass: 'bg-[var(--color-secondary)]',
               text: [
                 { text: 'Dashed Sage curve (' },
                 { text: 'Random Mean', mono: true },
@@ -855,7 +855,7 @@ export const LAB_GUIDE_COPY: Record<Language, LabGuideCopy> = {
           ],
           highlights: [
             {
-              dotColorClass: 'bg-[#A87528]',
+              dotColorClass: 'bg-[var(--color-ochre)]',
               text: [
                 { text: 'Gold bars (' },
                 { text: '> 50%', mono: true },
@@ -863,7 +863,7 @@ export const LAB_GUIDE_COPY: Record<Language, LabGuideCopy> = {
               ],
             },
             {
-              dotColorClass: 'bg-[#8E8A80]',
+              dotColorClass: 'bg-[var(--viz-inactive-node)]',
               text: [
                 { text: 'Hover any bar to highlight those exact individuals on the network canvas.' },
               ],

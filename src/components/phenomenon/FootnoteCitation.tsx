@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowLeft, ArrowRight, Check, Copy, ExternalLink, X } from 'lucide-react';
 import { usePlatform } from '../../context/PlatformContext';
 import { getReferenceById } from '../../data/references';
@@ -24,6 +25,10 @@ const CATEGORY_LABELS: Record<
   'digital-public-opinion': {
     ar: 'الرأي العام الرقمي',
     en: 'Digital Public Opinion',
+  },
+  cognition: {
+    ar: 'علم النفس المعرفي والاجتماعي',
+    en: 'Cognitive & Social Psychology',
   },
 };
 
@@ -137,14 +142,15 @@ export function FootnoteCitation({
             : `Citation ${reference.citationNumber}: ${reference.authors} (${reference.year})`
         }
         onClick={() => setIsOpen((prev) => !prev)}
-        className="inline-flex items-center justify-center px-1.5 py-0.5 mx-0.5 text-[11px] font-mono font-medium text-[#94432E] bg-[#F5E7E2] hover:bg-[#94432E] hover:text-[#FFFCF6] border border-[#D9B7AC] rounded-[2px] align-super transition-colors cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#496878]"
+        className="inline-flex items-center justify-center px-1.5 py-0.5 mx-0.5 text-[11px] font-mono font-medium text-[var(--color-primary)] bg-[var(--color-primary-soft)] hover:bg-[var(--color-primary)] hover:text-[var(--color-text-inverted)] border border-[var(--color-primary-line)] rounded-[2px] align-super transition-colors cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[var(--color-info)]"
       >
         [{reference.citationNumber}]
       </button>
 
-      {isOpen && (
+      {/* Portalled: a <div> may not sit inside the paragraph that cites it. */}
+      {isOpen && createPortal(
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 sm:p-4 bg-[#292A26]/35 backdrop-blur-[1px]"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 sm:p-4 bg-[var(--color-scrim)]/35 backdrop-blur-[1px]"
           onClick={handleClose}
         >
           <div
@@ -152,23 +158,23 @@ export function FootnoteCitation({
             aria-modal="true"
             aria-labelledby={dialogTitleId}
             onClick={(event) => event.stopPropagation()}
-            className="w-full max-w-[calc(100vw-1.5rem)] sm:max-w-[460px] max-h-[85dvh] overflow-y-auto overflow-x-hidden rounded-[8px] bg-[#FBF9F4] border border-[#D5CEC0] shadow-[0_16px_48px_rgba(41,42,38,0.16)] p-4 sm:p-5 space-y-4 text-start"
+            className="w-full max-w-[calc(100vw-1.5rem)] sm:max-w-[460px] max-h-[85dvh] overflow-y-auto overflow-x-hidden rounded-[8px] bg-[var(--color-surface)] border border-[var(--color-border)] shadow-[0_16px_48px_rgba(41,42,38,0.16)] p-4 sm:p-5 space-y-4 text-start"
           >
             {/* Top Bar */}
-            <div className="flex items-start justify-between gap-3 pb-3 border-b border-[#E2DCCE]">
+            <div className="flex items-start justify-between gap-3 pb-3 border-b border-[var(--color-divider)]">
               <div className="flex flex-wrap items-center gap-2 min-w-0">
                 <span
                   dir="ltr"
-                  className="inline-flex items-center justify-center px-2 py-0.5 rounded-[2px] bg-[#F5E7E2] border border-[#D9B7AC] tds-font-mono tds-tabular-nums text-[12px] font-semibold text-[#94432E]"
+                  className="inline-flex items-center justify-center px-2 py-0.5 rounded-[2px] bg-[var(--color-primary-soft)] border border-[var(--color-primary-line)] tds-font-mono tds-tabular-nums text-[12px] font-semibold text-[var(--color-primary)]"
                 >
                   [{reference.citationNumber}]
                 </span>
-                <span className="inline-flex items-center px-2 py-0.5 rounded-[2px] bg-[#EAE5DA] border border-[#D5CEC0] text-[11.5px] font-medium text-[#5D6058]">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-[2px] bg-[var(--color-surface-muted)] border border-[var(--color-border)] text-[11.5px] font-medium text-[var(--color-text-secondary)]">
                   {CATEGORY_LABELS[reference.category][language]}
                 </span>
                 <span
                   dir="ltr"
-                  className="tds-font-mono tds-tabular-nums text-[12px] font-medium text-[#686A62]"
+                  className="tds-font-mono tds-tabular-nums text-[12px] font-medium text-[var(--color-text-muted)]"
                 >
                   {reference.year}
                 </span>
@@ -181,7 +187,7 @@ export function FootnoteCitation({
                 aria-label={
                   language === 'ar' ? 'إغلاق بطاقة المرجع' : 'Close citation'
                 }
-                className="inline-flex items-center justify-center w-10 h-10 min-w-[40px] min-h-[40px] rounded-[4px] text-[#5D6058] hover:text-[#292A26] hover:bg-[#EAE5DA] transition-colors cursor-pointer shrink-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#496878]"
+                className="inline-flex items-center justify-center w-10 h-10 min-w-[40px] min-h-[40px] rounded-[4px] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-muted)] transition-colors cursor-pointer shrink-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[var(--color-info)]"
               >
                 <X size={16} strokeWidth={1.75} aria-hidden="true" />
               </button>
@@ -191,13 +197,13 @@ export function FootnoteCitation({
             <div className="space-y-1.5 min-w-0">
               <div
                 id={dialogTitleId}
-                className="text-[11.5px] font-semibold text-[#686A62]"
+                className="text-[11.5px] font-semibold text-[var(--color-text-muted)]"
               >
                 {language === 'ar' ? 'التوثيق العلمي (APA 7)' : 'APA 7th Citation'}
               </div>
               <p
                 dir="ltr"
-                className="text-[12.5px] sm:text-[13px] leading-[1.6] text-[#292A26] bg-[#EAE5DA]/65 border border-[#D5CEC0] rounded-[4px] p-3 break-words [overflow-wrap:anywhere] text-start"
+                className="text-[12.5px] sm:text-[13px] leading-[1.6] text-[var(--color-text-primary)] bg-[var(--color-surface-muted)]/65 border border-[var(--color-border)] rounded-[4px] p-3 break-words [overflow-wrap:anywhere] text-start"
               >
                 {reference.apaCitation}
               </p>
@@ -205,30 +211,30 @@ export function FootnoteCitation({
 
             {/* Key Finding */}
             <div className="space-y-1">
-              <div className="text-[12px] font-semibold text-[#94432E]">
+              <div className="text-[12px] font-semibold text-[var(--color-primary)]">
                 {language === 'ar' ? 'خلاصة المصدر' : 'Key Finding'}
               </div>
-              <p className="text-[13.5px] leading-[1.7] text-[#292A26]">
+              <p className="text-[13.5px] leading-[1.7] text-[var(--color-text-primary)]">
                 {reference.keyFinding[language]}
               </p>
             </div>
 
             {/* Research Note */}
             <div className="space-y-1">
-              <div className="text-[12px] font-semibold text-[#5E6C52]">
+              <div className="text-[12px] font-semibold text-[var(--color-secondary)]">
                 {language === 'ar' ? 'التوظيف البحثي' : 'Research Note'}
               </div>
-              <p className="text-[13px] leading-[1.65] text-[#5D6058]">
+              <p className="text-[13px] leading-[1.65] text-[var(--color-text-secondary)]">
                 {reference.researchUseNote[language]}
               </p>
             </div>
 
             {/* Footer Actions */}
-            <div className="pt-3 border-t border-[#E2DCCE] flex flex-wrap items-center gap-2">
+            <div className="pt-3 border-t border-[var(--color-divider)] flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={handleOpenInReferences}
-                className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3 py-1.5 rounded-[4px] bg-[#94432E] hover:bg-[#7F3929] text-[#FFFCF6] text-[12.5px] font-medium transition-colors cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#496878]"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3 py-1.5 rounded-[4px] bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-[var(--color-text-inverted)] text-[12.5px] font-medium transition-colors cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[var(--color-info)]"
               >
                 <span>
                   {language === 'ar'
@@ -241,10 +247,10 @@ export function FootnoteCitation({
               <button
                 type="button"
                 onClick={handleCopyApa}
-                className={`inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3 py-1.5 rounded-[4px] border text-[12.5px] font-medium transition-colors cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#496878] ${
+                className={`inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3 py-1.5 rounded-[4px] border text-[12.5px] font-medium transition-colors cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[var(--color-info)] ${
                   copiedApa
-                    ? 'bg-[#5E6C52] border-[#5E6C52] text-[#FFFCF6]'
-                    : 'bg-transparent border-[#5E6C52] text-[#5E6C52] hover:bg-[#E2E8DA]'
+                    ? 'bg-[var(--color-secondary)] border-[var(--color-secondary)] text-[var(--color-text-inverted)]'
+                    : 'bg-transparent border-[var(--color-secondary)] text-[var(--color-secondary)] hover:bg-[var(--color-secondary-soft)]'
                 }`}
               >
                 {copiedApa ? (
@@ -268,7 +274,7 @@ export function FootnoteCitation({
                   href={reference.doiOrUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3 py-1.5 rounded-[4px] border border-[#D5CEC0] bg-[#EAE5DA]/60 hover:bg-[#EAE5DA] text-[#292A26] text-[12.5px] font-medium transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#496878]"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3 py-1.5 rounded-[4px] border border-[var(--color-border)] bg-[var(--color-surface-muted)]/60 hover:bg-[var(--color-surface-muted)] text-[var(--color-text-primary)] text-[12.5px] font-medium transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[var(--color-info)]"
                 >
                   <span>
                     {language === 'ar'
@@ -280,7 +286,8 @@ export function FootnoteCitation({
               )}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

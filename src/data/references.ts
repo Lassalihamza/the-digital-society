@@ -1,10 +1,12 @@
+import { EXPERIMENTS } from './experiments';
+import { EXTENDED_REFERENCES } from './referencesExtended';
 import type {
   AcademicReference,
+  BilingualText,
   PhenomenonId,
-  PhenomenonMeta,
 } from '../types/phenomenon';
 
-export const ACADEMIC_REFERENCES: AcademicReference[] = [
+const FOUNDATION_REFERENCES: AcademicReference[] = [
   {
     id: 'lerman-2016',
     citationNumber: 1,
@@ -37,7 +39,11 @@ export const ACADEMIC_REFERENCES: AcademicReference[] = [
     apaCitation:
       'Katz, E., & Lazarsfeld, P. F. (1955). Personal Influence: The Part Played by People in the Flow of Mass Communications. Free Press.',
     category: 'communication-theory',
-    phenomena: ['majority-illusion'],
+    phenomena: ['majority-illusion', 'algorithmic-curation'],
+    verify: {
+      ar: 'طابق بيانات الناشر (Glencoe, IL: Free Press) ورقم الصفحة عند الاقتباس الحرفي من نسختك.',
+      en: 'Check the imprint (Glencoe, IL: Free Press) and add page numbers from your own copy when quoting.',
+    },
     keyFinding: {
       ar: 'صاغت الدراسة نموذج التدفق ذي المرحلتين، مبيّنةً أن قادة الرأي المحليين يرشّحون الرسائل الإعلامية ويعيدون تشكيل تصورات المحيطين بهم حول ما هو مقبول وسائد.',
       en: 'Formulated the two-step flow of communication, showing that interpersonal opinion leaders mediate mass messages and shape local perceptions of consensus.',
@@ -134,43 +140,10 @@ export const ACADEMIC_REFERENCES: AcademicReference[] = [
   },
 ];
 
-export const PHENOMENON_REGISTRY: Record<PhenomenonId, PhenomenonMeta> = {
-  'majority-illusion': {
-    id: 'majority-illusion',
-    code: '01',
-    scientificTitle: {
-      ar: 'وهم الأغلبية',
-      en: 'Majority Illusion',
-    },
-    explanatorySubtitle: {
-      ar: 'كم هم حقاً؟',
-      en: 'How Many Are They Really?',
-    },
-    status: 'live',
-    referenceIds: [
-      'lerman-2016',
-      'katz-lazarsfeld-1955',
-      'noelle-neumann-1974',
-      'feld-1991',
-      'barabasi-albert-1999',
-      'keller-2020',
-    ],
-  },
-  'spiral-of-silence': {
-    id: 'spiral-of-silence',
-    code: '02',
-    scientificTitle: {
-      ar: 'لولب الصمت',
-      en: 'Spiral of Silence',
-    },
-    explanatorySubtitle: {
-      ar: 'كيف يصنع الإدراك صمتاً جماعياً؟',
-      en: 'How Perceived Consensus Shapes Silence',
-    },
-    status: 'upcoming',
-    referenceIds: ['noelle-neumann-1974'],
-  },
-};
+export const ACADEMIC_REFERENCES: AcademicReference[] = [
+  ...FOUNDATION_REFERENCES,
+  ...EXTENDED_REFERENCES,
+];
 
 export function getReferenceById(id: string): AcademicReference | undefined {
   return ACADEMIC_REFERENCES.find((ref) => ref.id === id);
@@ -183,3 +156,11 @@ export function getReferencesByPhenomenon(
     ref.phenomena.includes(phenomenonId),
   );
 }
+
+/** Short label used on reference cards, e.g. "02 · Spiral of Silence". */
+export const PHENOMENON_REGISTRY = Object.fromEntries(
+  Object.values(EXPERIMENTS).map(({ id, number, title }) => [
+    id,
+    { code: number, scientificTitle: title },
+  ]),
+) as Record<PhenomenonId, { code: string; scientificTitle: BilingualText }>;

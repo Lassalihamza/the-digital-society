@@ -2,7 +2,11 @@ import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { usePlatform } from '../../context/PlatformContext';
 import { EDITORIAL_CHROME_COPY } from '../../i18n/editorialPagesCopy';
+import { getExperimentByRoute } from '../../data/experiments';
 import { HOMEPAGE_COPY } from '../../i18n/homepageCopy';
+import { scrollBehavior } from '../../utils/motion';
+import { YouShape } from '../common/Figure';
+import { PersonalizeSheet } from '../personalize/PersonalizeSheet';
 import type { PlatformRoute } from '../../types/platform';
 
 interface HeaderNavItem {
@@ -20,22 +24,16 @@ export function GlobalHeader() {
   const chromeCopy = EDITORIAL_CHROME_COPY[language].header;
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isPersonalizeOpen, setIsPersonalizeOpen] = useState(false);
 
-  const isExperimentRoute =
-    currentRoute === 'exp01-theory' ||
-    currentRoute === 'exp01-discover' ||
-    currentRoute === 'exp01-explore' ||
-    currentRoute === 'exp01-investigate' ||
-    currentRoute === 'exp01-applied';
+  const study = getExperimentByRoute(currentRoute);
 
+  // Labs are tools, not reading, so they have no reading-progress bar.
   const isReadingProgressRoute =
-    currentRoute === 'home' ||
-    currentRoute === 'exp01-theory' ||
-    currentRoute === 'exp01-applied' ||
-    currentRoute === 'references' ||
-    currentRoute === 'about' ||
-    currentRoute === 'terms' ||
-    currentRoute === 'privacy';
+    !study ||
+    study.pillars.some(
+      (pillar) => pillar.id !== 'lab' && pillar.route === currentRoute,
+    );
 
   useEffect(() => {
     if (!isReadingProgressRoute || typeof window === 'undefined') {
@@ -96,7 +94,7 @@ export function GlobalHeader() {
       return;
     }
     if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: scrollBehavior() });
     }
   };
 
@@ -112,7 +110,7 @@ export function GlobalHeader() {
       route: 'home',
       label: chromeCopy.navItems.studies,
       targetId: 'experiments',
-      isActive: (route) => route.startsWith('exp01-'),
+      isActive: (route) => Boolean(getExperimentByRoute(route)),
     },
     {
       id: 'references',
@@ -128,28 +126,21 @@ export function GlobalHeader() {
     },
   ];
 
-  const studyNavItems: Array<{ route: PlatformRoute; label: string }> = [
-    {
-      route: 'exp01-theory',
-      label: language === 'ar' ? '01 · التأصيل النظري' : '01 · Theoretical Framework',
-    },
-    {
-      route: 'exp01-discover',
-      label: language === 'ar' ? '02.1 · اكتشف' : '02.1 · Discover',
-    },
-    {
-      route: 'exp01-explore',
-      label: language === 'ar' ? '02.2 · جرّب' : '02.2 · Explore',
-    },
-    {
-      route: 'exp01-investigate',
-      label: language === 'ar' ? '02.3 · حلّل' : '02.3 · Investigate',
-    },
-    {
-      route: 'exp01-applied',
-      label: language === 'ar' ? '03 · الدليل التطبيقي' : '03 · Applied Guide',
-    },
-  ];
+  const studyNavItems = study
+    ? study.pillars.flatMap((pillar, index) =>
+        pillar.id === 'lab' && study.labStages.length > 0
+          ? study.labStages.map((stage) => ({
+              route: stage.route,
+              label: `${study.number}.${index + 1} · ${stage.label[language]}`,
+            }))
+          : [
+              {
+                route: pillar.route,
+                label: `${study.number}.${index + 1} · ${pillar.label[language]}`,
+              },
+            ],
+      )
+    : [];
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[var(--color-border)] bg-[var(--color-bg-paper)]">
@@ -163,14 +154,14 @@ export function GlobalHeader() {
         <button
           type="button"
           onClick={handleWordmarkClick}
-          className="group min-w-0 flex-1 cursor-pointer rounded-[var(--radius-button)] py-1 text-start focus-visible:outline-2 focus-visible:outline-[var(--color-focus)] md:flex-initial"
+          className="group min-w-0 flex-1 cursor-pointer rounded-[var(--radius-button)] py-1 text-start focus-visible:outline-2 focus-visible:outline-[var(--color-focus)] "
         >
           <span className="block truncate tds-font-en-editorial text-[13px] leading-[1.15] tracking-[0.02em] text-[var(--color-text-primary)] transition-colors group-hover:text-[var(--color-primary)] sm:text-[17px]">
             <bdi dir="ltr">{homeHeaderCopy.wordmark}</bdi>
           </span>
           <span className="mt-0.5 hidden truncate text-[12px] leading-[1.3] text-[var(--color-text-muted)] min-[400px]:block">
-            {isExperimentRoute
-              ? chromeCopy.subtitleExperiment
+            {study
+              ? `${study.number} · ${study.title[language]}`
               : chromeCopy.subtitleHomeInfo}
           </span>
         </button>
@@ -199,6 +190,33 @@ export function GlobalHeader() {
             );
           })}
         </nav>
+
+        <div className="flex items-center justify-end gap-1.5 sm:gap-3 md:flex-1">
+        {/* The reader's own figure opens the preference sheet */}
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          aria-expanded={isPersonalizeOpen}
+          aria-label={
+            language === 'ar'
+              ? 'خصّص الألوان والخط وشخصيتك'
+              : 'Personalise colours, type and your figure'
+          }
+          onClick={() => {
+            setIsMobileMenuOpen(false);
+            setIsPersonalizeOpen(true);
+          }}
+          className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-button)] px-1.5 text-[14px] text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text-primary)]"
+        >
+          <span className="flex h-8 w-8 items-end justify-center overflow-hidden rounded-full border border-[var(--color-border)] bg-[var(--color-surface-muted)]">
+            <svg viewBox="-15 -36 30 30" className="h-[30px] w-[30px]" aria-hidden="true">
+              <YouShape />
+            </svg>
+          </span>
+          <span className="hidden lg:inline">
+            {language === 'ar' ? 'خصّص' : 'Make it yours'}
+          </span>
+        </button>
 
         {/* End: Persistent AR | EN Language Toggle */}
         <div
@@ -251,6 +269,7 @@ export function GlobalHeader() {
             <Menu size={20} aria-hidden="true" />
           )}
         </button>
+        </div>
 
         {isMobileMenuOpen && (
           <div
@@ -280,7 +299,7 @@ export function GlobalHeader() {
                 );
               })}
             </nav>
-            {isExperimentRoute && (
+            {study && (
               <nav
                 aria-label={chromeCopy.studyNavAriaLabel}
                 className="mt-3 grid gap-1 border-t border-[var(--color-divider)] pt-3"
@@ -304,6 +323,11 @@ export function GlobalHeader() {
           </div>
         )}
       </div>
+
+      <PersonalizeSheet
+        open={isPersonalizeOpen}
+        onClose={() => setIsPersonalizeOpen(false)}
+      />
 
       {isReadingProgressRoute && (
         <div

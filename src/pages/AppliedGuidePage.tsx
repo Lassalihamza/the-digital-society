@@ -1,29 +1,48 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
   Check,
-  FlaskConical,
 } from 'lucide-react';
 import { usePlatform } from '../context/PlatformContext';
-import { MAJORITY_ILLUSION_APPLIED_GUIDE } from '../data/phenomena/majorityIllusion';
+import { scrollBehavior } from '../utils/motion';
+import { APPLIED_GUIDES } from '../data/phenomena';
+import { EXPERIMENTS, getPillarRoute } from '../data/experiments';
+import type { PhenomenonId } from '../types/phenomenon';
 import { getReferencesByPhenomenon } from '../data/references';
 import { FootnoteCitation } from '../components/phenomenon/FootnoteCitation';
 import { BidiText as BidiInlineText } from '../components/common/BidiText';
+import { DraftTransformerCard } from '../components/phenomenon/applied/DraftTransformerCard';
+import { OperationalizationInspector } from '../components/phenomenon/applied/OperationalizationInspector';
+import { InteractiveCaseStepper } from '../components/phenomenon/applied/InteractiveCaseStepper';
+import { useActiveSection } from '../components/phenomenon/useActiveSection';
+import { ReadingDock } from '../components/phenomenon/ReadingDock';
+import { ThesisWorksheet } from '../components/phenomenon/applied/ThesisWorksheet';
 
-type AppliedSectionId = 'contrasts' | 'matrix' | 'case-study' | 'checklist';
+const APPLIED_SECTIONS = [
+  'contrasts',
+  'matrix',
+  'case-study',
+  'worksheet',
+  'checklist',
+] as const;
+type AppliedSectionId = (typeof APPLIED_SECTIONS)[number];
 
-export function AppliedGuidePage() {
+export function AppliedGuidePage({
+  phenomenonId,
+}: {
+  phenomenonId: PhenomenonId;
+}) {
   const { language, navigate } = usePlatform();
-  const guide = MAJORITY_ILLUSION_APPLIED_GUIDE;
+  const guide = APPLIED_GUIDES[phenomenonId];
+  const experiment = EXPERIMENTS[phenomenonId];
   const isRtl = language === 'ar';
   const ForwardArrow = isRtl ? ArrowLeft : ArrowRight;
   const proseLeadClass = isRtl ? 'leading-[1.85]' : 'leading-[1.7]';
-  const refsCount = getReferencesByPhenomenon('majority-illusion').length;
+  const refsCount = getReferencesByPhenomenon(phenomenonId).length;
 
-  const [activeSection, setActiveSection] =
-    useState<AppliedSectionId>('contrasts');
+  const activeSection = useActiveSection(APPLIED_SECTIONS, 'applied-section-');
   const [checkedIds, setCheckedIds] = useState<Set<string>>(() => new Set());
 
   const outlineItems: Array<{
@@ -35,95 +54,28 @@ export function AppliedGuidePage() {
         { id: 'contrasts', number: '01', label: 'التمييز المنهجي' },
         { id: 'matrix', number: '02', label: 'مصفوفة التحويل الإجرائي' },
         { id: 'case-study', number: '03', label: 'دراسة الحالة النموذجية' },
-        { id: 'checklist', number: '04', label: 'قائمة التحقق الذاتي' },
+        { id: 'worksheet', number: '04', label: 'ورقة عمل رسالتك' },
+        { id: 'checklist', number: '05', label: 'قائمة التحقق الذاتي' },
       ]
     : [
         { id: 'contrasts', number: '01', label: 'Methodological Contrast' },
         { id: 'matrix', number: '02', label: 'Operationalization Matrix' },
         { id: 'case-study', number: '03', label: 'Worked Case Study' },
-        { id: 'checklist', number: '04', label: 'Self-Check Checklist' },
+        { id: 'worksheet', number: '04', label: 'Your Thesis Worksheet' },
+        { id: 'checklist', number: '05', label: 'Self-Check Checklist' },
       ];
 
-  const studyPathSteps: Array<{
-    number: string;
-    label: string;
-    route: 'exp01-theory' | 'exp01-discover' | 'exp01-applied';
-    isCurrent?: boolean;
-  }> = isRtl
-    ? [
-        { number: '01', label: 'التأصيل النظري', route: 'exp01-theory' },
-        { number: '02', label: 'المختبر التفاعلي', route: 'exp01-discover' },
-        {
-          number: '03',
-          label: 'الدليل التطبيقي',
-          route: 'exp01-applied',
-          isCurrent: true,
-        },
-      ]
-    : [
-        { number: '01', label: 'Theoretical Framework', route: 'exp01-theory' },
-        { number: '02', label: 'Interactive Lab', route: 'exp01-discover' },
-        {
-          number: '03',
-          label: 'Applied Guide',
-          route: 'exp01-applied',
-          isCurrent: true,
-        },
-      ];
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
-      return;
-    }
-
-    const sectionIds: AppliedSectionId[] = [
-      'contrasts',
-      'matrix',
-      'case-study',
-      'checklist',
-    ];
-
-    const sectionElements = sectionIds
-      .map((id) => document.getElementById(`applied-section-${id}`))
-      .filter((el): el is HTMLElement => el !== null);
-
-    if (sectionElements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) =>
-              Math.abs(a.boundingClientRect.top) -
-              Math.abs(b.boundingClientRect.top),
-          );
-        if (visible.length > 0) {
-          const id = visible[0].target.id.replace(
-            'applied-section-',
-            '',
-          ) as AppliedSectionId;
-          setActiveSection(id);
-        }
-      },
-      {
-        rootMargin: '-140px 0px -55% 0px',
-        threshold: [0, 0.25],
-      },
-    );
-
-    for (const el of sectionElements) {
-      observer.observe(el);
-    }
-
-    return () => observer.disconnect();
-  }, []);
+  const studyPathSteps = experiment.pillars.map((pillar, index) => ({
+    number: `0${index + 1}`,
+    label: pillar.label[language],
+    route: pillar.route,
+    isCurrent: pillar.id === 'applied',
+  }));
 
   const scrollToSection = (sectionId: AppliedSectionId) => {
-    setActiveSection(sectionId);
     const target = document.getElementById(`applied-section-${sectionId}`);
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      target.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     }
   };
 
@@ -144,8 +96,14 @@ export function AppliedGuidePage() {
   const isChecklistComplete = checkedCount === totalChecklist;
 
   const handleSimulateCase = () => {
-    navigate('exp01-investigate', {
-      investigatePreset: guide.caseStudy.labPreset,
+    if (guide.caseStudy.labPreset) {
+      navigate('exp01-investigate', {
+        investigatePreset: guide.caseStudy.labPreset,
+      });
+      return;
+    }
+    navigate(getPillarRoute(experiment, 'lab'), {
+      labState: guide.caseStudy.labState,
     });
   };
 
@@ -157,36 +115,36 @@ export function AppliedGuidePage() {
     >
       <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8 sm:space-y-10">
         {/* Editorial Masthead Header */}
-        <header className="max-w-[920px] space-y-4 pb-6 border-b border-[#D5CEC0]">
-          <p className="tds-font-mono text-[12px] font-semibold tracking-[0.06em] text-[#94432E] uppercase text-start">
+        <header className="max-w-[920px] space-y-4 pb-6 border-b border-[var(--color-border)]">
+          <p className="tds-font-mono text-[12px] font-semibold tracking-[0.06em] text-[var(--color-primary)] uppercase text-start">
             {isRtl
-              ? 'الدراسة 01 · الدليل التطبيقي'
-              : 'PHENOMENON 01 · APPLIED RESEARCH GUIDE'}
+              ? `الدراسة ${experiment.number} · الدليل التطبيقي`
+              : `PHENOMENON ${experiment.number} · APPLIED RESEARCH GUIDE`}
           </p>
 
-          <h1 className="tds-font-display tds-type-h1 text-[#292A26] flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h1 className="tds-font-display tds-type-h1 text-[var(--color-text-primary)] flex flex-wrap items-baseline gap-x-3 gap-y-1">
             {isRtl ? (
               <>
-                <span>الدليل التطبيقي الإجرائي — وهم الأغلبية</span>
+                <span>الدليل التطبيقي الإجرائي — {experiment.title.ar}</span>
                 <bdi
                   dir="ltr"
-                  className="inline-block tds-font-en-editorial text-[24px] sm:text-[30px] font-normal text-[#5D6058]"
+                  className="inline-block tds-font-en-editorial text-[24px] sm:text-[30px] font-normal text-[var(--color-text-secondary)]"
                 >
-                  (Majority Illusion)
+                  ({experiment.title.en})
                 </bdi>
               </>
             ) : (
-              <span>Operational Applied Guide — Majority Illusion</span>
+              <span>Operational Applied Guide — {experiment.title.en}</span>
             )}
           </h1>
 
-          <p className="tds-type-body-lg text-[#5D6058] max-w-[68ch]">
+          <p className="tds-type-body-lg text-[var(--color-text-secondary)] max-w-[68ch]">
             {guide.subtitle[language]}
           </p>
 
           {/* Problem Framing Callout */}
-          <aside className="border-s-[3px] border-[#5E6C52] bg-[#FBF9F4] border-y border-e border-[#D5CEC0] rounded-e-[4px] px-5 py-4 max-w-[68ch]">
-            <p className={`text-[15px] ${proseLeadClass} text-[#292A26]`}>
+          <aside className="border-s-[3px] border-[var(--color-secondary)] bg-[var(--color-surface)] border-y border-e border-[var(--color-border)] rounded-e-[4px] px-5 py-4 max-w-[68ch]">
+            <p className={`text-[15px] ${proseLeadClass} text-[var(--color-text-primary)]`}>
               <BidiInlineText
                 text={guide.problemFraming[language]}
                 isRtl={isRtl}
@@ -195,39 +153,12 @@ export function AppliedGuidePage() {
           </aside>
         </header>
 
-        {/* Mobile Quick-Jump Strip (< lg) */}
-        <nav
-          aria-label={
-            isRtl ? 'أقسام الدليل التطبيقي' : 'Applied guide sections'
-          }
-          className="lg:hidden border-b border-[#D5CEC0] pb-3 max-w-full"
-        >
-          <div className="flex flex-wrap items-center gap-2">
-            {outlineItems.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => scrollToSection(item.id)}
-                  className={`min-h-11 px-3 py-1.5 rounded-[4px] border text-[13px] whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)] ${
-                    isActive
-                      ? 'bg-[#FBF9F4] border-[#94432E] text-[#94432E] font-semibold'
-                      : 'bg-[#EAE5DA]/60 border-[#D5CEC0] text-[#5D6058] hover:text-[#292A26]'
-                  }`}
-                >
-                  <span
-                    dir="ltr"
-                    className="tds-font-mono tds-tabular-nums me-1.5"
-                  >
-                    {item.number}
-                  </span>
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </nav>
+        <ReadingDock
+          items={outlineItems}
+          activeId={activeSection}
+          label={isRtl ? 'أقسام الدليل التطبيقي' : 'Applied guide sections'}
+          onJump={(id) => scrollToSection(id as AppliedSectionId)}
+        />
 
         {/* Two-Column Desktop Layout */}
         <div className="flex flex-col lg:flex-row items-start gap-8 lg:gap-12">
@@ -237,9 +168,9 @@ export function AppliedGuidePage() {
               aria-label={
                 isRtl ? 'أقسام الدليل التطبيقي' : 'Applied guide sections'
               }
-              className="rounded-[8px] bg-[#FBF9F4] border border-[#D5CEC0] p-4 space-y-3"
+              className="rounded-[8px] bg-[var(--color-surface)] border border-[var(--color-border)] p-4 space-y-3"
             >
-              <div className="text-[12px] font-semibold tracking-[0.02em] text-[#686A62]">
+              <div className="text-[12px] font-semibold tracking-[0.02em] text-[var(--color-text-muted)]">
                 {isRtl ? 'محاور الدليل التطبيقي' : 'Guide Modules'}
               </div>
               <ul className="space-y-1">
@@ -251,10 +182,10 @@ export function AppliedGuidePage() {
                         type="button"
                         onClick={() => scrollToSection(item.id)}
                         aria-current={isActive ? 'location' : undefined}
-                        className={`w-full text-start px-2.5 py-2 rounded-[4px] text-[13px] flex items-baseline gap-2.5 transition-colors cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#496878] ${
+                        className={`w-full text-start px-2.5 py-2 rounded-[4px] text-[13px] flex items-baseline gap-2.5 transition-colors cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[var(--color-info)] ${
                           isActive
-                            ? 'bg-[#F5E7E2]/70 text-[#94432E] font-semibold'
-                            : 'text-[#5D6058] hover:bg-[#EAE5DA]/60 hover:text-[#292A26]'
+                            ? 'bg-[var(--color-primary-soft)]/70 text-[var(--color-primary)] font-semibold'
+                            : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-muted)]/60 hover:text-[var(--color-text-primary)]'
                         }`}
                       >
                         <span
@@ -272,8 +203,8 @@ export function AppliedGuidePage() {
             </nav>
 
             {/* Academic Study Path Card */}
-            <div className="rounded-[8px] bg-[#EAE5DA] border border-[#D5CEC0] p-4 space-y-3">
-              <div className="text-[12px] font-semibold text-[#292A26]">
+            <div className="rounded-[8px] bg-[var(--color-surface-muted)] border border-[var(--color-border)] p-4 space-y-3">
+              <div className="text-[12px] font-semibold text-[var(--color-text-primary)]">
                 {isRtl ? 'مسار الدراسة الأكاديمية' : 'Academic Study Path'}
               </div>
               <ol className="space-y-2">
@@ -282,10 +213,10 @@ export function AppliedGuidePage() {
                     <button
                       type="button"
                       onClick={() => navigate(step.route)}
-                      className={`w-full text-start flex items-center gap-2.5 text-[12.5px] py-1 px-1.5 rounded-[4px] transition-colors cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#496878] ${
+                      className={`w-full text-start flex items-center gap-2.5 text-[12.5px] py-1 px-1.5 rounded-[4px] transition-colors cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[var(--color-info)] ${
                         step.isCurrent
-                          ? 'text-[#94432E] font-semibold'
-                          : 'text-[#5D6058] hover:text-[#292A26]'
+                          ? 'text-[var(--color-primary)] font-semibold'
+                          : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
                       }`}
                     >
                       <span
@@ -294,7 +225,7 @@ export function AppliedGuidePage() {
                       >
                         {step.number}
                       </span>
-                      <span aria-hidden="true" className="text-[#686A62]">
+                      <span aria-hidden="true" className="text-[var(--color-text-muted)]">
                         ·
                       </span>
                       <span>{step.label}</span>
@@ -307,147 +238,51 @@ export function AppliedGuidePage() {
 
           {/* Main Content Column */}
           <div className="min-w-0 w-full flex-1 space-y-12 max-w-[1060px]">
-            {/* Section 01 — Methodological Contrast */}
-            <section
+            <div
               id="applied-section-contrasts"
-              aria-labelledby="applied-heading-contrasts"
-              className="scroll-mt-[140px] space-y-6"
+              className="scroll-mt-[140px] space-y-3"
             >
-              <div className="space-y-1.5 max-w-[68ch]">
-                <span
-                  dir="ltr"
-                  className="block tds-font-mono tds-tabular-nums text-[12px] font-semibold tracking-[0.06em] text-[#94432E]"
-                >
-                  01
-                </span>
-                <h2
-                  id="applied-heading-contrasts"
-                  className="tds-font-display tds-type-h2 text-[#292A26]"
-                >
-                  {isRtl
-                    ? 'التمييز المنهجي: الكتابة النظرية المُقنّعة مقابل التحليل التطبيقي الإجرائي'
-                    : 'Methodological Contrast: Past-Tense Theory vs. Operational Applied Analysis'}
-                </h2>
-                <p className={`text-[15px] ${proseLeadClass} text-[#5D6058]`}>
-                  {isRtl
-                    ? 'أربعة نماذج توضيحية تقارن بين الصياغة الشائعة غير المقبولة أكاديمياً والصياغة التطبيقية القائمة على القياس الفعلي:'
-                    : 'Four concrete side-by-side contrasts comparing common non-empirical drafts against rigorous operational analysis:'}
-                </p>
-              </div>
+              <DraftTransformerCard contrasts={guide.contrasts} />
+              <p className="px-1 text-[13px] text-[var(--color-text-secondary)]">
+                {isRtl
+                  ? 'أرقام النماذج افتراضية؛ الغرض منها إظهار شكل الصياغة الجيدة.'
+                  : 'Figures in the sample drafts are invented; they show the shape of good reporting.'}
+              </p>
+            </div>
 
-              <div className="space-y-6">
-                {guide.contrasts.map((pair) => (
-                  <article
-                    key={pair.id}
-                    className="rounded-[8px] bg-[#FBF9F4] border border-[#D5CEC0] p-4 sm:p-5 space-y-4 shadow-[var(--shadow-card)]"
-                  >
-                    <h3 className="tds-font-display text-[17px] font-semibold text-[#292A26]">
-                      {pair.stage[language]}
-                    </h3>
-
-                    <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
-                      {/* Flawed Theoretical Draft */}
-                      <div className="rounded-[6px] bg-[#F5E7E2]/55 border border-[#D9B7AC] p-4 sm:p-5 space-y-2.5 flex flex-col justify-between">
-                        <div className="space-y-2.5">
-                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] bg-[#F5E7E2] border border-[#D9B7AC] text-[12px] font-semibold text-[#A43C32]">
-                            {isRtl
-                              ? '✗ تكرار نظري بصيغة الماضي'
-                              : '✗ Past-Tense Theoretical Repetition'}
-                          </span>
-                          <p
-                            className={`text-[14.5px] ${proseLeadClass} text-[#292A26]`}
-                          >
-                            <BidiInlineText
-                              text={pair.flawedTheoreticalDraft[language]}
-                              isRtl={isRtl}
-                            />
-                          </p>
-                        </div>
-                        <p className="text-[12.5px] leading-[1.6] text-[#A43C32] pt-2 border-t border-[#D9B7AC]/70">
-                          <BidiInlineText
-                            text={pair.flawedReason[language]}
-                            isRtl={isRtl}
-                          />
-                        </p>
-                      </div>
-
-                      {/* Sound Applied Draft */}
-                      <div className="rounded-[6px] bg-[#E2E8DA]/55 border border-[#5E6C52]/40 p-4 sm:p-5 space-y-2.5 flex flex-col justify-between">
-                        <div className="space-y-2.5">
-                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] bg-[#E2E8DA] border border-[#5E6C52]/40 text-[12px] font-semibold text-[#5E6C52]">
-                            {isRtl
-                              ? '✓ صياغة تطبيقية إجرائية'
-                              : '✓ Operational Applied Analysis'}
-                          </span>
-                          <p
-                            className={`text-[14.5px] ${proseLeadClass} text-[#292A26]`}
-                          >
-                            <BidiInlineText
-                              text={pair.soundAppliedDraft[language]}
-                              isRtl={isRtl}
-                            />
-                          </p>
-                        </div>
-                        <p className="text-[12.5px] leading-[1.6] text-[#5E6C52] font-medium pt-2 border-t border-[#5E6C52]/25">
-                          <BidiInlineText
-                            text={pair.appliedReason[language]}
-                            isRtl={isRtl}
-                          />
-                        </p>
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </section>
-
-            {/* Section 02 — Operationalization Matrix */}
-            <section
+            <div
               id="applied-section-matrix"
-              aria-labelledby="applied-heading-matrix"
-              className="scroll-mt-[140px] pt-8 border-t border-[#E2DCCE] space-y-5"
+              className="scroll-mt-[140px] space-y-3"
             >
-              <div className="space-y-1.5 max-w-[68ch]">
-                <span
-                  dir="ltr"
-                  className="block tds-font-mono tds-tabular-nums text-[12px] font-semibold tracking-[0.06em] text-[#94432E]"
-                >
-                  02
-                </span>
-                <h2
-                  id="applied-heading-matrix"
-                  className="tds-font-display tds-type-h2 text-[#292A26]"
-                >
+              <OperationalizationInspector
+                rows={guide.operationalizationMatrix}
+                phenomenonId={phenomenonId}
+              />
+              <details className="group">
+                <summary className="min-h-11 cursor-pointer rounded-[4px] px-1 py-2.5 text-[14px] font-medium text-[var(--color-secondary)] hover:text-[var(--color-primary)]">
                   {isRtl
-                    ? 'مصفوفة التحويل الإجرائي للمفاهيم'
-                    : 'Concept Operationalization Matrix'}
-                </h2>
-                <p className={`text-[15px] ${proseLeadClass} text-[#5D6058]`}>
-                  {isRtl
-                    ? 'تحوّل هذه المصفوفة كل مفهومٍ نظري إلى تعريفٍ إجرائي ومؤشرات رقمية قابلة للرصد داخل العينة، مع ربطها بمصادرها العلمية:'
-                    : 'This matrix translates each theoretical construct into an operational definition, measurable digital indicators, and collection instruments:'}
-                </p>
-              </div>
-
-              <div className="w-full max-w-full overflow-x-auto rounded-[8px] bg-[#FBF9F4] border border-[#D5CEC0] shadow-[var(--shadow-card)]">
+                    ? 'عرض المصفوفة كاملة في جدول واحد'
+                    : 'Show the whole matrix as one table'}
+                </summary>
+              <div className="w-full max-w-full overflow-x-auto rounded-[8px] bg-[var(--color-surface)] border border-[var(--color-border)] shadow-[var(--shadow-card)]">
                 <table className="w-full min-w-[720px] text-start border-collapse">
                   <thead>
-                    <tr className="bg-[#EAE5DA] border-b border-[#D5CEC0]">
+                    <tr className="bg-[var(--color-surface-muted)] border-b border-[var(--color-border)]">
                       <th
                         scope="col"
-                        className="p-4 text-[13px] font-semibold text-[#292A26] text-start w-[24%]"
+                        className="p-4 text-[13px] font-semibold text-[var(--color-text-primary)] text-start w-[24%]"
                       >
                         {isRtl ? 'المفهوم النظري' : 'Theoretical Concept'}
                       </th>
                       <th
                         scope="col"
-                        className="p-4 text-[13px] font-semibold text-[#292A26] text-start w-[28%] border-s border-[#D5CEC0]"
+                        className="p-4 text-[13px] font-semibold text-[var(--color-text-primary)] text-start w-[28%] border-s border-[var(--color-border)]"
                       >
                         {isRtl ? 'التعريف الإجرائي' : 'Operational Definition'}
                       </th>
                       <th
                         scope="col"
-                        className="p-4 text-[13px] font-semibold text-[#94432E] text-start w-[25%] border-s border-[#D5CEC0]"
+                        className="p-4 text-[13px] font-semibold text-[var(--color-primary)] text-start w-[25%] border-s border-[var(--color-border)]"
                       >
                         {isRtl
                           ? 'مؤشرات القياس الرقمية'
@@ -455,7 +290,7 @@ export function AppliedGuidePage() {
                       </th>
                       <th
                         scope="col"
-                        className="p-4 text-[13px] font-semibold text-[#5E6C52] text-start w-[23%] border-s border-[#D5CEC0]"
+                        className="p-4 text-[13px] font-semibold text-[var(--color-secondary)] text-start w-[23%] border-s border-[var(--color-border)]"
                       >
                         {isRtl
                           ? 'أداة الجمع والتحليل'
@@ -463,11 +298,11 @@ export function AppliedGuidePage() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2DCCE]">
+                  <tbody className="divide-y divide-[var(--color-divider)]">
                     {guide.operationalizationMatrix.map((row) => (
                       <tr key={row.id} className="align-top">
                         <td className="p-4 space-y-1.5">
-                          <div className="text-[14px] font-semibold text-[#292A26] leading-[1.55]">
+                          <div className="text-[14px] font-semibold text-[var(--color-text-primary)] leading-[1.55]">
                             <BidiInlineText
                               text={row.concept[language]}
                               isRtl={isRtl}
@@ -479,25 +314,25 @@ export function AppliedGuidePage() {
                                 <FootnoteCitation
                                   key={refId}
                                   refId={refId}
-                                  phenomenonId="majority-illusion"
+                                  phenomenonId={phenomenonId}
                                 />
                               ))}
                             </div>
                           )}
                         </td>
-                        <td className="p-4 border-s border-[#E2DCCE] text-[13.5px] leading-[1.65] text-[#292A26]">
+                        <td className="p-4 border-s border-[var(--color-divider)] text-[13.5px] leading-[1.65] text-[var(--color-text-primary)]">
                           <BidiInlineText
                             text={row.operationalDefinition[language]}
                             isRtl={isRtl}
                           />
                         </td>
-                        <td className="p-4 border-s border-[#E2DCCE] text-[13.5px] leading-[1.65] text-[#5D6058]">
+                        <td className="p-4 border-s border-[var(--color-divider)] text-[13.5px] leading-[1.65] text-[var(--color-text-secondary)]">
                           <BidiInlineText
                             text={row.measurableIndicators[language]}
                             isRtl={isRtl}
                           />
                         </td>
-                        <td className="p-4 border-s border-[#E2DCCE] text-[13.5px] leading-[1.65] text-[#5D6058]">
+                        <td className="p-4 border-s border-[var(--color-divider)] text-[13.5px] leading-[1.65] text-[var(--color-text-secondary)]">
                           <BidiInlineText
                             text={row.collectionMethod[language]}
                             isRtl={isRtl}
@@ -508,159 +343,41 @@ export function AppliedGuidePage() {
                   </tbody>
                 </table>
               </div>
-            </section>
+              </details>
+            </div>
 
-            {/* Section 03 — Worked Applied Case Study */}
-            <section
-              id="applied-section-case-study"
-              aria-labelledby="applied-heading-case-study"
-              className="scroll-mt-[140px] pt-8 border-t border-[#E2DCCE] space-y-5"
-            >
-              <div className="space-y-1.5 max-w-[68ch]">
-                <span
-                  dir="ltr"
-                  className="block tds-font-mono tds-tabular-nums text-[12px] font-semibold tracking-[0.06em] text-[#94432E]"
-                >
-                  03
-                </span>
-                <h2
-                  id="applied-heading-case-study"
-                  className="tds-font-display tds-type-h2 text-[#292A26]"
-                >
-                  {isRtl
-                    ? 'دراسة الحالة التطبيقية النموذجية'
-                    : 'Worked Applied Case Study'}
-                </h2>
-              </div>
+            <div id="applied-section-case-study" className="scroll-mt-[140px]">
+              <InteractiveCaseStepper
+                caseStudy={guide.caseStudy}
+                onSimulateCase={handleSimulateCase}
+                phenomenonId={phenomenonId}
+              />
+            </div>
 
-              <div className="rounded-[8px] bg-[#FBF9F4] border border-[#D5CEC0] shadow-[var(--shadow-card)] overflow-hidden">
-                {/* Case Study Header */}
-                <div className="p-5 sm:p-7 border-b border-[#E2DCCE] space-y-3">
-                  <h3 className="tds-font-display text-[20px] sm:text-[22px] font-semibold text-[#292A26]">
-                    {guide.caseStudy.title[language]}
-                  </h3>
-                  <p className="text-[13px] leading-[1.65] text-[#5D6058] bg-[#EAE5DA]/65 border border-[#D5CEC0] rounded-[4px] px-3.5 py-2.5 max-w-[68ch]">
-                    {guide.caseStudy.contextNote[language]}
-                  </p>
-                </div>
+            <div id="applied-section-worksheet" className="scroll-mt-[140px]">
+              <ThesisWorksheet
+                phenomenonId={phenomenonId}
+                worksheet={guide.worksheet}
+              />
+            </div>
 
-                {/* 5 Concrete Thesis Blueprint Steps */}
-                <div className="divide-y divide-[#E2DCCE]">
-                  {guide.caseStudy.steps.map((step) => (
-                    <div key={step.stepNumber} className="p-5 sm:p-7 space-y-3">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <div className="flex items-baseline gap-2.5">
-                          <span
-                            dir="ltr"
-                            className="inline-flex items-center justify-center px-2 py-0.5 rounded-[2px] bg-[#F5E7E2] border border-[#D9B7AC] tds-font-mono tds-tabular-nums text-[12px] font-semibold text-[#94432E] shrink-0"
-                          >
-                            {step.stepNumber}
-                          </span>
-                          <h4 className="tds-font-display text-[17px] sm:text-[18px] font-semibold text-[#292A26]">
-                            {step.title[language]}
-                          </h4>
-                        </div>
-
-                        {step.referenceIds && step.referenceIds.length > 0 && (
-                          <div className="flex items-center gap-0.5">
-                            {step.referenceIds.map((refId) => (
-                              <FootnoteCitation
-                                key={refId}
-                                refId={refId}
-                                phenomenonId="majority-illusion"
-                              />
-                            ))}
-                          </div>
-                        )}
-                      </div>
-
-                      <p
-                        className={`text-[15px] ${proseLeadClass} text-[#292A26] max-w-[68ch]`}
-                      >
-                        <BidiInlineText
-                          text={step.content[language]}
-                          isRtl={isRtl}
-                        />
-                      </p>
-
-                      {step.exampleBox && (
-                        <div className="bg-[#EAE5DA]/60 border-s-2 border-[#A87528] rounded-e-[4px] px-4 py-3 max-w-[68ch]">
-                          <p
-                            className={`text-[14px] ${proseLeadClass} text-[#292A26]`}
-                          >
-                            <BidiInlineText
-                              text={step.exampleBox[language]}
-                              isRtl={isRtl}
-                            />
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-
-                {/* Live Lab Bridge Action Strip */}
-                <div className="bg-[#EAE5DA] border-t border-[#D5CEC0] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                  <p className="text-[14.5px] leading-[1.65] font-medium text-[#292A26] max-w-[60ch]">
-                    {isRtl ? (
-                      <>
-                        شاهد كيف تتحقق أرقام دراسة الحالة هذه (
-                        <bdi dir="ltr" className="inline-block tds-font-mono">
-                          10%
-                        </bdi>{' '}
-                        قادة رأي ←{' '}
-                        <bdi dir="ltr" className="inline-block tds-font-mono">
-                          68%
-                        </bdi>{' '}
-                        وهم أغلبية) مباشرة داخل الشبكة التفاعلية:
-                      </>
-                    ) : (
-                      'See these exact case-study proportions (10% opinion leaders → 68% majority illusion) live inside the network simulation:'
-                    )}
-                  </p>
-
-                  <button
-                    type="button"
-                    onClick={handleSimulateCase}
-                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-[4px] bg-[#94432E] hover:bg-[#7F3929] active:bg-[#6E3023] text-[#FFFCF6] text-[14px] font-medium transition-colors cursor-pointer shrink-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#496878]"
-                  >
-                    <FlaskConical
-                      size={17}
-                      strokeWidth={1.75}
-                      aria-hidden="true"
-                    />
-                    <span>
-                      {isRtl
-                        ? 'طبّق معطيات الحالة في المختبر التفاعلي'
-                        : 'Simulate This Case in the Interactive Lab'}
-                    </span>
-                    <ForwardArrow
-                      size={16}
-                      strokeWidth={1.75}
-                      aria-hidden="true"
-                    />
-                  </button>
-                </div>
-              </div>
-            </section>
-
-            {/* Section 04 — Interactive Self-Check Checklist */}
+            {/* Section 05 — Interactive Self-Check Checklist */}
             <section
               id="applied-section-checklist"
               aria-labelledby="applied-heading-checklist"
-              className="scroll-mt-[140px] pt-8 border-t border-[#E2DCCE] space-y-5"
+              className="scroll-mt-[140px] pt-8 border-t border-[var(--color-divider)] space-y-5"
             >
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 max-w-[68ch]">
                 <div className="space-y-1.5">
                   <span
                     dir="ltr"
-                    className="block tds-font-mono tds-tabular-nums text-[12px] font-semibold tracking-[0.06em] text-[#94432E]"
+                    className="block tds-font-mono tds-tabular-nums text-[12px] font-semibold tracking-[0.06em] text-[var(--color-primary)]"
                   >
-                    04
+                    05
                   </span>
                   <h2
                     id="applied-heading-checklist"
-                    className="tds-font-display tds-type-h2 text-[#292A26]"
+                    className="tds-font-display tds-type-h2 text-[var(--color-text-primary)]"
                   >
                     {isRtl
                       ? 'قائمة التحقق الذاتي قبل تسليم الجانب التطبيقي'
@@ -671,9 +388,9 @@ export function AppliedGuidePage() {
                 <div
                   dir="ltr"
                   aria-live="polite"
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[4px] bg-[#EAE5DA] border border-[#D5CEC0] tds-font-mono tds-tabular-nums text-[13px] font-semibold text-[#292A26] self-start sm:self-auto shrink-0"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[4px] bg-[var(--color-surface-muted)] border border-[var(--color-border)] tds-font-mono tds-tabular-nums text-[13px] font-semibold text-[var(--color-text-primary)] self-start sm:self-auto shrink-0"
                 >
-                  <span className={isChecklistComplete ? 'text-[#5E6C52]' : 'text-[#94432E]'}>
+                  <span className={isChecklistComplete ? 'text-[var(--color-secondary)]' : 'text-[var(--color-primary)]'}>
                     {checkedCount} / {totalChecklist}
                   </span>
                 </div>
@@ -687,8 +404,8 @@ export function AppliedGuidePage() {
                       key={item.id}
                       className={`flex items-start gap-3.5 min-h-[48px] p-4 rounded-[6px] border transition-colors cursor-pointer select-none ${
                         isChecked
-                          ? 'bg-[#E2E8DA]/55 border-[#5E6C52]/50'
-                          : 'bg-[#FBF9F4] border-[#D5CEC0] hover:bg-[#EAE5DA]/40'
+                          ? 'bg-[var(--color-secondary-soft)]/55 border-[var(--color-secondary)]/50'
+                          : 'bg-[var(--color-surface)] border-[var(--color-border)] hover:bg-[var(--color-surface-muted)]/40'
                       }`}
                     >
                       <span className="relative flex items-center justify-center w-5 h-5 mt-0.5 shrink-0">
@@ -700,10 +417,10 @@ export function AppliedGuidePage() {
                         />
                         <span
                           aria-hidden="true"
-                          className={`w-5 h-5 rounded-[3px] border flex items-center justify-center transition-colors peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-[#496878] peer-focus-visible:outline-offset-2 ${
+                          className={`w-5 h-5 rounded-[3px] border flex items-center justify-center transition-colors peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-[var(--color-info)] peer-focus-visible:outline-offset-2 ${
                             isChecked
-                              ? 'bg-[#5E6C52] border-[#5E6C52] text-[#FFFCF6]'
-                              : 'bg-[#FFFCF6] border-[#D5CEC0] text-transparent'
+                              ? 'bg-[var(--color-secondary)] border-[var(--color-secondary)] text-[var(--color-text-inverted)]'
+                              : 'bg-[var(--color-surface)] border-[var(--color-border)] text-transparent'
                           }`}
                         >
                           <Check size={14} strokeWidth={2.25} />
@@ -711,13 +428,13 @@ export function AppliedGuidePage() {
                       </span>
 
                       <span className="space-y-1 min-w-0">
-                        <span className="block text-[15px] font-semibold leading-[1.55] text-[#292A26]">
+                        <span className="block text-[15px] font-semibold leading-[1.55] text-[var(--color-text-primary)]">
                           <BidiInlineText
                             text={item.criterion[language]}
                             isRtl={isRtl}
                           />
                         </span>
-                        <span className="block text-[13px] leading-[1.6] text-[#5D6058]">
+                        <span className="block text-[13px] leading-[1.6] text-[var(--color-text-secondary)]">
                           <BidiInlineText
                             text={item.explanation[language]}
                             isRtl={isRtl}
@@ -733,18 +450,18 @@ export function AppliedGuidePage() {
                 <div
                   role="status"
                   aria-live="polite"
-                  className="max-w-[68ch] rounded-[6px] bg-[#E2E8DA] border border-[#5E6C52]/50 p-4 flex items-center gap-3 text-[14.5px] font-medium text-[#292A26]"
+                  className="max-w-[68ch] rounded-[6px] bg-[var(--color-secondary-soft)] border border-[var(--color-secondary)]/50 p-4 flex items-center gap-3 text-[14.5px] font-medium text-[var(--color-text-primary)]"
                 >
                   <Check
                     size={18}
                     strokeWidth={2}
                     aria-hidden="true"
-                    className="text-[#5E6C52] shrink-0"
+                    className="text-[var(--color-secondary)] shrink-0"
                   />
                   <span>
                     {isRtl
-                      ? 'فصلك التطبيقي مستوفٍ للمعايير الإجرائية الأساسية وجاهز للمراجعة الأكاديمية.'
-                      : 'Your applied chapter meets core operational standards and is ready for academic review.'}
+                      ? 'غطّيت المعايير الإجرائية الأساسية. الخطوة التالية: اعرض الفصل على مشرفك.'
+                      : 'You have covered the core operational criteria. Next step: show the chapter to your supervisor.'}
                   </span>
                 </div>
               )}
@@ -753,15 +470,15 @@ export function AppliedGuidePage() {
             {/* Bottom Handoff Card */}
             <section
               aria-labelledby="applied-handoff-heading"
-              className="rounded-[8px] bg-[#FBF9F4] border border-[#D5CEC0] p-6 space-y-4 shadow-[var(--shadow-card)] max-w-[68ch]"
+              className="rounded-[8px] bg-[var(--color-surface)] border border-[var(--color-border)] p-6 space-y-4 shadow-[var(--shadow-card)] max-w-[68ch]"
             >
               <div className="space-y-1.5">
-                <p className="tds-font-mono text-[12px] font-semibold tracking-[0.06em] text-[#94432E] uppercase text-start">
+                <p className="tds-font-mono text-[12px] font-semibold tracking-[0.06em] text-[var(--color-primary)] uppercase text-start">
                   {isRtl ? 'المراجع والخطوات التالية' : 'SOURCES & NEXT STEPS'}
                 </p>
                 <h2
                   id="applied-handoff-heading"
-                  className="tds-font-display text-[21px] font-semibold text-[#292A26]"
+                  className="tds-font-display text-[21px] font-semibold text-[var(--color-text-primary)]"
                 >
                   {isRtl
                     ? 'استكمل التوثيق المرجعي أو راجع التأصيل النظري'
@@ -774,10 +491,10 @@ export function AppliedGuidePage() {
                   type="button"
                   onClick={() =>
                     navigate('references', {
-                      referencesFilter: { phenomenon: 'majority-illusion' },
+                      referencesFilter: { phenomenon: phenomenonId },
                     })
                   }
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-[4px] bg-[#94432E] hover:bg-[#7F3929] active:bg-[#6E3023] text-[#FFFCF6] text-[15px] font-medium transition-colors cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#496878]"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-[4px] bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] active:bg-[var(--color-primary-active)] text-[var(--color-text-inverted)] text-[15px] font-medium transition-colors cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[var(--color-info)]"
                 >
                   <BookOpen size={17} strokeWidth={1.75} aria-hidden="true" />
                   <span className="tds-tabular-nums">
@@ -794,13 +511,13 @@ export function AppliedGuidePage() {
 
                 <button
                   type="button"
-                  onClick={() => navigate('exp01-theory')}
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-[4px] border border-[#5E6C52] text-[#5E6C52] hover:bg-[#E2E8DA] active:bg-[#D4DDCE] bg-transparent text-[15px] font-medium transition-colors cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#496878]"
+                  onClick={() => navigate(getPillarRoute(experiment, 'theory'))}
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-[4px] border border-[var(--color-secondary)] text-[var(--color-secondary)] hover:bg-[var(--color-secondary-soft)] active:bg-[var(--color-secondary-active)] bg-transparent text-[15px] font-medium transition-colors cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[var(--color-info)]"
                 >
                   <span>
                     {isRtl
-                      ? 'العودة إلى 01 · التأصيل النظري'
-                      : 'Back to 01 · Theoretical Framework'}
+                      ? `العودة إلى ${experiment.number}.1 · التأصيل النظري`
+                      : `Back to ${experiment.number}.1 · Theoretical Framework`}
                   </span>
                 </button>
               </div>

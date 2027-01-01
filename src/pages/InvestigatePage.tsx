@@ -574,7 +574,7 @@ export function InvestigatePage() {
                 <button
                   type="button"
                   onClick={handlePinSnapshotA}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-[var(--radius-button)] text-[13px] font-medium border border-[#5E6C52] text-[#5E6C52] bg-transparent hover:bg-[#E2E8DA] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-[var(--radius-button)] text-[13px] font-medium border border-[var(--color-secondary)] text-[var(--color-secondary)] bg-transparent hover:bg-[var(--color-secondary-soft)] transition-colors cursor-pointer"
                 >
                   <Pin size={16} strokeWidth={1.75} aria-hidden="true" />
                   <span>{copy.header.pinSnapshotBtn}</span>
@@ -584,7 +584,7 @@ export function InvestigatePage() {
                   <button
                     type="button"
                     onClick={handlePinSnapshotA}
-                    className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 rounded-[var(--radius-button)] text-[13px] font-medium border border-[#5E6C52] text-[#5E6C52] bg-transparent hover:bg-[#E2E8DA] transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 rounded-[var(--radius-button)] text-[13px] font-medium border border-[var(--color-secondary)] text-[var(--color-secondary)] bg-transparent hover:bg-[var(--color-secondary-soft)] transition-colors cursor-pointer"
                   >
                     <RefreshCw size={15} strokeWidth={1.75} aria-hidden="true" />
                     <span>{copy.header.updateSnapshotBtn}</span>
@@ -592,7 +592,7 @@ export function InvestigatePage() {
                   <button
                     type="button"
                     onClick={() => setSnapshotA(null)}
-                    className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 rounded-[var(--radius-button)] text-[13px] font-medium bg-[#F5E7E2] text-[#A43C32] border border-[#D9B7AC] hover:bg-[#ebd4cc] transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 rounded-[var(--radius-button)] text-[13px] font-medium bg-[var(--color-primary-soft)] text-[var(--color-error)] border border-[var(--color-primary-line)] hover:bg-[var(--color-primary-line)] transition-colors cursor-pointer"
                   >
                     <PinOff size={15} strokeWidth={1.75} aria-hidden="true" />
                     <span>{copy.header.unpinSnapshotBtn}</span>
@@ -604,8 +604,8 @@ export function InvestigatePage() {
                 type="button"
                 aria-expanded={isLabGuideOpen}
                 onClick={() => setIsLabGuideOpen((prev) => !prev)}
-                className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-[4px] text-[13px] font-medium border border-[#5E6C52] text-[#5E6C52] hover:bg-[#E2E8DA] transition-colors cursor-pointer ${
-                  isLabGuideOpen ? 'bg-[#E2E8DA]' : 'bg-transparent'
+                className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-[4px] text-[13px] font-medium border border-[var(--color-secondary)] text-[var(--color-secondary)] hover:bg-[var(--color-secondary-soft)] transition-colors cursor-pointer ${
+                  isLabGuideOpen ? 'bg-[var(--color-secondary-soft)]' : 'bg-transparent'
                 }`}
               >
                 <BookOpen size={17} strokeWidth={1.75} aria-hidden="true" />

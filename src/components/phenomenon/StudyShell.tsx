@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { BookOpen } from 'lucide-react';
 import { usePlatform } from '../../context/PlatformContext';
 import { getReferencesByPhenomenon } from '../../data/references';
@@ -12,6 +12,22 @@ interface StudyShellProps {
 export function StudyShell({ children, experiment }: StudyShellProps) {
   const { language, currentRoute, navigate, isInstructorMode } = usePlatform();
   const refCount = getReferencesByPhenomenon(experiment.id).length;
+
+  const strip = useRef<HTMLElement>(null);
+
+  // On a phone the strip scrolls sideways; keep the current pillar in view.
+  // Waits a frame so the page direction for this language is already applied.
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      const nav = strip.current;
+      const tab = nav?.querySelector('[aria-current="page"]');
+      if (!nav || !tab) return;
+      const outer = nav.getBoundingClientRect();
+      const inner = tab.getBoundingClientRect();
+      nav.scrollLeft += inner.left + inner.width / 2 - (outer.left + outer.width / 2);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [currentRoute, language, isInstructorMode]);
 
   if (isInstructorMode) {
     return <>{children}</>;
@@ -37,16 +53,17 @@ export function StudyShell({ children, experiment }: StudyShellProps) {
           </div>
 
           <nav
+            ref={strip}
             aria-label={language === 'ar' ? 'أقسام الدراسة' : 'Study sections'}
             className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {experiment.pillars.map((pillar, index) => {
               const isActive =
-                pillar.id === 'lab'
-                  ? experiment.labStages.some(
-                      (stage) => stage.route === currentRoute,
-                    )
-                  : pillar.route === currentRoute;
+                pillar.route === currentRoute ||
+                (pillar.id === 'lab' &&
+                  experiment.labStages.some(
+                    (stage) => stage.route === currentRoute,
+                  ));
               return (
                 <button
                   key={pillar.id}

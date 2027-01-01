@@ -118,7 +118,7 @@ export function SnapshotDiffCard({
         <button
           type="button"
           onClick={onClearSnapshot}
-          className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 rounded-[var(--radius-button)] bg-[#F5E7E2] text-[#A43C32] border border-[#D9B7AC] hover:bg-[#ebd4cc] text-[12px] font-medium transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 rounded-[var(--radius-button)] bg-[var(--color-primary-soft)] text-[var(--color-error)] border border-[var(--color-primary-line)] hover:bg-[var(--color-primary-line)] text-[12px] font-medium transition-colors cursor-pointer"
         >
           <span>{copy.clearBtn}</span>
           <X size={14} strokeWidth={1.75} aria-hidden="true" />

@@ -18,7 +18,7 @@ function toSvg(norm: number, center: number): number {
 
 function PersonSilhouette({ scale = 1 }: { scale?: number }) {
   return (
-    <g transform={`scale(${scale})`} fill="#FFFCF6" aria-hidden="true">
+    <g transform={`scale(${scale})`} fill="var(--color-text-inverted)" aria-hidden="true">
       <circle cx="0" cy="-3.2" r="2.1" />
       <path d="M -3.8 4.4 C -3.8 1.5 -2.2 0.2 0 0.2 C 2.2 0.2 3.8 1.5 3.8 4.4 Z" />
     </g>
@@ -248,7 +248,7 @@ export function DiscoverNetworkStage({ beat }: DiscoverNetworkStageProps) {
                   x="0"
                   y="7.8"
                   textAnchor="middle"
-                  fill="#FFFCF6"
+                  fill="var(--color-text-inverted)"
                   fontSize="5.4"
                   fontWeight="600"
                   fontFamily="var(--font-interface)"

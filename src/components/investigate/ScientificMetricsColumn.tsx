@@ -302,7 +302,7 @@ export function ScientificMetricsColumn({
                   <p className="text-[12px] leading-[1.55] text-[var(--color-text-secondary)]">
                     {item.explanation}
                   </p>
-                  <div className="bg-[#EAE5DA] rounded-[4px] p-2.5 text-[12px] leading-[1.55] text-[#292A26]">
+                  <div className="bg-[var(--color-surface-muted)] rounded-[4px] p-2.5 text-[12px] leading-[1.55] text-[var(--color-text-primary)]">
                     {renderLiveInterpretation(item.id)}
                   </div>
                 </div>

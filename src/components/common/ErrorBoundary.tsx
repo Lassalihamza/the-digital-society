@@ -55,27 +55,27 @@ export class ErrorBoundary extends Component<
     return (
       <div
         dir={isEnglish ? 'ltr' : 'rtl'}
-        className="min-h-screen bg-[#F4F1E8] text-[#292A26] flex items-center justify-center p-4 sm:p-6"
+        className="min-h-screen bg-[var(--color-bg-paper)] text-[var(--color-text-primary)] flex items-center justify-center p-4 sm:p-6"
       >
         <div
           role="alert"
-          className="max-w-[560px] w-full rounded-[8px] bg-[#FBF9F4] border border-[#D5CEC0] p-6 sm:p-8 shadow-[0_2px_6px_rgba(41,42,38,0.05)] space-y-5"
+          className="max-w-[560px] w-full rounded-[8px] bg-[var(--color-surface)] border border-[var(--color-border)] p-6 sm:p-8 shadow-[0_2px_6px_rgba(41,42,38,0.05)] space-y-5"
         >
           <div className="space-y-1.5">
             <p
               dir="ltr"
-              className="tds-font-mono text-[12px] font-semibold tracking-[0.06em] text-[#94432E] uppercase text-start"
+              className="tds-font-mono text-[12px] font-semibold tracking-[0.06em] text-[var(--color-primary)] uppercase text-start"
             >
               THE DIGITAL SOCIETY · RECOVERY NOTICE
             </p>
-            <h1 className="tds-font-display text-[26px] sm:text-[30px] font-semibold leading-[1.25] text-[#292A26]">
+            <h1 className="tds-font-display text-[26px] sm:text-[30px] font-semibold leading-[1.25] text-[var(--color-text-primary)]">
               {isEnglish
                 ? 'Something interrupted this view'
                 : 'حدث خلل غير متوقع أثناء عرض الصفحة'}
             </h1>
           </div>
 
-          <div className="rounded-[4px] bg-[#F5E7E2] border border-[#D9B7AC] text-[#A43C32] p-4 flex items-start gap-3">
+          <div className="rounded-[4px] bg-[var(--color-primary-soft)] border border-[var(--color-primary-line)] text-[var(--color-error)] p-4 flex items-start gap-3">
             <AlertCircle
               size={18}
               strokeWidth={1.75}
@@ -100,7 +100,7 @@ export class ErrorBoundary extends Component<
             <button
               type="button"
               onClick={this.handleReturnHome}
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-[4px] bg-[#94432E] hover:bg-[#7F3929] active:bg-[#6E3023] text-[#FFFCF6] text-[15px] font-medium transition-colors cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#496878]"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-[4px] bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] active:bg-[var(--color-primary-active)] text-[var(--color-text-inverted)] text-[15px] font-medium transition-colors cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[var(--color-info)]"
             >
               <Home size={17} strokeWidth={1.75} aria-hidden="true" />
               <span>
@@ -111,7 +111,7 @@ export class ErrorBoundary extends Component<
             <button
               type="button"
               onClick={this.handleReload}
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-[4px] border border-[#5E6C52] text-[#5E6C52] hover:bg-[#E2E8DA] text-[15px] font-medium transition-colors cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#496878]"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-[4px] border border-[var(--color-secondary)] text-[var(--color-secondary)] hover:bg-[var(--color-secondary-soft)] text-[15px] font-medium transition-colors cursor-pointer focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[var(--color-info)]"
             >
               <RotateCcw size={16} strokeWidth={1.75} aria-hidden="true" />
               <span>{isEnglish ? 'Reload' : 'إعادة التحميل'}</span>

@@ -1,0 +1,325 @@
+/*
+ * Reader preferences. Everything here hangs off data attributes that
+ * PreferencesContext (and the inline script in index.html) set on <html>.
+ * Hue roles stay fixed across themes: terracotta is always Study 01, sage 02,
+ * ochre 03 and blue 04, so a chart never changes meaning with the mood.
+ */
+:root,
+[data-theme] {
+  color-scheme: light;
+  --color-primary-soft: #F5E7E2;
+  --color-primary-line: #D9B7AC;
+  --color-scrim: #292A26;
+  --figure-plum: #7B4B68;
+}
+
+:root {
+  --reading-scale: 1;
+  --reading-leading: 1.7;
+  --font-prose: var(--font-interface);
+}
+
+html[lang="ar"] {
+  --reading-leading: 1.85;
+}
+
+[data-theme="mist"] {
+  --color-bg-paper: #ECF1F3;
+  --color-surface: #F9FBFC;
+  --color-surface-muted: #DEE6EA;
+  --color-border: #C3CFD6;
+  --color-divider: #D2DBE0;
+  --color-text-primary: #1D282E;
+  --color-text-secondary: #43525A;
+  --color-text-muted: #4E5E67;
+  --color-primary: #8F3F2B;
+  --color-secondary: #4B5E41;
+  --color-secondary-soft: #E1EADB;
+  --color-info: #33596C;
+  --color-warning: #7C4F1A;
+  --viz-default-edge: #A9B7BF;
+  --viz-inactive-node: #7E8B92;
+}
+
+[data-theme="grove"] {
+  --color-bg-paper: #EAF0E1;
+  --color-surface: #F8FBF3;
+  --color-surface-muted: #DCE6CF;
+  --color-border: #BFCDAF;
+  --color-divider: #CFDBC1;
+  --color-text-primary: #222B1D;
+  --color-text-secondary: #46523D;
+  --color-text-muted: #4F5B46;
+  --color-primary: #8A3A27;
+  --color-secondary: #465B38;
+  --color-secondary-soft: #DDE9CF;
+  --color-info: #355868;
+  --color-warning: #754A15;
+  --viz-default-edge: #A8B699;
+  --viz-inactive-node: #7D8874;
+}
+
+[data-theme="clay"] {
+  --color-bg-paper: #F8EAE2;
+  --color-surface: #FFF8F3;
+  --color-surface-muted: #F0DCD0;
+  --color-border: #DDBFB0;
+  --color-divider: #E8CFC2;
+  --color-text-primary: #33221C;
+  --color-text-secondary: #5C463D;
+  --color-text-muted: #664F45;
+  --color-primary: #8F3823;
+  --color-primary-soft: #F7DDD2;
+  --color-secondary: #50603F;
+  --color-secondary-soft: #E7EBDA;
+  --color-info: #3D5B6B;
+  --color-warning: #7B4C14;
+  --viz-default-edge: #CDB0A2;
+  --viz-inactive-node: #97837A;
+}
+
+[data-theme="night"] {
+  color-scheme: dark;
+  --color-primary: #E8977C;
+  --color-primary-hover: #F0AC95;
+  --color-primary-active: #F4BBA8;
+  --color-primary-soft: #3A2A29;
+  --color-primary-line: #70493F;
+  --color-secondary: #A9BF97;
+  --color-secondary-soft: #2A332B;
+  --color-secondary-active: #37432F;
+  --color-bg-paper: #15181E;
+  --color-surface: #1E222A;
+  --color-surface-muted: #272C36;
+  --color-border: #3D4451;
+  --color-divider: #323844;
+  --color-text-primary: #EEEADF;
+  --color-text-secondary: #C2BFB5;
+  --color-text-muted: #ABA9A0;
+  --color-text-inverted: #17191E;
+  --color-ochre: #D9A650;
+  --color-success: #8CC09A;
+  --color-warning: #E0AE6B;
+  --color-error: #F09488;
+  --color-error-banner-bg: #3A2623;
+  --color-error-banner-border: #70493F;
+  --color-info: #93BDD2;
+  --color-focus: #F0AC95;
+  --color-disabled-bg: #2B2F38;
+  --color-disabled-text: #A19F96;
+  --color-tooltip-bg: #EEEADF;
+  --color-tooltip-text: #17191E;
+  --color-scrim: #000000;
+  --figure-plum: #CE9DBB;
+  --viz-active-node: #E8977C;
+  --viz-inactive-node: #858893;
+  --viz-local-majority-ring: #D9A650;
+  --viz-default-edge: #4C5362;
+  --viz-highlighted-edge: #A9BF97;
+  --viz-focused-node: #FFD9CC;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.36);
+}
+
+[data-theme="contrast"] {
+  --color-bg-paper: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F1F1ED;
+  --color-border: #5A5A54;
+  --color-divider: #8A8A83;
+  --color-text-primary: #000000;
+  --color-text-secondary: #1F1F1C;
+  --color-text-muted: #33332F;
+  --color-text-inverted: #FFFFFF;
+  --color-primary: #7A2410;
+  --color-primary-hover: #5E1A0A;
+  --color-secondary: #2E4125;
+  --color-info: #14435C;
+  --color-warning: #633A05;
+  --color-ochre: #855400;
+  --viz-active-node: #8E321E;
+  --viz-inactive-node: #5F5C55;
+  --viz-local-majority-ring: #855400;
+  --viz-default-edge: #77736B;
+}
+
+/* Typefaces. The web fonts load only when a reader asks for them. */
+[data-type="book"] {
+  --font-ar-display: "Amiri", "Noto Naskh Arabic", serif;
+  --font-prose: "Source Serif 4", "Amiri", serif;
+}
+
+html[lang="ar"][data-type="book"] {
+  --font-prose: "Amiri", "Source Serif 4", serif;
+  --prose-size-adjust: 1.12;
+}
+
+[data-type="kufi"] {
+  --font-ar-display: "Reem Kufi", "Noto Naskh Arabic", sans-serif;
+  --font-en-editorial: "Bricolage Grotesque", "Source Serif 4", sans-serif;
+}
+
+[data-type="clear"] {
+  --font-ar-display: "Readex Pro", sans-serif;
+  --font-en-editorial: "Readex Pro", sans-serif;
+  --font-interface: "Readex Pro", "IBM Plex Sans Arabic", sans-serif;
+}
+
+[data-spacing="airy"] {
+  --reading-leading: 2.05;
+}
+
+html[lang="ar"][data-spacing="airy"] {
+  --reading-leading: 2.25;
+}
+
+/* Reading size. Chrome and controls keep their size; prose and notes grow. */
+.tds-prose {
+  font-family: var(--font-prose);
+  font-size: calc(16px * var(--reading-scale) * var(--prose-size-adjust, 1));
+  line-height: var(--reading-leading);
+}
+
+@media (min-width: 640px) {
+  .tds-prose {
+    font-size: calc(17px * var(--reading-scale) * var(--prose-size-adjust, 1));
+  }
+}
+
+#main-content .tds-type-body,
+#main-content .tds-type-body-lg {
+  font-size: calc(16px * var(--reading-scale));
+}
+
+@media (min-width: 768px) {
+  #main-content .tds-type-body,
+  #main-content .tds-type-body-lg {
+    font-size: calc(17px * var(--reading-scale));
+  }
+}
+
+#main-content p[class*="text-[13px]"],
+#main-content p[class*="text-[13.5px]"] {
+  font-size: calc(13.5px * var(--reading-scale));
+}
+
+#main-content p[class*="text-[14px]"],
+#main-content p[class*="text-[14.5px]"] {
+  font-size: calc(14.5px * var(--reading-scale));
+}
+
+#main-content p[class*="text-[15px]"] {
+  font-size: calc(15px * var(--reading-scale));
+}
+
+/* Spotlight: the paragraph at reading height stays lit, its neighbours dim. */
+[data-spotlight="on"] .tds-spot {
+  opacity: 0.38;
+  transition: opacity 260ms ease-out;
+}
+
+[data-spotlight="on"] .tds-spot:is([data-lit="true"], :hover, :focus-within) {
+  opacity: 1;
+}
+
+/* Calm motion mirrors prefers-reduced-motion, by choice. */
+html[data-motion="calm"] {
+  scroll-behavior: auto;
+}
+
+html[data-motion="calm"] *,
+html[data-motion="calm"] *::before,
+html[data-motion="calm"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Paper grain reads as dirt on dark and high-contrast grounds. */
+[data-theme="night"] body::before,
+[data-theme="contrast"] body::before {
+  display: none;
+}
+
+/* Glossary terms open in place, inside the sentence that uses them. */
+.tds-term {
+  cursor: pointer;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline dotted var(--color-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.32em;
+}
+
+.tds-term:hover,
+.tds-term[aria-expanded="true"] {
+  color: var(--color-primary);
+  text-decoration-style: solid;
+}
+
+/* Preference sheet */
+.tds-sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: min(66dvh, 620px);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 14px 14px 0 0;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-modal);
+}
+
+.tds-sheet::backdrop {
+  background: color-mix(in srgb, var(--color-scrim) 18%, transparent);
+}
+
+@media (min-width: 768px) {
+  .tds-sheet {
+    inset: 72px auto auto auto;
+    inset-inline-end: max(24px, calc((100vw - var(--container-max)) / 2 + 32px));
+    width: 400px;
+    max-height: calc(100dvh - 96px);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tds-sheet[open] {
+    animation: tds-sheet-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes tds-sheet-in {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+  }
+
+  .tds-pop {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tds-pop 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes tds-pop {
+    from {
+      transform: scale(0.72);
+      opacity: 0;
+    }
+  }
+}
+
+/* Keep the end of the page clear of the floating dock. */
+@media (max-width: 1023px) {
+  body:has([data-reading-dock]) footer.w-full {
+    padding-bottom: 72px;
+  }
+}

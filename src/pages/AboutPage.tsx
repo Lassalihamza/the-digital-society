@@ -2,12 +2,15 @@ import { ArrowLeft, ArrowRight, BookOpen, ExternalLink, Sparkles, User } from 'l
 import { BidiText } from '../components/common/BidiText';
 import { EditorialPageHeader } from '../components/common/EditorialPageHeader';
 import { GitHubIcon, LinkedInIcon } from '../components/common/SocialIcons';
+import { HeroNetworkIllustration } from '../components/home/HeroNetworkIllustration';
 import { usePlatform } from '../context/PlatformContext';
+import { HOMEPAGE_COPY } from '../i18n/homepageCopy';
 import { EDITORIAL_CHROME_COPY } from '../i18n/editorialPagesCopy';
 
 export function AboutPage() {
   const { language, navigate } = usePlatform();
   const copy = EDITORIAL_CHROME_COPY[language].about;
+  const art = HOMEPAGE_COPY[language].hero;
   const isRtl = language === 'ar';
   const StartArrow = isRtl ? ArrowLeft : ArrowRight;
 
@@ -21,6 +24,12 @@ export function AboutPage() {
             title={copy.title}
             subtitle={copy.subtitle}
             isRtl={isRtl}
+          />
+
+          <HeroNetworkIllustration
+            captionLeft={art.captionLeft}
+            captionRight={art.captionRight}
+            ariaLabel={art.diagramAriaLabel}
           />
 
           {/* Section 1: Platform Mission */}
@@ -68,7 +77,7 @@ export function AboutPage() {
                 href="https://www.linkedin.com/in/hamza-lassali"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 text-[14px] font-medium rounded-[4px] border border-[#5E6C52] text-[#5E6C52] hover:bg-[#E2E8DA] transition-colors"
+                className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 text-[14px] font-medium rounded-[4px] border border-[var(--color-secondary)] text-[var(--color-secondary)] hover:bg-[var(--color-secondary-soft)] transition-colors"
               >
                 <LinkedInIcon size={16} className="shrink-0" />
                 <span dir="ltr">{copy.linkedinCta}</span>
@@ -79,7 +88,7 @@ export function AboutPage() {
                 href="https://github.com/Lassalihamza"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 text-[14px] font-medium rounded-[4px] border border-[#5E6C52] text-[#5E6C52] hover:bg-[#E2E8DA] transition-colors"
+                className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 text-[14px] font-medium rounded-[4px] border border-[var(--color-secondary)] text-[var(--color-secondary)] hover:bg-[var(--color-secondary-soft)] transition-colors"
               >
                 <GitHubIcon size={16} className="shrink-0" />
                 <span dir="ltr">{copy.githubCta}</span>
@@ -119,7 +128,7 @@ export function AboutPage() {
           <footer className="pt-6 border-t border-[var(--color-divider)] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3">
             <button
               type="button"
-              onClick={() => navigate('exp01-theory')}
+              onClick={() => navigate('home', { targetId: 'experiments' })}
               className="tds-btn-primary w-full sm:w-auto"
             >
               <span>{copy.startExpCta}</span>

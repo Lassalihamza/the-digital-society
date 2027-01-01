@@ -6,10 +6,17 @@
     <title>THE DIGITAL SOCIETY — تجارب تفاعلية في الإعلام والمجتمع الرقمي</title>
     <meta
       name="description"
-      content="منصة تحريرية تفاعلية لاستكشاف ظواهر الإعلام الرقمي والشبكات الاجتماعية، تبدأ بتجربة وهم الأغلبية (Majority Illusion) المستندة إلى أبحاث محكّمة."
+      content="منصة تحريرية تفاعلية لاستكشاف ظواهر الإعلام الرقمي والشبكات الاجتماعية، في أربع دراسات: وهم الأغلبية، ولولب الصمت، وأثر الحقيقة الوهمية، والانتقاء الخوارزمي."
     />
     <meta name="author" content="Hamza Lassali" />
     <meta name="theme-color" content="#F4F1E8" />
+    <!-- Applies the saved theme before first paint. PreferencesContext owns the rest. -->
+    <script>
+      try {
+        var p = JSON.parse(localStorage.getItem('tds_prefs')) || {};
+        if (/^[a-z]+$/.test(p.theme)) document.documentElement.dataset.theme = p.theme;
+      } catch (e) {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
 
@@ -22,7 +29,7 @@
     />
     <meta
       property="og:description"
-      content="Explore how a 10% minority can appear as a local majority through interactive visual storytelling, simulation, and an academic network lab."
+      content="Four interactive studies of digital media: the Majority Illusion, the Spiral of Silence, the Illusory Truth Effect and Algorithmic Curation."
     />
     <meta property="og:image" content="/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -42,7 +49,7 @@
     />
     <meta
       name="twitter:description"
-      content="Explore how a 10% minority can appear as a local majority through interactive visual storytelling, simulation, and an academic network lab."
+      content="Four interactive studies of digital media: the Majority Illusion, the Spiral of Silence, the Illusory Truth Effect and Algorithmic Curation."
     />
     <meta name="twitter:image" content="/og-image.png" />
 
@@ -60,7 +67,7 @@
           "@type": "Person",
           "name": "Hamza Lassali"
         },
-        "description": "Explore how a 10% minority can appear as a local majority through interactive visual storytelling, simulation, and an academic network lab."
+        "description": "Four interactive studies of digital media: the Majority Illusion, the Spiral of Silence, the Illusory Truth Effect and Algorithmic Curation."
       }
     </script>
 

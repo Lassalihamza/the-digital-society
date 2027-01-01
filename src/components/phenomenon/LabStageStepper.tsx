@@ -36,7 +36,6 @@ export function LabStageStepper({ experiment }: LabStageStepperProps) {
             }`}
           >
             <span
-              dir="ltr"
               className="me-1.5 tds-font-mono tds-tabular-nums text-[12px] text-[var(--color-primary)]"
             >
               0{index + 1}

@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 
 const LTR_TOKEN_REGEX =
-  /(\([A-Za-z0-9][A-Za-z0-9\s/&+\-–<>.,:%]*\)|[A-Za-z][A-Za-z0-9\-–/]*(?:\s+(?:&\s+)?[A-Za-z][A-Za-z0-9\-–/]*)*(?:\s*\(\d{4}\))?|(?:[<>≤≥+\-−]\s*)?\d+(?:[.,]\d+)?%?k?)/g;
+  /(\[[A-Z]+\]|\([A-Za-z0-9α-ω][A-Za-z0-9\s/&+\-–<>.,:%=]*\)|[A-Za-zα-ω]\s=\s\.?\d+|[A-Z][\w-]+(?:,\s[A-Z][\w-]+)+\s&\s[A-Z][\w-]+\s\(\d{4}\)|[A-Za-z][A-Za-z0-9\-–/]*(?:\s+(?:&\s+)?[A-Za-z][A-Za-z0-9\-–/]*)*(?:\s*\(\d{4}\))?|(?:[<>≤≥+\-−]\s*)?\d+(?:[.,]\d+)?%?k?)/g;
 
 interface BidiTextProps {
   text: string;

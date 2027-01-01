@@ -11,11 +11,16 @@
 
 ## Overview
 
-**THE DIGITAL SOCIETY** is a contemporary editorial publication and interactive educational lab designed for university lecturers, Digital Media students, and social network researchers. Rather than presenting communication theories as static articles or cluttered dashboards, each experiment follows a **3-stage progressive learning philosophy**:
+**THE DIGITAL SOCIETY** is a contemporary editorial publication and interactive educational lab designed for university lecturers, Digital Media students, and social network researchers. It contains four connected studies, and each one rests on **three pillars**: a theoretical chapter cited paragraph by paragraph, an interactive lab, and an applied guide that turns the concept into measurable indicators for a real case or thesis.
 
-1. **01 · DISCOVER (`اكتشف`)** — Witness the paradox through a 3-beat interactive visual story with a smooth local-to-global zoom-out reveal.
-2. **02 · EXPLORE (`جرّب`)** — Manipulate the phenomenon hands-on (`Random` vs. `Hubs`), play the **10-Voices Challenge**, and inspect any individual's immediate circle through **POV Mode** and **Exposure Snapshots**.
-3. **03 · INVESTIGATE (`حلّل`)** — Run controlled structural experiments in an academic lab with real-time causal diagnostics, **Maslov–Sneppen assortativity rewiring**, **Monte Carlo distortion curves**, **CSV export**, and a high-contrast **Instructor Mode** built for classroom projectors (`Data Show`).
+| | Study | The lab |
+| --- | --- | --- |
+| 01 | **Majority Illusion** (`وهم الأغلبية`) | Discover → Explore → Investigate on a 100-node network |
+| 02 | **Spiral of Silence** (`لولب الصمت`) | Predict, then watch 140 people speak or go quiet while nobody changes their mind |
+| 03 | **Illusory Truth Effect** (`أثر الحقيقة الوهمية`) | Be the participant: read, judge, compare repeated with new, then get the corrections |
+| 04 | **Algorithmic Curation** (`الانتقاء الخوارزمي`) | Guess a community's opinion from a ranked feed, then see the same posts unranked |
+
+> The models in Studies 02–04 are illustrative. Their parameters were chosen to make each mechanism visible and were not estimated from data.
 
 ---
 
@@ -47,6 +52,8 @@ Let $x_i \in \{0, 1\}$ denote whether node $i$ holds the active opinion, $k_i = 
 
 ## Features
 
+* **References database:** 32 sources with APA copy, RIS export for Zotero, and a visible `[VERIFY]` note wherever a detail needs confirming.
+* **Thesis worksheet:** five fields per study assemble a draft methodology paragraph. Drafts and lab predictions stay in the browser (`tds_notebook`).
 * **Bilingual RTL & LTR Engine:** Instant switching between Arabic (`dir="rtl"`) and English (`dir="ltr"`) while keeping scientific notation, charts, Western numerals (`0–9`), and network geometry strictly unflipped.
 * **Classroom Projection (`Instructor Mode`):** High-contrast palette (`Data Show` ready), enlarged typography, one-click lecture presets, **Hide & Reveal + Classroom Poll** estimator, and curated discussion prompts (`Shift + I`).
 * **Reproducible Research Tools:** Deterministic `Mulberry32` seeded generation, **Snapshot A vs. B** diff comparison, shareable URL state parameters, and **100-node CSV export** for analysis in Excel, Python, or R.
@@ -87,11 +94,13 @@ npm run build
 npm test
 ```
 
-The Vitest suites verify deterministic 100-node graph generation and topology invariants, the strict local-majority threshold, the `SEED-0481` scientific metrics, degree-preserving assortativity rewiring, and finite results for isolated-node and zero-variance edge cases.
+The Vitest suites verify deterministic 100-node graph generation and topology invariants, the strict local-majority threshold, the `SEED-0481` scientific metrics, degree-preserving assortativity rewiring, and finite results for isolated-node and zero-variance edge cases. They also cover the three newer engines, the numbers shown on the home page, the in-chapter figures, text contrast in all six themes, and content integrity: every citation must resolve to a source tagged to its study, in both languages.
 
 ---
 
-## Academic Reference
+## Academic References
+
+The full bibliography is in `src/data/references.ts` and `src/data/referencesExtended.ts`. Study 01 grew from:
 
 * Lerman, K., Yan, X., & Wu, X.-Z. (2016). *The "Majority Illusion" in Social Networks*. **PLOS ONE**, 11(2), e0147617.
 

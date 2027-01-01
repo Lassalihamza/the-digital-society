@@ -1,6 +1,7 @@
 import { ExternalLink } from 'lucide-react';
 import { BidiText } from '../../components/common/BidiText';
 import { GitHubIcon, LinkedInIcon } from '../../components/common/SocialIcons';
+import { EXPERIMENT_LIST, getPillarRoute } from '../../data/experiments';
 import { usePlatform } from '../../context/PlatformContext';
 import { EDITORIAL_CHROME_COPY } from '../../i18n/editorialPagesCopy';
 
@@ -45,7 +46,7 @@ export function GlobalFooter() {
                   href="https://www.linkedin.com/in/hamza-lassali"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 min-h-11 text-[14px] text-[#292A26] hover:text-[#94432E] transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#496878] rounded-[4px]"
+                  className="inline-flex items-center gap-1.5 min-h-11 text-[14px] text-[var(--color-text-primary)] hover:text-[var(--color-primary)] transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[var(--color-info)] rounded-[4px]"
                 >
                   <LinkedInIcon size={16} className="shrink-0" />
                   <span dir="ltr">{copy.linkedinLabel}</span>
@@ -53,14 +54,14 @@ export function GlobalFooter() {
                     size={13}
                     strokeWidth={1.75}
                     aria-hidden="true"
-                    className="text-[#686A62] shrink-0"
+                    className="text-[var(--color-text-muted)] shrink-0"
                   />
                 </a>
                 <a
                   href="https://github.com/Lassalihamza"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 min-h-11 text-[14px] text-[#292A26] hover:text-[#94432E] transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#496878] rounded-[4px]"
+                  className="inline-flex items-center gap-1.5 min-h-11 text-[14px] text-[var(--color-text-primary)] hover:text-[var(--color-primary)] transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[var(--color-info)] rounded-[4px]"
                 >
                   <GitHubIcon size={16} className="shrink-0" />
                   <span dir="ltr">{copy.githubLabel}</span>
@@ -68,62 +69,38 @@ export function GlobalFooter() {
                     size={13}
                     strokeWidth={1.75}
                     aria-hidden="true"
-                    className="text-[#686A62] shrink-0"
+                    className="text-[var(--color-text-muted)] shrink-0"
                   />
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Column 2: Study 01 Academic Pillars */}
+          {/* Column 2: Studies */}
           <div className="space-y-3 min-w-0">
             <h3 className="text-[13px] font-semibold tracking-[0.02em] text-[var(--color-text-primary)]">
               {copy.colExperimentsTitle}
             </h3>
             <ul className="space-y-1.5 text-[14px]">
+              {EXPERIMENT_LIST.map((experiment) => (
+                <li key={experiment.id}>
+                  <button
+                    type="button"
+                    onClick={() => navigate(getPillarRoute(experiment, 'theory'))}
+                    className="min-h-9 text-start text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors cursor-pointer rounded-[var(--radius-button)] py-1"
+                  >
+                    <bdi dir="ltr">{experiment.number}</bdi> ·{' '}
+                    {experiment.title[language]}
+                  </button>
+                </li>
+              ))}
               <li>
                 <button
                   type="button"
-                  onClick={() => navigate('exp01-theory')}
-                  className="text-start text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors cursor-pointer rounded-[var(--radius-button)] py-1"
+                  onClick={() => navigate('references')}
+                  className="min-h-9 text-start text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors cursor-pointer rounded-[var(--radius-button)] py-1"
                 >
-                  <BidiText text={copy.colExperimentsLinks.theory} isRtl={isRtl} />
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => navigate('exp01-discover')}
-                  className="text-start text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors cursor-pointer rounded-[var(--radius-button)] py-1"
-                >
-                  <BidiText text={copy.colExperimentsLinks.discover} isRtl={isRtl} />
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => navigate('exp01-explore')}
-                  className="text-start text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors cursor-pointer rounded-[var(--radius-button)] py-1"
-                >
-                  <BidiText text={copy.colExperimentsLinks.explore} isRtl={isRtl} />
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => navigate('exp01-investigate')}
-                  className="text-start text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors cursor-pointer rounded-[var(--radius-button)] py-1"
-                >
-                  <BidiText text={copy.colExperimentsLinks.investigate} isRtl={isRtl} />
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => navigate('exp01-applied')}
-                  className="text-start text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors cursor-pointer rounded-[var(--radius-button)] py-1"
-                >
-                  <BidiText text={copy.colExperimentsLinks.applied} isRtl={isRtl} />
+                  {EDITORIAL_CHROME_COPY[language].header.navItems.references}
                 </button>
               </li>
               <li>
@@ -132,22 +109,9 @@ export function GlobalFooter() {
                   onClick={() =>
                     navigate('exp01-investigate', { instructorMode: true })
                   }
-                  className="text-start font-medium text-[var(--color-secondary)] hover:text-[var(--color-primary)] transition-colors cursor-pointer rounded-[var(--radius-button)] py-1"
+                  className="min-h-9 text-start font-medium text-[var(--color-secondary)] hover:text-[var(--color-primary)] transition-colors cursor-pointer rounded-[var(--radius-button)] py-1"
                 >
-                  <BidiText text={copy.colExperimentsLinks.instructor} isRtl={isRtl} />
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() =>
-                    navigate('references', {
-                      referencesFilter: { phenomenon: 'majority-illusion' },
-                    })
-                  }
-                  className="text-start text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors cursor-pointer rounded-[var(--radius-button)] py-1"
-                >
-                  {copy.colExperimentsLinks.references}
+                  <BidiText text={copy.instructorLabel} isRtl={isRtl} />
                 </button>
               </li>
             </ul>
@@ -198,9 +162,6 @@ export function GlobalFooter() {
                 >
                   {copy.colInfoLinks.privacy}
                 </button>
-              </li>
-              <li className="pt-2 border-t border-[var(--color-divider)] text-[13px] text-[var(--color-text-muted)]">
-                {copy.upcomingLabel}
               </li>
             </ul>
           </div>

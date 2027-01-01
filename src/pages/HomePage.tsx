@@ -2,15 +2,14 @@ import { ArrowLeft, ArrowRight, FlaskConical } from 'lucide-react';
 import { usePlatform } from '../context/PlatformContext';
 import { HOMEPAGE_COPY } from '../i18n/homepageCopy';
 import type { PageStatus } from '../types/platform';
-import { HeroNetworkIllustration } from '../components/home/HeroNetworkIllustration';
-import {
-  ActiveExperimentCard,
-  UpcomingResearchRoadmap,
-} from '../components/home/ExperimentCard';
+import { WindowHero } from '../components/home/WindowHero';
+import { StudyCard } from '../components/home/ExperimentCard';
+import { RealityLoop } from '../components/home/RealityLoop';
 import { HomepageSkeleton } from '../components/home/HomepageSkeleton';
 import { ErrorBanner } from '../components/common/ErrorBanner';
 import { BidiText } from '../components/common/BidiText';
-import { EXPERIMENTS } from '../data/experiments';
+import { useNotebook } from '../context/NotebookContext';
+import { EXPERIMENT_LIST, getExperimentByRoute } from '../data/experiments';
 
 interface HomePageProps {
   status: PageStatus;
@@ -19,8 +18,9 @@ interface HomePageProps {
 
 export function HomePage({ status, onRetry }: HomePageProps) {
   const { language, navigate } = usePlatform();
+  const { lastRoute } = useNotebook();
+  const resume = lastRoute ? getExperimentByRoute(lastRoute) : undefined;
   const copy = HOMEPAGE_COPY[language];
-  const experiment = EXPERIMENTS['majority-illusion'];
   const StartArrow = language === 'ar' ? ArrowLeft : ArrowRight;
 
   if (status === 'loading') {
@@ -51,6 +51,10 @@ export function HomePage({ status, onRetry }: HomePageProps) {
             </p>
           </div>
 
+          <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2">
+            <WindowHero />
+          </div>
+
           <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:col-span-7 lg:col-start-1 lg:row-start-2">
             <button
               type="button"
@@ -63,20 +67,23 @@ export function HomePage({ status, onRetry }: HomePageProps) {
 
             <button
               type="button"
-              onClick={() => navigate('exp01-discover')}
+              onClick={() => navigate('exp03-lab')}
               className="tds-btn-secondary"
             >
               <FlaskConical size={18} strokeWidth={1.75} aria-hidden="true" />
               <span>{copy.hero.secondaryCta}</span>
             </button>
-          </div>
 
-          <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2">
-            <HeroNetworkIllustration
-              captionLeft={copy.hero.captionLeft}
-              captionRight={copy.hero.captionRight}
-              ariaLabel={copy.hero.diagramAriaLabel}
-            />
+            {resume && lastRoute && (
+              <button
+                type="button"
+                onClick={() => navigate(lastRoute)}
+                className="min-h-11 cursor-pointer text-start text-[15px] font-medium text-[var(--color-text-primary)] underline underline-offset-4 hover:text-[var(--color-primary)] sm:w-full"
+              >
+                {language === 'ar' ? 'تابع من حيث توقفت: ' : 'Pick up where you left off: '}
+                {resume.title[language]}
+              </button>
+            )}
           </div>
         </div>
       </section>
@@ -107,25 +114,22 @@ export function HomePage({ status, onRetry }: HomePageProps) {
             />
           ) : (
             <>
-              <div className="grid grid-cols-1 items-stretch">
-                <ActiveExperimentCard
-                  language={language}
-                  copy={copy.gallery.exp01}
-                  experiment={experiment}
-                  onStart={() => navigate('exp01-theory')}
-                  onOpenPillar={(route) => navigate(route)}
-                />
+              <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+                {EXPERIMENT_LIST.map((experiment) => (
+                  <StudyCard key={experiment.id} experiment={experiment} />
+                ))}
               </div>
-              <UpcomingResearchRoadmap
-                language={language}
-                copy={copy.gallery.exp02}
-              />
+              <p className="mt-4 text-[13px] text-[var(--color-text-muted)]">
+                {copy.gallery.note}
+              </p>
             </>
           )}
         </div>
       </section>
 
-      {/* Section 04: Three-stage Learning Philosophy */}
+      <RealityLoop />
+
+      {/* Section 04: The three pillars of every study */}
       <section
         id="philosophy"
         className="tds-section-pad border-t border-[var(--color-divider)] scroll-mt-[80px]"

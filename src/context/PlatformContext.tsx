@@ -15,6 +15,8 @@ import {
   EXP01_SEED,
   RANDOM_10_IDS,
 } from '../data/exp01Network';
+import { EXPERIMENT_LIST } from '../data/experiments';
+import { scrollBehavior as getScrollBehavior } from '../utils/motion';
 import { formatSeed4 } from '../utils/majorityIllusionMath';
 import { parseInvestigateUrlParams } from '../utils/investigateExport';
 
@@ -33,6 +35,8 @@ export interface NavigateOptions {
   instructorMode?: boolean;
   referencesFilter?: ReferencesFilter;
   investigatePreset?: PhenomenonLabPreset;
+  /** Serialized state for the Study 02-04 labs, written to the `sim` parameter. */
+  labState?: string;
 }
 
 interface PlatformContextValue {
@@ -66,7 +70,7 @@ function isValidLanguage(value: string | null): value is Language {
 }
 
 function isValidPhenomenonId(value: string | null): value is PhenomenonId {
-  return value === 'majority-illusion' || value === 'spiral-of-silence';
+  return EXPERIMENT_LIST.some((experiment) => experiment.id === value);
 }
 
 function readInitialLanguage(): Language {
@@ -101,73 +105,30 @@ function readInitialLanguage(): Language {
   return 'ar';
 }
 
-function readRouteFromSearch(search: string): PlatformRoute {
-  try {
-    const params = new URLSearchParams(search);
-    const view = params.get('view');
-    if (view === 'theory') return 'exp01-theory';
-    if (view === 'discover') return 'exp01-discover';
-    if (view === 'explore') return 'exp01-explore';
-    if (view === 'applied') return 'exp01-applied';
-    if (view === 'references') return 'references';
-    if (view === 'about') return 'about';
-    if (view === 'terms') return 'terms';
-    if (view === 'privacy') return 'privacy';
-  } catch {
-    // Ignore malformed search strings
-  }
-  const parsed = parseInvestigateUrlParams(search);
-  return parsed.hasInvestigateView ? 'exp01-investigate' : 'home';
-}
-
-function readReferencesFilterFromSearch(search: string): ReferencesFilter {
-  try {
-    const params = new URLSearchParams(search);
-    if (params.get('view') !== 'references') {
-      return {};
-    }
-    const phenom = params.get('phenom');
-    const ref = params.get('ref');
-    return {
-      phenomenon: isValidPhenomenonId(phenom) ? phenom : undefined,
-      highlightedRefId: ref || undefined,
-    };
-  } catch {
-    return {};
-  }
-}
-
-function readInitialRoute(): PlatformRoute {
-  return typeof window === 'undefined'
-    ? 'home'
-    : readRouteFromSearch(window.location.search);
-}
-
-function readInitialReferencesFilter(): ReferencesFilter {
-  return typeof window === 'undefined'
-    ? {}
-    : readReferencesFilterFromSearch(window.location.search);
-}
-
-function getScrollBehavior(): ScrollBehavior {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ? 'auto'
-    : 'smooth';
-}
-
 const VIEW_QUERY_BY_ROUTE: Partial<Record<PlatformRoute, string>> = {
   'exp01-theory': 'theory',
   'exp01-discover': 'discover',
   'exp01-explore': 'explore',
   'exp01-investigate': 'investigate',
   'exp01-applied': 'applied',
+  'exp02-theory': 'spiral-theory',
+  'exp02-lab': 'spiral-lab',
+  'exp02-applied': 'spiral-applied',
+  'exp03-theory': 'truth-theory',
+  'exp03-lab': 'truth-lab',
+  'exp03-applied': 'truth-applied',
+  'exp04-theory': 'curation-theory',
+  'exp04-lab': 'curation-lab',
+  'exp04-applied': 'curation-applied',
   references: 'references',
   about: 'about',
   terms: 'terms',
   privacy: 'privacy',
 };
 
-const ROUTE_DOCUMENT_TITLES: Record<PlatformRoute, Record<Language, string>> = {
+const ROUTE_DOCUMENT_TITLES: Partial<
+  Record<PlatformRoute, Record<Language, string>>
+> = {
   home: {
     ar: 'THE DIGITAL SOCIETY — المجتمع الرقمي',
     en: 'THE DIGITAL SOCIETY — Interactive Media Experiences',
@@ -210,6 +171,62 @@ const ROUTE_DOCUMENT_TITLES: Record<PlatformRoute, Record<Language, string>> = {
   },
 };
 
+function getDocumentTitle(route: PlatformRoute, language: Language): string {
+  const fixed = ROUTE_DOCUMENT_TITLES[route];
+  if (fixed) return fixed[language];
+  for (const experiment of EXPERIMENT_LIST) {
+    const pillar = experiment.pillars.find((item) => item.route === route);
+    if (pillar) {
+      return `${experiment.number} · ${experiment.title[language]}: ${pillar.label[language]} — THE DIGITAL SOCIETY`;
+    }
+  }
+  return 'THE DIGITAL SOCIETY';
+}
+
+function readRouteFromSearch(search: string): PlatformRoute {
+  try {
+    const params = new URLSearchParams(search);
+    const view = params.get('view');
+    const match = (
+      Object.entries(VIEW_QUERY_BY_ROUTE) as Array<[PlatformRoute, string]>
+    ).find(([route, value]) => value === view && route !== 'exp01-investigate');
+    if (match) return match[0];
+  } catch {
+    // Ignore malformed search strings
+  }
+  const parsed = parseInvestigateUrlParams(search);
+  return parsed.hasInvestigateView ? 'exp01-investigate' : 'home';
+}
+
+function readReferencesFilterFromSearch(search: string): ReferencesFilter {
+  try {
+    const params = new URLSearchParams(search);
+    if (params.get('view') !== 'references') {
+      return {};
+    }
+    const phenom = params.get('phenom');
+    const ref = params.get('ref');
+    return {
+      phenomenon: isValidPhenomenonId(phenom) ? phenom : undefined,
+      highlightedRefId: ref || undefined,
+    };
+  } catch {
+    return {};
+  }
+}
+
+function readInitialRoute(): PlatformRoute {
+  return typeof window === 'undefined'
+    ? 'home'
+    : readRouteFromSearch(window.location.search);
+}
+
+function readInitialReferencesFilter(): ReferencesFilter {
+  return typeof window === 'undefined'
+    ? {}
+    : readReferencesFilterFromSearch(window.location.search);
+}
+
 export function PlatformProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>(readInitialLanguage);
   const [currentRoute, setCurrentRoute] = useState<PlatformRoute>(readInitialRoute);
@@ -244,7 +261,7 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
-    document.title = ROUTE_DOCUMENT_TITLES[currentRoute][language];
+    document.title = getDocumentTitle(currentRoute, language);
   }, [currentRoute, language]);
 
   useEffect(() => {
@@ -367,6 +384,11 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
             if (viewValue) {
               url.searchParams.set('view', viewValue);
             }
+          }
+          if (options?.labState) {
+            url.searchParams.set('sim', options.labState);
+          } else {
+            url.searchParams.delete('sim');
           }
           if (route !== 'exp01-investigate') {
             for (const key of ['net', 'assort', 'strat', 'p', 'seed', 'xray']) {

@@ -1,4 +1,6 @@
-:root {
+/* Repeated on [data-theme] so theme swatches can show their own palette. */
+:root,
+[data-theme] {
   /* Core Brand & UI Colors */
   --color-primary: #94432E;
   --color-primary-hover: #7B3523;
@@ -46,7 +48,7 @@
   --font-ar-display: "Noto Naskh Arabic", serif;
   --font-en-editorial: "Source Serif 4", serif;
   --font-interface: "IBM Plex Sans Arabic", sans-serif;
-  --font-mono: "IBM Plex Mono", monospace;
+  --font-mono: "IBM Plex Mono", "IBM Plex Sans Arabic", monospace;
 
   /* Spacing Scale (4px Base) */
   --space-1: 4px;
@@ -168,6 +170,11 @@ html[lang="en"] .tds-font-display {
 
 .tds-font-mono {
   font-family: var(--font-mono);
+}
+
+/* Letter-spacing breaks the joins between Arabic letters. */
+[dir="rtl"] .tds-font-mono:not([dir="ltr"]) {
+  letter-spacing: 0;
 }
 
 .tds-tabular-nums {
@@ -553,7 +560,10 @@ body::before {
 
 .tds-dot-plate {
   background-color: var(--color-surface-muted);
-  background-image: radial-gradient(rgba(185, 178, 165, 0.55) 1px, transparent 1px);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--viz-default-edge) 55%, transparent) 1px,
+    transparent 1px
+  );
   background-size: 24px 24px;
 }
 

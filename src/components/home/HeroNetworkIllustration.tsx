@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { prefersCalmMotion } from '../../utils/motion';
 import { ObservationPlateOverlay } from '../common/ObservationPlateOverlay';
 
 interface HeroNetworkIllustrationProps {
@@ -21,22 +22,22 @@ interface NetworkEdge {
 }
 
 const FIGURES: readonly NetworkFigure[] = [
-  // Sage (#5E6C52) — 3 figures (upper-left, upper-right, lower-right)
-  { id: 'f1', x: 78, y: 102, scale: 1, fill: '#5E6C52' },
-  { id: 'f3', x: 374, y: 84, scale: 1, fill: '#5E6C52' },
-  { id: 'f11', x: 404, y: 274, scale: 1, fill: '#5E6C52' },
+  // Sage — 3 figures (upper-left, upper-right, lower-right)
+  { id: 'f1', x: 78, y: 102, scale: 1, fill: 'var(--color-secondary)' },
+  { id: 'f3', x: 374, y: 84, scale: 1, fill: 'var(--color-secondary)' },
+  { id: 'f11', x: 404, y: 274, scale: 1, fill: 'var(--color-secondary)' },
 
-  // Terracotta (#B65E43) — 4 figures (2 larger central hubs + bottom-left + far-right)
-  { id: 'f2', x: 196, y: 76, scale: 1.25, fill: '#B65E43' },
-  { id: 'f7', x: 262, y: 212, scale: 1.25, fill: '#B65E43' },
-  { id: 'f9', x: 86, y: 264, scale: 1, fill: '#B65E43' },
-  { id: 'f4', x: 430, y: 146, scale: 1, fill: '#B65E43' },
+  // Terracotta — 4 figures (2 larger central hubs + bottom-left + far-right)
+  { id: 'f2', x: 196, y: 76, scale: 1.25, fill: 'var(--viz-active-node)' },
+  { id: 'f7', x: 262, y: 212, scale: 1.25, fill: 'var(--viz-active-node)' },
+  { id: 'f9', x: 86, y: 264, scale: 1, fill: 'var(--viz-active-node)' },
+  { id: 'f4', x: 430, y: 146, scale: 1, fill: 'var(--viz-active-node)' },
 
-  // Warm Gray (#8E8A80) — 4 figures (mid-left, mid-upper-center, mid-right, bottom-center)
-  { id: 'f6', x: 150, y: 192, scale: 1, fill: '#8E8A80' },
-  { id: 'f5', x: 292, y: 132, scale: 1, fill: '#8E8A80' },
-  { id: 'f8', x: 364, y: 202, scale: 1, fill: '#8E8A80' },
-  { id: 'f10', x: 288, y: 292, scale: 1, fill: '#8E8A80' },
+  // Warm gray — 4 figures (mid-left, mid-upper-center, mid-right, bottom-center)
+  { id: 'f6', x: 150, y: 192, scale: 1, fill: 'var(--viz-inactive-node)' },
+  { id: 'f5', x: 292, y: 132, scale: 1, fill: 'var(--viz-inactive-node)' },
+  { id: 'f8', x: 364, y: 202, scale: 1, fill: 'var(--viz-inactive-node)' },
+  { id: 'f10', x: 288, y: 292, scale: 1, fill: 'var(--viz-inactive-node)' },
 ];
 
 const FIGURE_BY_ID: Record<string, NetworkFigure> = Object.fromEntries(
@@ -68,10 +69,10 @@ const SIGNAL_PATHS: ReadonlyArray<{
   to: string;
   color: string;
 }> = [
-  { from: 'f1', to: 'f2', color: '#5E6C52' },
-  { from: 'f2', to: 'f7', color: '#94432E' },
-  { from: 'f7', to: 'f8', color: '#94432E' },
-  { from: 'f8', to: 'f11', color: '#5E6C52' },
+  { from: 'f1', to: 'f2', color: 'var(--color-secondary)' },
+  { from: 'f2', to: 'f7', color: 'var(--color-primary)' },
+  { from: 'f7', to: 'f8', color: 'var(--color-primary)' },
+  { from: 'f8', to: 'f11', color: 'var(--color-secondary)' },
 ];
 
 const BODY_PATH =
@@ -107,7 +108,7 @@ export function HeroNetworkIllustration({
     let intervalId: number | null = null;
 
     const triggerPulse = () => {
-      if (reducedQuery?.matches) return;
+      if (prefersCalmMotion()) return;
       const spec = SIGNAL_PATHS[pathIdx % SIGNAL_PATHS.length];
       pathIdx += 1;
       const start = FIGURE_BY_ID[spec.from];
@@ -185,7 +186,7 @@ export function HeroNetworkIllustration({
                 y1="0"
                 x2="0"
                 y2="5"
-                stroke="#292A26"
+                stroke="var(--color-text-primary)"
                 strokeWidth="1"
                 strokeOpacity="0.14"
               />
@@ -202,7 +203,7 @@ export function HeroNetworkIllustration({
                 y1="0"
                 x2="0"
                 y2="4"
-                stroke="#292A26"
+                stroke="var(--color-text-primary)"
                 strokeWidth="0.8"
                 strokeOpacity="0.14"
               />
@@ -281,7 +282,7 @@ export function HeroNetworkIllustration({
                       cy="-23.5"
                       r="6.5"
                       fill={hatchPatternId}
-                      stroke="#292A26"
+                      stroke="var(--color-text-primary)"
                       strokeWidth={strokeW}
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -290,7 +291,7 @@ export function HeroNetworkIllustration({
                     <path
                       d={BODY_PATH}
                       fill={hatchPatternId}
-                      stroke="#292A26"
+                      stroke="var(--color-text-primary)"
                       strokeWidth={strokeW}
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -301,7 +302,7 @@ export function HeroNetworkIllustration({
                     <path
                       d="M -8 -5 L -8 8.5 M 8 -5 L 8 8.5"
                       fill="none"
-                      stroke="#292A26"
+                      stroke="var(--color-text-primary)"
                       strokeWidth={strokeW * 0.9}
                       strokeLinecap="round"
                     />

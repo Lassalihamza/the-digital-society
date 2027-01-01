@@ -173,7 +173,7 @@ export function PovInspectorCard({
                 x="65"
                 y="68"
                 textAnchor="middle"
-                fill="#FFFCF6"
+                fill="var(--color-text-inverted)"
                 fontSize="7.5"
                 fontWeight="600"
                 fontFamily="var(--font-mono)"
@@ -246,14 +246,14 @@ export function PovInspectorCard({
               key={idx}
               className={`rounded-[var(--radius-button)] px-3 py-2 text-[12px] leading-[1.45] flex items-center gap-2.5 border-s-[3px] transition-colors ${
                 isTinted
-                  ? 'bg-[var(--color-error-banner-bg)] border-s-[#B65E43] text-[var(--color-text-primary)]'
-                  : 'bg-[var(--color-surface-muted)] border-s-[#8E8A80] text-[var(--color-text-secondary)]'
+                  ? 'bg-[var(--color-error-banner-bg)] border-s-[var(--viz-active-node)] text-[var(--color-text-primary)]'
+                  : 'bg-[var(--color-surface-muted)] border-s-[var(--viz-inactive-node)] text-[var(--color-text-secondary)]'
               }`}
             >
               <span
                 aria-hidden="true"
                 className={`w-2 h-2 rounded-full shrink-0 ${
-                  isTinted ? 'bg-[#B65E43]' : 'bg-[#8E8A80]'
+                  isTinted ? 'bg-[var(--viz-active-node)]' : 'bg-[var(--viz-inactive-node)]'
                 }`}
               />
               <span className="min-w-0">
